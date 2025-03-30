@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - Món Ngon Express</title>
+  <meta name="description" content="Hoàn tất đơn hàng của bạn tại Món Ngon Express">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#fff0f0',
+              100: '#ffe1e1',
+              200: '#ffc7c7',
+              300: '#ffa0a0',
+              400: '#ff7878',
+              500: '#ff5252',
+              600: '#ff3838',
+              700: '#ff1f1f',
+              800: '#e60000',
+              900: '#c00000',
+              950: '#7a0000',
+            },
+            secondary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49',
+            },
+            accent: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              950: '#052e16',
+            },
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-in-out',
+            'slide-up': 'slideUp 0.5s ease-in-out',
+            'slide-down': 'slideDown 0.5s ease-in-out',
+            'scale-in': 'scaleIn 0.3s ease-in-out',
+            'bounce-in': 'bounceIn 0.5s ease-in-out',
+            'spin-slow': 'spin 3s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            slideDown: {
+              '0%': { transform: 'translateY(-20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            scaleIn: {
+              '0%': { transform: 'scale(0.9)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            bounceIn: {
+              '0%': { transform: 'scale(0.8)', opacity: '0' },
+              '70%': { transform: 'scale(1.05)', opacity: '0.8' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          },
+          boxShadow: {
+            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+            'hover': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff5252;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff3838;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom selection color */
+    ::selection {
+      background-color: #ff5252;
+      color: white;
+    }
+    
+    /* Improved focus styles */
+    button:focus, a:focus, input:focus, select:focus, textarea:focus {
+      outline: 2px solid #ff5252;
+      outline-offset: 2px;
+    }
+    
+    /* Disable outline for mouse users, keep for keyboard navigation */
+    button:focus:not(:focus-visible), a:focus:not(:focus-visible), 
+    input:focus:not(:focus-visible), select:focus:not(:focus-visible), 
+    textarea:focus:not(:focus-visible) {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-white/90 backdrop-blur-md shadow-soft">
+    <div class="container mx-auto px-4">
+      <div class="flex h-20 items-center justify-between">
+        <div class="flex items-center">
+          <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors">
+            <i data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+            <span class="sr-only">Mở menu</span>
+          </button>
+          
+          <a href="index.html" class="flex items-center gap-2 font-bold text-2xl ml-2 md:ml-0 group">
+            <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="utensils" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <span class="text-primary-600">Món</span>
+              <span class="text-gray-800">Ngon</span>
+            </div>
+          </a>
+        </div>
+        
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+            Trang chủ
+          </a>
+          <a href="menu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+            Thực đơn
+          </a>
+          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+            Cửa hàng
+          </a>
+          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+            Giới thiệu
+          </a>
+          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+            Liên hệ
+          </a>
+        </nav>
+        
+        <div class="flex items-center gap-5">
+          <a href="menu.html" class="hidden md:flex bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0">
+            Đặt món ngay
+          </a>
+          
+          <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
+            <i data-lucide="search" class="h-5 w-5 text-gray-700"></i>
+            <span class="sr-only">Tìm kiếm</span>
+          </button>
+          
+          <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
+            <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
+            <span class="sr-only">Tài khoản</span>
+          </button>
+          
+          <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-colors text-primary-600 group">
+            <i data-lucide="shopping-bag" class="h-5 w-5 group-hover:scale-110 transition-transform"></i>
+            <span id="cart-count" class="absolute -top-2 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs font-medium text-white bg-primary-600 rounded-full group-hover:scale-110 transition-transform">0</span>
+            <span class="sr-only">Giỏ hàng</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden" aria-hidden="true">
+    <div class="fixed inset-y-0 left-0 w-[300px] bg-white shadow-xl transform transition-transform duration-300 -translate-x-full" id="mobile-menu-container">
+      <div class="flex justify-between items-center p-5 border-b">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-xl">
+          <div class="w-8 h-8 flex items-center justify-center bg-primary-500 text-white rounded-full">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+          </div>
+          <span class="text-primary-600">Món</span>
+          <span>Ngon</span>
+        </a>
+        <button id="close-mobile-menu" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-1 p-4">
+        <a href="index.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="home" class="h-5 w-5 text-primary-500"></i>
+          Trang chủ
+        </a>
+        <a href="menu.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="menu" class="h-5 w-5 text-primary-500"></i>
+          Thực đơn
+        </a>
+        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="map-pin" class="h-5 w-5 text-primary-500"></i>
+          Cửa hàng
+        </a>
+        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="info" class="h-5 w-5 text-primary-500"></i>
+          Giới thiệu
+        </a>
+        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="phone" class="h-5 w-5 text-primary-500"></i>
+          Liên hệ
+        </a>
+        
+        <div class="border-t border-gray-200 my-3"></div>
+        
+        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="user" class="h-5 w-5 text-primary-500"></i>
+          Đăng nhập
+        </a>
+        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+          <i data-lucide="heart" class="h-5 w-5 text-primary-500"></i>
+          Yêu thích
+        </a>
+        <a href="menu.html" class="mt-4 bg-primary-600 hover:bg-primary-700 text-white p-3 rounded-md font-medium text-center transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+          Đặt món ngay
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="flex-1">
+    <div class="container mx-auto py-10 px-4">
+      <a href="cart.html" class="inline-flex items-center gap-1 text-gray-600 hover:text-primary-600 mb-6 transition-colors">
+        <i data-lucide="chevron-left" class="h-4 w-4"></i>
+        Quay lại giỏ hàng
+      </a>
+
+      <h1 class="text-3xl font-bold mb-6">Thanh toán</h1>
+
+      <div id="checkout-content" class="grid lg:grid-cols-3 gap-8 animate-fade-in">
+        <div class="lg:col-span-2">
+          <form id="checkout-form" class="space-y-8">
+            <!-- Delivery Method -->
+            <div class="bg-white p-6 rounded-xl shadow-soft animate-scale-in">
+              <h2 class="text-xl font-semibold mb-4">Phương thức giao hàng</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="relative">
+                  <input type="radio" name="delivery-method" value="delivery" class="peer sr-only" checked>
+                  <div class="flex flex-col items-center justify-between rounded-lg border-2 border-gray-200 bg-white p-4 hover:bg-gray-50 hover:border-gray-300 peer-checked:border-primary-600 peer-checked:bg-primary-50 cursor-pointer transition-colors">
+                    <i data-lucide="truck" class="mb-3 h-6 w-6 text-primary-500"></i>
+                    <div class="text-center">
+                      <p class="font-medium">Giao hàng tận nơi</p>
+                      <p class="text-sm text-gray-500">Giao đến địa chỉ của bạn</p>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="relative">
+                  <input type="radio" name="delivery-method" value="pickup" class="peer sr-only">
+                  <div class="flex flex-col items-center justify-between rounded-lg border-2 border-gray-200 bg-white p-4 hover:bg-gray-50 hover:border-gray-300 peer-checked:border-primary-600 peer-checked:bg-primary-50 cursor-pointer transition-colors">
+                    <i data-lucide="map-pin" class="mb-3 h-6 w-6 text-primary-500"></i>
+                    <div class="text-center">
+                      <p class="font-medium">Tự đến lấy</p>
+                      <p class="text-sm text-gray-500">Sẵn sàng trong 15-20 phút</p>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div id="delivery-address-section" class="bg-white p-6 rounded-xl shadow-soft animate-scale-in" style="animation-delay: 0.1s;">
+              <h2 class="text-xl font-semibold mb-4">Địa chỉ giao hàng</h2>
+              <div class="grid gap-4">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="firstName" class="block text-sm font-medium text-gray-700">Họ</label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                  </div>
+                  <div class="space-y-2">
+                    <label for="lastName" class="block text-sm font-medium text-gray-700">Tên</label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label for="address" class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                  <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="city" class="block text-sm font-medium text-gray-700">Thành phố</label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                  </div>
+                  <div class="space-y-2">
+                    <label for="district" class="block text-sm font-medium text-gray-700">Quận/Huyện</label>
+                    <input
+                      type="text"
+                      id="district"
+                      name="district"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label for="phone" class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                </div>
+
+                <div class="space-y-2">
+                  <label for="instructions" class="block text-sm font-medium text-gray-700">Ghi chú giao hàng (Tùy chọn)</label>
+                  <input
+                    type="text"
+                    id="instructions"
+                    name="instructions"
+                    placeholder="Ví dụ: Gọi trước khi giao, để hàng tại lễ tân,..."
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="bg-white p-6 rounded-xl shadow-soft animate-scale-in" style="animation-delay: 0.2s;">
+              <h2 class="text-xl font-semibold mb-4">Phương thức thanh toán</h2>
+              <div class="mb-4">
+                <div class="flex border-b border-gray-200">
+                  <button type="button" class="payment-tab py-2 px-4 border-b-2 border-primary-600 text-primary-600 font-medium" data-tab="card">
+                    Thẻ tín dụng
+                  </button>
+                  <button type="button" class="payment-tab py-2 px-4 border-b-2 border-transparent hover:text-primary-600 transition-colors" data-tab="cash">
+                    Tiền mặt khi nhận hàng
+                  </button>
+                </div>
+              </div>
+
+              <!-- Credit Card Form -->
+              <div id="card-payment" class="space-y-4">
+                <div class="space-y-2">
+                  <label for="cardName" class="block text-sm font-medium text-gray-700">Tên trên thẻ</label>
+                  <input
+                    type="text"
+                    id="cardName"
+                    name="cardName"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                </div>
+
+                <div class="space-y-2">
+                  <label for="cardNumber" class="block text-sm font-medium text-gray-700">Số thẻ</label>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="cardNumber"
+                      name="cardNumber"
+                      placeholder="1234 5678 9012 3456"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-2">
+                      <i data-lucide="credit-card" class="h-5 w-5 text-gray-400"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="expiry" class="block text-sm font-medium text-gray-700">Ngày hết hạn</label>
+                    <input
+                      type="text"
+                      id="expiry"
+                      name="expiry"
+                      placeholder="MM/YY"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                  </div>
+                  <div class="space-y-2">
+                    <label for="cvc" class="block text-sm font-medium text-gray-700">Mã bảo mật</label>
+                    <div class="relative">
+                      <input
+                        type="text"
+                        id="cvc"
+                        name="cvc"
+                        placeholder="123"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent">
+                      <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                        <i data-lucide="help-circle" class="h-5 w-5 text-gray-400"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cash on Delivery -->
+              <div id="cash-payment" class="hidden">
+                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                  <i data-lucide="banknote" class="h-8 w-8 text-primary-500"></i>
+                  <div>
+                    <p class="font-medium">Thanh toán khi nhận hàng</p>
+                    <p class="text-sm text-gray-500">Thanh toán bằng tiền mặt khi đơn hàng được giao đến</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Place Order Button -->
+            <button
+              type="submit"
+              id="place-order-button"
+              class="w-full bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center">
+              <span id="button-text">Đặt hàng</span>
+              <span id="button-loading" class="hidden">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Đang xử lý...
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div>
+          <div class="bg-white rounded-xl shadow-soft p-6 sticky top-24 animate-scale-in" style="animation-delay: 0.3s;">
+            <h2 class="text-xl font-bold mb-4">Tóm tắt đơn hàng</h2>
+
+            <div id="order-summary-items" class="space-y-4 mb-4">
+              <!-- Order items will be dynamically inserted here -->
+            </div>
+
+            <div class="border-t border-gray-200 pt-4 space-y-2">
+              <div class="flex justify-between">
+                <span>Tạm tính</span>
+                <span id="summary-subtotal">0₫</span>
+              </div>
+
+              <div class="flex justify-between">
+                <span>Phí giao hàng</span>
+                <span id="summary-delivery">15.000₫</span>
+              </div>
+
+              <div id="discount-row" class="flex justify-between text-green-600 hidden">
+                <span>Giảm giá</span>
+                <span id="summary-discount">-0₫</span>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 my-4 pt-4">
+              <div class="flex justify-between font-bold text-lg">
+                <span>Tổng cộng</span>
+                <span id="summary-total">0₫</span>
+              </div>
+            </div>
+
+            <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+              <h3 class="font-medium mb-2 flex items-center">
+                <i data-lucide="shield-check" class="h-5 w-5 text-accent-600 mr-2"></i>
+                Thanh toán an toàn
+              </h3>
+              <p class="text-sm text-gray-600">
+                Thông tin thanh toán của bạn được xử lý an toàn. Chúng tôi không lưu trữ thông tin thẻ tín dụng và không có quyền truy cập vào thông tin thẻ của bạn.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 animate-scale-in">
+      <div class="p-6 text-center">
+        <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check" class="h-8 w-8 text-accent-600"></i>
+        </div>
+        <h2 class="text-2xl font-bold mb-2">Đặt hàng thành công!</h2>
+        <p class="text-gray-600 mb-6">Đơn hàng của bạn đã được đặt thành công và đang được chuẩn bị.</p>
+        <div class="bg-gray-50 rounded-lg p-4 mb-6">
+          <div class="flex justify-between mb-2">
+            <span class="text-gray-600">Mã đơn hàng:</span>
+            <span class="font-medium" id="order-number">--</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Thời gian giao hàng dự kiến:</span>
+            <span class="font-medium">30-45 phút</span>
+          </div>
+        </div>
+        <a href="index.html" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-block w-full">
+          Quay lại trang chủ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <a href="index.html" class="flex items-center gap-2 font-bold text-2xl mb-6 group">
+            <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="utensils" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <span class="text-primary-500">Món</span>
+              <span class="text-white">Ngon</span>
+            </div>
+          </a>
+          <p class="text-gray-400 mb-6">
+            Món Ngon Express - Đưa hương vị Việt Nam đến tận nhà bạn. Chúng tôi cam kết mang đến những món ăn ngon, chất lượng với dịch vụ giao hàng nhanh chóng.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
+              <i data-lucide="facebook" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
+              <i data-lucide="instagram" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
+              <i data-lucide="twitter" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
+              <i data-lucide="youtube" class="h-5 w-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">Thực đơn</h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="menu.html?category=com" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Cơm
+              </a>
+            </li>
+            <li>
+              <a href="menu.html?category=bun" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Bún & Phở
+              </a>
+            </li>
+            <li>
+              <a href="menu.html?category=mon-an-nhanh" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Món ăn nhanh
+              </a>
+            </li>
+            <li>
+              <a href="menu.html?category=do-uong" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Đồ uống
+              </a>
+            </li>
+            <li>
+              <a href="menu.html?category=trang-mieng" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Tráng miệng
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">Thông tin</h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Giới thiệu
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Cửa hàng
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Tuyển dụng
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Điều khoản dịch vụ
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                Chính sách bảo mật
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">Liên hệ</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="h-5 w-5 text-primary-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-400">
+                123 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh
+              </span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
+              <span class="text-gray-400">
+                (028) 3123 4567
+              </span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
+              <span class="text-gray-400">
+                info@monngon.vn
+              </span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="clock" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
+              <span class="text-gray-400">
+                Mở cửa: 7:00 - 22:00
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-12 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-gray-500 text-sm">
+            © 2025 Món Ngon Express. Tất cả quyền được bảo lưu.
+          </p>
+          <div class="flex items-center gap-4">
+            <img src="https://i.imgur.com/ZTEvBG5.png" alt="Payment methods" class="h-8">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <!-- JavaScript for Interactivity -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuContainer = document.getElementById('mobile-menu-container');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+      setTimeout(() => {
+        mobileMenuContainer.classList.remove('-translate-x-full');
+      }, 10);
+    });
+
+    function closeMobileMenu() {
+      mobileMenuContainer.classList.add('-translate-x-full');
+      setTimeout(() => {
+        mobileMenu.classList.add('hidden');
+      }, 300);
+    }
+
+    closeMobileMenuButton.addEventListener('click', closeMobileMenu);
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        closeMobileMenu();
+      }
+    });
+
+    // Payment Method Tabs
+    const paymentTabs = document.querySelectorAll('.payment-tab');
+    const cardPayment = document.getElementById('card-payment');
+    const cashPayment = document.getElementById('cash-payment');
+
+    paymentTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Update active tab styling
+        paymentTabs.forEach(t => {
+          t.classList.remove('border-primary-600', 'text-primary-600');
+          t.classList.add('border-transparent');
+        });
+        
+        tab.classList.remove('border-transparent');
+        tab.classList.add('border-primary-600', 'text-primary-600');
+        
+        // Show/hide payment forms
+        const tabType = tab.getAttribute('data-tab');
+        if (tabType === 'card') {
+          cardPayment.classList.remove('hidden');
+          cashPayment.classList.add('hidden');
+        } else {
+          cardPayment.classList.add('hidden');
+          cashPayment.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Delivery Method Toggle
+    const deliveryMethodRadios = document.querySelectorAll('input[name="delivery-method"]');
+    const deliveryAddressSection = document.getElementById('delivery-address-section');
+    const summaryDelivery = document.getElementById('summary-delivery');
+
+    deliveryMethodRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'delivery') {
+          deliveryAddressSection.classList.remove('hidden');
+          summaryDelivery.textContent = '15.000₫';
+          updateTotal(15000);
+        } else {
+          deliveryAddressSection.classList.add('hidden');
+          summaryDelivery.textContent = '0₫';
+          updateTotal(0);
+        }
+      });
+    });
+
+    // Cart Functionality
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    updateCartCount();
+    renderOrderSummary();
+
+    function updateCartCount() {
+      const cartCount = document.getElementById('cart-count');
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      
+      cartCount.textContent = totalItems;
+      
+      if (totalItems === 0) {
+        cartCount.classList.add('hidden');
+      } else {
+        cartCount.classList.remove('hidden');
+      }
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })
+        .format(amount)
+        .replace(/\s₫/, '₫');
+    }
+
+    function renderOrderSummary() {
+      const orderSummaryItems = document.getElementById('order-summary-items');
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryTotal = document.getElementById('summary-total');
+      
+      if (cart.length === 0) {
+        // Redirect to menu if cart is empty
+        window.location.href = 'menu.html';
+        return;
+      }
+      
+      // Calculate subtotal
+      const subtotal = cart.reduce((total, item) => total + item.totalPrice, 0);
+      const deliveryFee = document.querySelector('input[name="delivery-method"]:checked').value === 'delivery' ? 15000 : 0;
+      const total = subtotal + deliveryFee;
+      
+      // Update summary values
+      summarySubtotal.textContent = formatCurrency(subtotal);
+      summaryTotal.textContent = formatCurrency(total);
+      
+      // Render order items
+      orderSummaryItems.innerHTML = '';
+      cart.forEach(item => {
+        const itemElement = document.createElement('div');
+        itemElement.className = 'flex justify-between';
+        
+        itemElement.innerHTML = `
+          <div>
+            <span class="font-medium">${item.quantity}x </span>
+            <span>${item.name}</span>
+          </div>
+          <span>${formatCurrency(item.totalPrice)}</span>
+        `;
+        
+        orderSummaryItems.appendChild(itemElement);
+      });
+    }
+
+    function updateTotal(deliveryFee) {
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryTotal = document.getElementById('summary-total');
+      
+      // Extract numeric value from formatted currency string
+      const subtotalText = summarySubtotal.textContent;
+      const subtotal = parseInt(subtotalText.replace(/\D/g, ''));
+      
+      const total = subtotal + deliveryFee;
+      
+      summaryTotal.textContent = formatCurrency(total);
+    }
+
+    // Form Submission
+    const checkoutForm = document.getElementById('checkout-form');
+    const placeOrderButton = document.getElementById('place-order-button');
+    const buttonText = document.getElementById('button-text');
+    const buttonLoading = document.getElementById('button-loading');
+    const confirmationModal = document.getElementById('confirmation-modal');
+    const orderNumberElement = document.getElementById('order-number');
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      buttonText.classList.add('hidden');
+      buttonLoading.classList.remove('hidden');
+      placeOrderButton.disabled = true;
+      
+      // Generate random order number
+      const orderNumber = Math.floor(100000 + Math.random() * 900000);
+      orderNumberElement.textContent = `#${orderNumber}`;
+      
+      // Simulate order processing
+      setTimeout(() => {
+        // Clear cart
+        localStorage.removeItem('cart');
+        
+        // Show confirmation modal
+        confirmationModal.classList.remove('hidden');
+      }, 2000);
+    });
+
+    // Close confirmation modal when clicking outside
+    confirmationModal.addEventListener('click', (e) => {
+      if (e.target === confirmationModal) {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>
