@@ -6,6 +6,10 @@
   <title>Chi tiết sản phẩm - Món Ngon Express</title>
   <meta name="description" content="Xem chi tiết và đặt món ăn tại Món Ngon Express">
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -177,13 +181,13 @@
           <a href="menu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-primary-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary-500 after:transition-all after:duration-300">
             Thực đơn
           </a>
-          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+          <a href="shop.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
             Cửa hàng
           </a>
-          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+          <a href="gioithieu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
             Giới thiệu
           </a>
-          <a href="#" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
+          <a href="lienhe.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-primary-500 after:transition-all after:duration-300">
             Liên hệ
           </a>
         </nav>
@@ -193,10 +197,31 @@
             Đặt món ngay
           </a>
           
-          <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
-            <i data-lucide="search" class="h-5 w-5 text-gray-700"></i>
-            <span class="sr-only">Tìm kiếm</span>
-          </button>
+          <div class="relative group">
+            <button class="relative p-2 rounded-full hover:bg-red-50 transition-colors animate-bounce-slow">
+              <i data-lucide="gift" class="h-6 w-6 text-red-600 drop-shadow-sm"></i>
+              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
+              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
+            </button>
+            
+            <!-- Gift Notification Tooltip -->
+            <div class="absolute right-0 top-full mt-2 w-72 bg-white rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-red-100 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0">
+              <div class="p-4 bg-gradient-to-br from-red-50 to-white rounded-t-xl border-b border-red-100">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="p-2 bg-white rounded-full shadow-sm text-red-500">
+                    <i data-lucide="gift" class="h-5 w-5"></i>
+                  </div>
+                  <span class="font-bold text-red-600">Ưu đãi hôm nay!</span>
+                </div>
+                <p class="text-sm text-gray-600">Giảm 20% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">HELLO2024</span></p>
+              </div>
+              <div class="p-3 bg-white rounded-b-xl">
+                <a href="menu.html" class="block w-full py-2 text-center bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors shadow-sm hover:shadow-md">
+                  Xem thực đơn ngay
+                </a>
+              </div>
+            </div>
+          </div>
           
           <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
             <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
@@ -237,26 +262,26 @@
           <i data-lucide="menu" class="h-5 w-5 text-primary-500"></i>
           Thực đơn
         </a>
-        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+        <a href="shop.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
           <i data-lucide="map-pin" class="h-5 w-5 text-primary-500"></i>
           Cửa hàng
         </a>
-        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+        <a href="gioithieu.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
           <i data-lucide="info" class="h-5 w-5 text-primary-500"></i>
           Giới thiệu
         </a>
-        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+        <a href="lienhe.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
           <i data-lucide="phone" class="h-5 w-5 text-primary-500"></i>
           Liên hệ
         </a>
         
         <div class="border-t border-gray-200 my-3"></div>
         
-        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+        <a href="login.html" id="mobile-login-link" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
           <i data-lucide="user" class="h-5 w-5 text-primary-500"></i>
           Đăng nhập
         </a>
-        <a href="#" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
+        <a href="wishlist.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
           <i data-lucide="heart" class="h-5 w-5 text-primary-500"></i>
           Yêu thích
         </a>
@@ -305,11 +330,11 @@
           <!-- Product Info -->
           <div class="animate-fade-in">
             <div class="flex items-center gap-3 mb-2">
-              <span id="product-category" class="bg-primary-100 text-primary-600 text-xs px-2.5 py-1 rounded-full">Danh mục</span>
-              <span id="product-tag" class="bg-accent-100 text-accent-600 text-xs px-2.5 py-1 rounded-full">Bán chạy</span>
+              <span id="product-category" class="bg-primary-100 text-primary-600 text-xs px-2.5 py-1 rounded-full">Đặc sản Hà Nội</span>
+              <span id="product-tag" class="bg-accent-100 text-accent-600 text-xs px-2.5 py-1 rounded-full">Bán chạy nhất</span>
             </div>
             
-            <h1 id="product-name" class="text-3xl font-bold text-gray-800 mb-2">Tên sản phẩm</h1>
+            <h1 id="product-name" class="text-3xl font-bold text-gray-800 mb-2">Bún chả Hà Nội</h1>
             
             <div class="flex items-center gap-3 mb-4">
               <div class="flex items-center gap-1 text-amber-500" id="product-rating">
@@ -318,7 +343,7 @@
                 <i data-lucide="star" class="h-5 w-5 fill-amber-500"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-amber-500"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-amber-500"></i>
-                <span class="text-gray-600 ml-1" id="product-review-count">(120 đánh giá)</span>
+                <span class="text-gray-600 ml-1" id="product-review-count">(350 đánh giá)</span>
               </div>
               <button class="flex items-center gap-1 text-gray-600 hover:text-primary-600 transition-colors">
                 <i data-lucide="heart" class="h-5 w-5"></i>
@@ -334,15 +359,15 @@
             
             <div class="mb-6">
               <h2 class="text-xl font-semibold text-gray-800 mb-3">Mô tả</h2>
-              <p id="product-description" class="text-gray-600">Mô tả sản phẩm sẽ được hiển thị ở đây.</p>
+              <p id="product-description" class="text-gray-600">Tinh hoa ẩm thực Hà Thành với thịt nướng than hoa thơm lừng, nước chấm chua ngọt hài hòa, ăn kèm bún rối trắng ngần và rau sống tươi mát.</p>
             </div>
             
             <div class="mb-6">
               <h2 class="text-xl font-semibold text-gray-800 mb-3">Giá</h2>
               <div class="flex items-center gap-3">
-                <span id="product-price" class="text-2xl font-bold text-primary-600">55.000₫</span>
-                <span id="product-original-price" class="text-gray-500 line-through hidden">65.000₫</span>
-                <span id="product-discount" class="bg-secondary-100 text-secondary-600 text-xs px-2.5 py-1 rounded-full hidden">Giảm 15%</span>
+                <span id="product-price" class="text-2xl font-bold text-primary-600">60.000₫</span>
+                <span id="product-original-price" class="text-gray-500 line-through">75.000₫</span>
+                <span id="product-discount" class="bg-secondary-100 text-secondary-600 text-xs px-2.5 py-1 rounded-full">Giảm 20%</span>
               </div>
             </div>
             
@@ -352,8 +377,8 @@
                 <button class="px-4 py-2 border-2 border-primary-600 bg-primary-50 text-primary-600 rounded-lg font-medium size-option active" data-size="Thường" data-price="0">
                   Thường
                 </button>
-                <button class="px-4 py-2 border-2 border-gray-300 hover:border-primary-600 hover:bg-primary-50 text-gray-700 hover:text-primary-600 rounded-lg font-medium size-option" data-size="Lớn" data-price="10000">
-                  Lớn (+10.000₫)
+                <button class="px-4 py-2 border-2 border-gray-300 hover:border-primary-600 hover:bg-primary-50 text-gray-700 hover:text-primary-600 rounded-lg font-medium size-option" data-size="Đặc biệt" data-price="15000">
+                  Đặc biệt (+15.000₫)
                 </button>
               </div>
             </div>
@@ -362,16 +387,24 @@
               <h2 class="text-xl font-semibold text-gray-800 mb-3">Tùy chọn thêm</h2>
               <div class="space-y-2" id="product-extras">
                 <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm trứng ốp la" data-price="10000">
-                  <span class="text-gray-700">Thêm trứng ốp la (+10.000₫)</span>
+                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm nem cua bể" data-price="15000">
+                  <span class="text-gray-700">Thêm nem cua bể (+15.000₫)</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm chả" data-price="15000">
-                  <span class="text-gray-700">Thêm chả (+15.000₫)</span>
+                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm thịt nướng" data-price="20000">
+                  <span class="text-gray-700">Thêm thịt nướng (+20.000₫)</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm bì" data-price="5000">
-                  <span class="text-gray-700">Thêm bì (+5.000₫)</span>
+                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Thêm bún" data-price="5000">
+                  <span class="text-gray-700">Thêm bún (+5.000₫)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Không hành" data-price="0">
+                  <span class="text-gray-700">Không hành</span>
+                </label>
+                 <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500 extra-option" data-extra="Nước chấm cay" data-price="0">
+                  <span class="text-gray-700">Nước chấm cay</span>
                 </label>
               </div>
             </div>
@@ -412,10 +445,10 @@
                 Thông tin giao hàng
               </h3>
               <p class="text-sm text-gray-600 mb-2">
-                Giao hàng miễn phí cho đơn hàng từ 100.000₫ trong khu vực nội thành.
+                Giao hàng nhanh trong 30-45 phút. Đảm bảo nóng hổi khi đến tay bạn.
               </p>
               <p class="text-sm text-gray-600">
-                Thời gian giao hàng: 15-30 phút (tùy khu vực).
+                Miễn phí vận chuyển cho đơn từ 200k.
               </p>
             </div>
           </div>
@@ -442,13 +475,13 @@
             <div id="description-tab" class="product-tab-content">
               <div class="prose max-w-none">
                 <p class="mb-4">
-                  Cơm tấm sườn nướng là một món ăn truyền thống của Việt Nam, đặc biệt phổ biến ở miền Nam. Món ăn bao gồm cơm tấm (gạo tấm) được nấu chín mềm, kèm theo sườn heo nướng thơm lừng, ăn kèm với đồ chua (củ cải và cà rốt ngâm), dưa leo, cà chua và nước mắm pha chua ngọt đặc trưng.
+                  Bún chả Hà Nội là một trong những món ăn đại diện cho ẩm thực Thủ đô, được bạn bè quốc tế yêu thích. Món ăn là sự kết hợp tinh tế giữa thịt nướng thơm lừng, nước chấm chua ngọt đậm đà, bún tươi và rau sống thanh mát.
                 </p>
                 <p class="mb-4">
-                  Sườn heo được ướp với các gia vị đặc biệt như nước mắm, đường, tỏi, hành, tiêu và các gia vị khác, sau đó được nướng trên than hoa cho đến khi chín vàng, thơm ngon. Phần thịt sườn mềm, ngọt, kết hợp với lớp ngoài hơi cháy cạnh tạo nên hương vị đặc trưng khó quên.
+                  Tại Món Ngon Restaurant, chúng tôi sử dụng thịt ba chỉ và nạc vai tươi ngon, tẩm ướp theo công thức gia truyền và nướng trên than hoa đúng điệu. Chả miếng vàng ruộm, cháy cạnh nhưng vẫn giữ được độ mềm ngọt; chả viên thơm phức mùi hành tỏi.
                 </p>
                 <p>
-                  Món ăn thường được phục vụ kèm theo một chén nước mắm pha chua ngọt đặc biệt, có thể thêm các lựa chọn như trứng ốp la, chả, bì tùy theo sở thích của thực khách. Đây là một món ăn đầy đủ dinh dưỡng, thơm ngon và rất phù hợp cho bữa trưa hoặc bữa tối.
+                  Nước chấm được pha từ nước mắm ngon, kết hợp cùng dấm, đường, tỏi, ớt và đu đủ, cà rốt muối chua giòn sần sật. Khi ăn, gắp một đũa bún, nhúng vào bát nước chấm ngập thịt, kèm thêm chút rau sống, bạn sẽ cảm nhận được trọn vẹn hương vị tuyệt vời khó quên.
                 </p>
               </div>
             </div>
@@ -458,43 +491,30 @@
               <div class="prose max-w-none">
                 <h3 class="text-lg font-semibold mb-4">Thành phần chính</h3>
                 <ul class="list-disc pl-5 mb-6">
-                  <li>Gạo tấm</li>
-                  <li>Sườn heo</li>
-                  <li>Hành tím, tỏi</li>
-                  <li>Đường, muối, tiêu</li>
-                  <li>Nước mắm</li>
-                  <li>Dầu ăn</li>
-                  <li>Hành lá</li>
+                  <li>Thịt heo (Ba chỉ, Nạc vai)</li>
+                  <li>Bún tươi</li>
+                  <li>Đu đủ, Cà rốt</li>
+                  <li>Rau sống (Xà lách, Kinh giới, Tía tô,...)</li>
+                  <li>Gia vị: Nước mắm, Đường, Dấm, Tỏi, Ớt, Tiêu, Hành tím</li>
                 </ul>
                 
-                <h3 class="text-lg font-semibold mb-4">Gia vị ướp sườn</h3>
+                <h3 class="text-lg font-semibold mb-4">Cam kết chất lượng</h3>
                 <ul class="list-disc pl-5 mb-6">
-                  <li>Nước mắm</li>
-                  <li>Đường</li>
-                  <li>Tỏi băm</li>
-                  <li>Hành tím băm</li>
-                  <li>Tiêu đen</li>
-                  <li>Dầu hào</li>
-                  <li>Mật ong</li>
+                  <li>Thịt tươi nhập trong ngày</li>
+                  <li>Không sử dụng phẩm màu hay chất bảo quản</li>
+                  <li>Rau sạch chuẩn VietGAP</li>
+                  <li>Nướng than hoa 100%</li>
                 </ul>
                 
                 <h3 class="text-lg font-semibold mb-4">Thông tin dinh dưỡng</h3>
                 <div class="grid grid-cols-2 gap-4 mb-4">
                   <div>
                     <p class="font-medium">Calo:</p>
-                    <p>550-650 kcal</p>
+                    <p>~500-600 kcal/suất</p>
                   </div>
                   <div>
                     <p class="font-medium">Protein:</p>
-                    <p>25-30g</p>
-                  </div>
-                  <div>
-                    <p class="font-medium">Carbohydrate:</p>
-                    <p>70-80g</p>
-                  </div>
-                  <div>
-                    <p class="font-medium">Chất béo:</p>
-                    <p>15-20g</p>
+                    <p>25g</p>
                   </div>
                 </div>
               </div>
@@ -679,8 +699,9 @@
             
             <!-- Product Card -->
             <div class="bg-white rounded-xl overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 group">
-              <a href="product.html?id=com-suon" class="block relative">
-                <img src="https://i.postimg.cc/7ZH7m8p5/image.png" alt="Bún thịt nướng" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+              <a href="product.html?id=com-ga" class="block relative">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" alt="Cơm gà xối mỡ" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-3 right-3 bg-secondary-600 text-white text-xs px-2 py-1 rounded-full">Mới</span>
               </a>
               <div class="p-4">
                 <div class="flex items-center gap-1 text-amber-500 mb-2">
@@ -688,18 +709,18 @@
                   <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
                   <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
                   <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                  <i data-lucide="star" class="h-4 w-4"></i>
-                  <span class="text-xs text-gray-500 ml-1">(76)</span>
+                  <i data-lucide="star-half" class="h-4 w-4 fill-amber-500"></i>
+                  <span class="text-xs text-gray-500 ml-1">(86)</span>
                 </div>
                 <h3 class="font-medium text-gray-800 mb-1 group-hover:text-primary-600 transition-colors">
-                  <a href="product.html?id=com-suon">Bún thịt nướng</a>
+                  <a href="product.html?id=com-ga">Cơm gà xối mỡ</a>
                 </h3>
                 <p class="text-sm text-gray-600 mb-3 line-clamp-2">
-                  Bún với thịt heo nướng, chả giò, rau sống và nước mắm
+                  Cơm với gà xối mỡ giòn thơm, da giòn rụm, thịt mềm ngọt
                 </p>
                 <div class="flex items-center justify-between">
                   <div>
-                    <span class="font-bold text-primary-600">65.000₫</span>
+                    <span class="font-bold text-primary-600">50.000₫</span>
                   </div>
                   <button class="p-2 rounded-full bg-primary-50 text-primary-600 hover:bg-primary-100 transition-colors">
                     <i data-lucide="plus" class="h-5 w-5"></i>
@@ -849,13 +870,13 @@
           <h3 class="text-lg font-semibold mb-6">Thông tin</h3>
           <ul class="space-y-3">
             <li>
-              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+              <a href="gioithieu.html" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
                 <i data-lucide="chevron-right" class="h-4 w-4"></i>
                 Giới thiệu
               </a>
             </li>
             <li>
-              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
+              <a href="shop.html" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
                 <i data-lucide="chevron-right" class="h-4 w-4"></i>
                 Cửa hàng
               </a>
@@ -915,7 +936,7 @@
       <div class="border-t border-gray-800 mt-12 pt-8">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
           <p class="text-gray-500 text-sm">
-            © 2025 Món Ngon Express. Tất cả quyền được bảo lưu.
+            © 2026 Món Ngon Express by tanbaycu
           </p>
           <div class="flex items-center gap-4">
             <img src="https://i.imgur.com/ZTEvBG5.png" alt="Payment methods" class="h-8">
@@ -943,16 +964,36 @@
       {
         id: "com-suon",
         name: "Cơm tấm sườn nướng",
-        description: "Cơm tấm với sườn heo nướng thơm ngon, kèm đồ chua và nước mắm",
+        description: "Cơm tấm Sài Gòn trứ danh với sườn nướng ngũ vị thấm đẫm gia vị, chả trứng vàng ươm và bì heo giòn sần sật.",
         price: 55000,
         image: "https://i.postimg.cc/J4nMqpp1/thuong-thuc-huong-vi-doc-dao-voi-com-tam-suon-bo-nuong-vi-pho-20230803094524-386999.jpg",
         category: "com",
         dietary: ["meat"],
         rating: 4.8,
         reviewCount: 120,
+        tags: ["bestseller", "recommend"],
+        longDescription: `
+          <p class="mb-4"><strong>Cơm tấm sườn nướng</strong> là món ăn đặc sản "huyền thoại" của Sài Gòn, mang hương vị đậm đà khó quên.</p>
+          <p class="mb-4">Tại Món Ngon Express, chúng tôi chăm chút từng thành phần:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Sườn nướng:</strong> Sườn cốt lết được tuyển chọn kỹ, ướp với mật ong và các loại gia vị thượng hạng trong suốt 12 giờ, nướng trên than hoa cho màu vàng nâu óng ánh, thơm lừng và mềm ngọt.</li>
+            <li><strong>Cơm tấm:</strong> Nấu từ hạt gạo tấm mẳn, nở xốp, trắng tinh, giữ được độ dẻo thơm đặc trưng.</li>
+            <li><strong>Chả trứng & Bì:</strong> Chả trứng hấp béo ngậy với thịt bằm, nấm mèo; Bì heo được xắt sợi nhuyễn, trộn thính gạo rang thơm phức.</li>
+            <li><strong>Nước mắm:</strong> Nước mắm chua ngọt "thần thánh", kẹo sệt, rưới lên cơm tạo nên sự hòa quyện tuyệt vời.</li>
+          </ul>
+        `,
+        ingredients: [
+          "Sườn cốt lết heo",
+          "Gạo tấm thơm",
+          "Trứng gà, thịt bằm (Chả)",
+          "Da heo, thính gạo (Bì)",
+          "Mỡ hành, Tóp mỡ",
+          "Đồ chua (Cà rốt, Củ cải)",
+          "Nước mắm gia truyền"
+        ],
         images: [
+          "https://i.postimg.cc/J4nMqpp1/thuong-thuc-huong-vi-doc-dao-voi-com-tam-suon-bo-nuong-vi-pho-20230803094524-386999.jpg",
           "https://i.postimg.cc/zXc5PTQT/mon-com-tam.jpg",
-          "https://i.postimg.cc/jjzb5mSh/image-9.png",
           "https://i.postimg.cc/N0htQBBM/Cach-lam-com-tam-suon-bi-174771141-10222974590285980-4766378650033100313-n-1620088151-815-width2048h.jpg",
           "https://i.postimg.cc/52Q1c6cT/7-Hoan-thien-thanh-pham-1-6244-1709800134.jpg"
         ],
@@ -962,45 +1003,98 @@
             { name: 'Lớn', price: 10000 }
           ],
           extras: [
+            { name: 'Thêm sườn', price: 25000 },
             { name: 'Thêm trứng ốp la', price: 10000 },
             { name: 'Thêm chả', price: 15000 },
-            { name: 'Thêm bì', price: 5000 }
+            { name: 'Thêm bì', price: 5000 },
+            { name: 'Thêm cơm', price: 5000 }
           ]
         }
       },
       {
         id: "com-ga",
         name: "Cơm gà xối mỡ",
-        description: "Cơm với gà xối mỡ giòn thơm, kèm nước mắm gừng đặc biệt",
+        description: "Cơm gà xối mỡ là món ăn hấp dẫn với miếng gà được chiên giòn rụm bên ngoài nhưng vẫn giữ được độ mềm ngọt bên trong. Cơm được nấu từ nước luộc gà thơm lừng, có màu vàng óng đẹp mắt.",
         price: 50000,
-        image: "https://i.postimg.cc/fybn8bjH/image.png",
+        image: "https://i.pinimg.com/originals/a6/50/66/a65066db6501257404313f8c85923986.jpg",
         category: "com",
         dietary: ["meat"],
-        rating: 4.5,
-        reviewCount: 86,
-        tags: ["new"],
+        rating: 4.6,
+        reviewCount: 124,
+        tags: ["new", "bestseller"],
+        longDescription: `
+          <p class="mb-4"><strong>Cơm gà xối mỡ</strong> là một trong những món ăn "quốc dân" được yêu thích nhất bởi hương vị đậm đà và sự kết hợp hoàn hảo giữa cơm và gà.</p>
+          <p class="mb-4">Điểm đặc biệt của món ăn tại Món Ngon Express:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Gà xối mỡ:</strong> Đùi gà góc tư to bản được tẩm ướp gia vị thấm đều, sau đó chiên xối mỡ theo kỹ thuật đặc biệt giúp da gà giòn tan rôm rốp mà thịt bên trong vẫn mềm mọng nước, không bị khô.</li>
+            <li><strong>Cơm chiên:</strong> Cơm được nấu từ nước luộc gà và nghệ tươi tạo nên màu vàng óng ả đẹp mắt, hạt cơm dẻo tơi, được chiên sơ thơm phức.</li>
+            <li><strong>Đồ ăn kèm:</strong> Dưa leo, cà chua tươi mát và đồ chua (đu đủ, cà rốt ngâm) giúp cân bằng vị giác, giảm độ ngấy của món chiên.</li>
+            <li><strong>Nước chấm:</strong> Nước mắm gừng tỏi ớt pha kẹo, đậm đà, cay nồng vừa phải, là linh hồn của món ăn này.</li>
+          </ul>
+          <p>Món ăn thích hợp cho cả bữa trưa và bữa tối, cung cấp đầy đủ năng lượng cho một ngày làm việc.</p>
+        `,
+        ingredients: [
+          "Đùi gà góc tư",
+          "Gạo thơm",
+          "Nghệ tươi",
+          "Dưa leo, cà chua",
+          "Đu đủ, cà rốt",
+          "Gừng, tỏi, ớt",
+          "Gia vị truyền thống"
+        ],
+        images: [
+          "https://i.pinimg.com/originals/a6/50/66/a65066db6501257404313f8c85923986.jpg",
+          "https://cdn.tgdd.vn/2021/04/CookProduct/1200-1200x676-3.jpg",
+          "https://monngonmoingay.com/wp-content/uploads/2015/08/ComGaXoiMo-600x362.jpg",
+          "https://statics.vinpearl.com/com-ga-xoi-mo-01_1628393526.jpg"
+        ],
         options: {
           sizes: [
             { name: 'Thường', price: 0 },
             { name: 'Lớn', price: 10000 }
           ],
           extras: [
-            { name: 'Thêm gà', price: 20000 },
-            { name: 'Thêm trứng ốp la', price: 10000 }
+            { name: 'Thêm gà', price: 25000 },
+            { name: 'Thêm trứng ốp la', price: 10000 },
+            { name: 'Thêm canh rong biển', price: 5000 },
+            { name: 'Thêm sốt mắm tỏi', price: 0 }
           ]
         }
       },
       {
         id: "pho-bo",
         name: "Phở bò tái nạm",
-        description: "Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm",
+        description: "Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm, hòa quyện cùng bánh phở dai ngon.",
         price: 65000,
-        image: "https://i.postimg.cc/R0qW1c5j/image.png",
+        image: "https://i.pinimg.com/736x/8e/3e/2d/8e3e2d786fa05d8f28962c6762319f6a.jpg",
         category: "pho",
         dietary: ["meat"],
         rating: 4.8,
         reviewCount: 95,
         tags: ["bestseller"],
+        longDescription: `
+          <p class="mb-4"><strong>Phở bò tái nạm</strong> là món ăn truyền thống mang đậm hương vị Việt Nam. Sự kết hợp giữa nước dùng thanh ngọt được hầm từ xương bò và sá sùng trong nhiều giờ, cùng với bánh phở trắng ngần.</p>
+          <p class="mb-4">Điểm đặc biệt của Phở tại Món Ngon Express:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Nước dùng:</strong> Trong veo, ngọt thanh tự nhiên từ xương hầm, dậy mùi thơm của quế, hồi, thảo quả.</li>
+            <li><strong>Thịt bò:</strong> Thịt bò tái mềm ngọt, nạm bò giòn sần sật được thái bản to vừa ăn.</li>
+            <li><strong>Bánh phở:</strong> Tươi mới mỗi ngày, không hàn the, độ dai vừa phải.</li>
+            <li><strong>Rau sống:</strong> Ăn kèm với các loại rau thơm tươi sạch, giá trụng, chanh ớt tươi.</li>
+          </ul>
+        `,
+        ingredients: [
+          "Bánh phở tươi",
+          "Thịt bò tái, nạm bò",
+          "Nước dùng xương hầm",
+          "Hành tây, hành lá, ngò rí",
+          "Gia vị phở truyền thống (quế, hồi...)"
+        ],
+        images: [
+          "https://i.pinimg.com/736x/8e/3e/2d/8e3e2d786fa05d8f28962c6762319f6a.jpg",
+          "https://cdn.tgdd.vn/2021/07/CookProduct/1200-1200x676-18.jpg",
+          "https://static.vinwonders.com/production/pho-bo-ha-noi-1.jpg",
+          "https://cdn.daotaobeptruong.vn/wp-content/uploads/2020/11/pho-bo-ha-noi.jpg"
+        ],
         options: {
           sizes: [
             { name: 'Nhỏ', price: 0 },
@@ -1009,28 +1103,298 @@
           ],
           extras: [
             { name: 'Thêm thịt bò', price: 20000 },
-            { name: 'Thêm bò viên', price: 15000 }
+            { name: 'Thêm bò viên', price: 15000 },
+            { name: 'Thêm quẩy', price: 5000 },
+            { name: 'Thêm trứng trần', price: 5000 }
           ]
         }
       },
       {
         id: "bun-cha",
         name: "Bún chả Hà Nội",
-        description: "Bún chả với thịt nướng thơm lừng, nước mắm chua ngọt đặc trưng Hà Nội",
+        description: "Bún chả với thịt nướng thơm lừng, nước mắm chua ngọt đặc trưng Hà Nội, kèm nem rán giòn rụm.",
         price: 60000,
-        image: "https://i.postimg.cc/Bnnbsx6X/image.png",
+        image: "https://i.postimg.cc/8k9hpv8b/image.png",
         category: "pho",
         dietary: ["meat"],
-        rating: 4.7,
-        reviewCount: 78,
+        rating: 4.9,
+        reviewCount: 156,
+        tags: ["bestseller", "delicacy"],
+        longDescription: `
+          <p class="mb-4"><strong>Bún chả Hà Nội</strong> - Tinh hoa ẩm thực đất Kinh Kỳ, món ăn đã làm say lòng biết bao thực khách quốc tế.</p>
+          <p class="mb-4">Tại Món Ngon Express, chúng tôi giữ trọn vẹn hương vị truyền thống:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Chả nướng:</strong> Gồm chả viên (thịt băm tẩm ướp cầu kỳ) và chả miếng (thịt ba chỉ thái mỏng), nướng trên than hoa đượm lửa cho dậy mùi thơm quyến rũ, xém cạnh nhưng vẫn mềm ngọt.</li>
+            <li><strong>Nước chấm:</strong> Được pha chế theo công thức gia truyền, cân bằng hoàn hảo giữa vị mặn - ngọt - chua - cay, thêm chút đu đủ, cà rốt giòn sần sật.</li>
+            <li><strong>Bún rối:</strong> Sợi bún trắng ngần, mềm mướt, được lấy mới mỗi ngày.</li>
+            <li><strong>Nem rán (Chả giò):</strong> Vỏ bánh đa nem mỏng tang, giòn tan, nhân thịt nấm hương mộc nhĩ đậm đà (đi kèm trong combo đặc biệt).</li>
+            <li><strong>Rau sống:</strong> Xà lách, tía tô, kinh giới, rau thơm các loại, tươi sạch chuẩn VietGAP.</li>
+          </ul>
+        `,
+        ingredients: [
+          "Thịt heo (nạc vai, ba chỉ)",
+          "Bún tươi",
+          "Nước mắm cốt",
+          "Đu đủ, cà rốt",
+          "Nem rán (Chả giò)",
+          "Rau sống đa dạng",
+          "Tỏi, ớt, hạt tiêu"
+        ],
+        images: [
+          "https://i.postimg.cc/8k9hpv8b/image.png",
+          "https://file.hstatic.net/1000394081/file/bun-cha-ha-noi-thuy-khue_13998fde147c474092497d3914cb5f58_grande.jpg",
+          "https://cdn.tgdd.vn/Files/2017/03/23/964402/cach-lam-bun-cha-ha-noi-truyen-thong-ngon-tai-nha-202201240957252656.jpg",
+          "https://static.vinwonders.com/production/bun-cha-ha-noi-1.jpg"
+        ],
         options: {
           sizes: [
             { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 15000 }
+            { name: 'Lớn (Thêm thịt)', price: 15000 },
+            { name: 'Đặc biệt (Thêm nem)', price: 25000 }
           ],
           extras: [
-            { name: 'Thêm thịt', price: 20000 },
-            { name: 'Thêm nem rán', price: 15000 }
+            { name: 'Thêm chả viên', price: 20000 },
+            { name: 'Thêm chả miếng', price: 20000 },
+            { name: 'Thêm nem rán (1 cái)', price: 10000 },
+            { name: 'Thêm bún', price: 5000 },
+            { name: 'Rau sống thêm', price: 0 }
+          ]
+        }
+      },
+      {
+        id: "banh-mi-thit",
+        name: "Bánh mì thịt",
+        description: "Bánh mì giòn rụm với 3 loại thịt nguội, pate gan nhà làm béo ngậy và đồ chua, rau thơm thanh mát.",
+        price: 25000,
+        image: "https://i.postimg.cc/tC6FYgpG/image.png",
+        category: "banh-mi",
+        dietary: ["meat"],
+        rating: 4.6,
+        reviewCount: 150,
+        tags: ["bestseller", "musttry", "traditional"],
+        longDescription: `
+          <p class="mb-4"><strong>Bánh mì thịt</strong> - "Bản giao hưởng" của ẩm thực đường phố Việt Nam.</p>
+          <p class="mb-4">Sự kết hợp hoàn hảo giữa vỏ bánh mì nướng giòn tan và nhân thịt đậm đà:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Vỏ bánh:</strong> Nướng mới liên tục, nóng hổi, giòn rụm bên ngoài, mềm xốp bên trong.</li>
+            <li><strong>Nhân thịt:</strong> Gồm chả lụa, thịt nguội (jambon), và thịt xá xíu đỏ au mọng nước.</li>
+            <li><strong>Pate gan:</strong> Công thức gia truyền, thơm béo, không hôi, trải đều lớp nền đậm đà.</li>
+            <li><strong>Sốt bơ trứng:</strong> Béo ngậy, vàng óng, làm dịu vị mặn của thịt.</li>
+            <li><strong>Rau củ:</strong> Dưa leo giòn tan, đồ chua (cà rốt, củ cải) chua ngọt chống ngán, ngò rí và ớt sừng cay nồng.</li>
+          </ul>
+        `,
+        ingredients: [
+          "Bánh mì tươi",
+          "Pate gan heo",
+          "Chả lụa, Jambon, Thịt xá xíu",
+          "Bơ trứng (Mayonnaise hand-made)",
+          "Đồ chua, Dưa leo",
+          "Ngò rí, Hành lá, Ớt",
+          "Nước tương, Muối tiêu"
+        ],
+        images: [
+          "https://i.postimg.cc/tC6FYgpG/image.png",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg/1200px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg",
+          "https://cdn.tgdd.vn/2021/05/CookProduct/Banh-mi-thit-heo-quay-thumb-620x620.jpg"
+        ],
+        options: {
+          sizes: [
+            { name: 'Thường', price: 0 },
+            { name: 'Nhiều thịt', price: 10000 },
+            { name: 'Nhiều Pate', price: 5000 }
+          ],
+          extras: [
+            { name: 'Thêm trứng ốp la', price: 8000 },
+            { name: 'Thêm chả lụa', price: 5000 },
+            { name: 'Thêm phô mai', price: 5000 },
+            { name: 'Không ớt', price: 0 },
+            { name: 'Không rau', price: 0 }
+          ]
+        }
+      },
+      {
+        id: "banh-mi-cha-ca",
+        name: "Bánh mì chả cá",
+        description: "Hương vị biển cả - Chả cá thu Nha Trang quết tay thủ công, chiên vàng ươm, kẹp cùng rau răm thơm nồng và nước sốt tỏi ớt chua ngọt.",
+        price: 30000,
+        image: "https://i.postimg.cc/Mp8VR8pM/image.png",
+        category: "banh-mi",
+        dietary: ["seafood"],
+        rating: 4.8,
+        reviewCount: 95,
+        tags: ["musttry", "new"],
+        longDescription: `
+          <p class="mb-4"><strong>Bánh mì chả cá</strong> - Đặc sản biển cả giữa lòng phố thị.</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Chả cá:</strong> Được làm từ cá thu tươi quết tay thủ công, dai ngon tự nhiên, không hàn the.</li>
+            <li><strong>Nước sốt:</strong> Sốt tỏi ớt chua ngọt đặc biệt, dậy mùi chanh cốm.</li>
+            <li><strong>Rau ăn kèm:</strong> Rau răm cay nhẹ, dưa leo giòn tan.</li>
+          </ul>
+        `,
+        ingredients: [
+          "Bánh mì tươi",
+          "Chả cá thu Nha Trang",
+          "Rau răm, Dưa leo",
+          "Sốt tỏi ớt chua ngọt"
+        ],
+        images: [
+          "https://i.postimg.cc/Mp8VR8pM/image.png"
+        ],
+        options: {
+          sizes: [
+            { name: 'Thường', price: 0 },
+            { name: 'Thêm chả cá', price: 15000 }
+          ],
+          extras: [
+            { name: 'Thêm sốt cay', price: 0 }
+          ]
+        }
+      },
+      {
+        id: "burger-ga",
+        name: "Burger gà giòn",
+        description: "Burger với thịt gà chiên giòn rụm, rau xà lách tươi và sốt mayonnaise béo ngậy.",
+        price: 45000,
+        image: "https://i.postimg.cc/N0sXJ7TQ/image.png",
+        category: "mon-an-nhanh",
+        dietary: ["meat"],
+        rating: 4.5,
+        reviewCount: 110,
+        tags: ["sale"],
+        longDescription: `
+           <p class="mb-4"><strong>Lưu ý:</strong> Mua size Lớn tặng ngay 1 Coca tươi mát!</p>
+           <p>Thịt gà được tẩm ướp gia vị bí truyền, chiên giòn tan nhưng vẫn giữ được độ mọng nước bên trong.</p>
+        `,
+        ingredients: [
+          "Vỏ bánh burger mè",
+          "Thịt gà chiên giòn",
+          "Xà lách, Cà chua",
+          "Sốt Mayonnaise"
+        ],
+        images: [
+          "https://i.postimg.cc/N0sXJ7TQ/image.png"
+        ],
+        options: {
+          sizes: [
+            { name: 'Thường', price: 0 },
+            { name: 'Lớn (Tặng Coca)', price: 15000 }
+          ],
+          extras: [
+             { name: 'Thêm phô mai', price: 5000 },
+             { name: 'Thêm khoai tây chiên', price: 15000 }
+          ]
+        }
+      },
+      {
+        id: "pizza-hai-san",
+        name: "Pizza Hải Sản Nhiệt Đới",
+        description: "Đế bánh nướng giòn tan, phủ đầy tôm tươi, mực giòn và phô mai Mozzarella thượng hạng.",
+        price: 129000,
+        image: "https://i.postimg.cc/tgBxLZtW/image.png",
+        category: "mon-an-nhanh",
+        dietary: ["seafood"],
+        rating: 4.7,
+        reviewCount: 38,
+        tags: ["bestseller", "spicy"],
+        longDescription: `
+          <p class="mb-4"><strong>Pizza Hải Sản</strong> - Bữa tiệc vị giác từ đại dương.</p>
+          <p>Hương vị tươi ngon của hải sản kết hợp cùng sốt cà chua Ý và phô mai béo ngậy:</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+            <li><strong>Đế bánh:</strong> Ủ bột tươi mỗi ngày, nướng củi thơm lừng.</li>
+            <li><strong>Topping:</strong> Tôm sú bóc vỏ, mực ống tươi, thanh cua và ớt chuông.</li>
+            <li><strong>Phô mai:</strong> Lớp Mozzarella dày dặn, kéo sợi hấp dẫn.</li>
+          </ul>
+        `,
+        ingredients: ["Đế Pizza tươi", "Tôm, Mực, Thanh cua", "Phô mai Mozzarella", "Sốt cà chua Ý", "Ớt chuông, Hành tây"],
+        images: ["https://i.postimg.cc/tgBxLZtW/image.png"],
+        options: {
+          sizes: [
+            { name: 'Nhỏ (20cm)', price: 0 },
+            { name: 'Vừa (24cm)', price: 40000 },
+            { name: 'Lớn (30cm)', price: 80000 }
+          ],
+          extras: [
+            { name: 'Đế dày', price: 0 },
+            { name: 'Đế mỏng giòn', price: 0 },
+            { name: 'Viền phô mai', price: 25000 },
+            { name: 'Viền xúc xích', price: 30000 },
+            { name: 'Gấp đôi phô mai', price: 20000 },
+            { name: 'Thêm hải sản', price: 35000 }
+          ]
+        }
+      },
+      {
+        id: "tra-sua",
+        name: "Trà Sữa Trân Châu Đường Đen",
+        description: "Trà đen ủ lạnh 12h kết hợp sữa tươi thanh trùng và trân châu đường đen dẻo dai.",
+        price: 35000,
+        image: "https://i.postimg.cc/6Qbcx5d2/image.png",
+        category: "do-uong",
+        dietary: ["vegetarian"],
+        rating: 4.9,
+        reviewCount: 205,
+        tags: ["bestseller", "musttry"],
+        longDescription: `
+          <p class="mb-4"><strong>Trà Sữa Quốc Dân</strong> - Vị ngon khó cưỡng.</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+             <li><strong>Trà:</strong> Sử dụng trà đen Ceylon ủ lạnh để giữ trọn hương thơm.</li>
+             <li><strong>Sữa:</strong> Sữa tươi nguyên kem béo ngậy.</li>
+             <li><strong>Trân châu:</strong> Nấu mới mỗi 4 tiếng, giữ độ dai dẻo hoàn hảo, thấm đẫm vị đường đen Hàn Quốc.</li>
+          </ul>
+        `,
+        ingredients: ["Trà đen Ceylon", "Sữa tươi thanh trùng", "Đường đen Hàn Quốc", "Trân châu Tapioca"],
+        images: ["https://i.postimg.cc/6Qbcx5d2/image.png"],
+        options: {
+          sizes: [
+            { name: 'Size M', price: 0 },
+            { name: 'Size L', price: 8000 }
+          ],
+          extras: [
+            { name: 'Đường 100%', price: 0 }, { name: 'Đường 50%', price: 0 }, { name: 'Không đường', price: 0 },
+            { name: 'Đá 100%', price: 0 }, { name: 'Đá 50%', price: 0 }, { name: 'Không đá', price: 0 },
+            { name: 'Trân châu đen', price: 5000 }, { name: 'Trân châu trắng', price: 5000 },
+            { name: 'Pudding trứng', price: 7000 }, { name: 'Kem Cheese', price: 10000 }
+          ]
+        }
+      },
+      {
+        id: "ca-phe-sua-da",
+        name: "Cà Phê Sữa Đá Sài Gòn",
+        description: "Cà phê rang xay nguyên chất pha phin truyền thống, kết hợp cùng sữa đặc béo ngậy.",
+        price: 29000,
+        image: "https://i.postimg.cc/63N33CVD/image.png",
+        category: "do-uong",
+        dietary: ["vegetarian"],
+        rating: 4.8,
+        reviewCount: 98,
+        tags: ["bestseller", "traditional"],
+        longDescription: `
+          <p class="mb-4"><strong>Cà Phê Sữa Đá Sài Gòn</strong> - Hương vị đánh thức mọi giác quan.</p>
+          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+             <li><strong>Cà phê:</strong> Robusta & Arabica được tuyển chọn, rang mộc và pha phin chậm.</li>
+             <li><strong>Sữa:</strong> Sữa đặc có đường cao cấp tạo độ béo mượt mà.</li>
+             <li><strong>Hương vị:</strong> Đậm đà, đắng nhẹ hậu vị ngọt, thơm nồng nàn.</li>
+          </ul>
+        `,
+        ingredients: ["Cà phê rang mộc", "Sữa đặc béo", "Đá viên tinh khiết"],
+        images: ["https://i.postimg.cc/63N33CVD/image.png"],
+        options: {
+          sizes: [
+            { name: 'Size M', price: 0 },
+            { name: 'Size L', price: 10000 }
+          ],
+          extras: [
+            { name: 'Nhiều sữa (Ngọt)', price: 0 },
+            { name: 'Sữa vừa (Chuẩn)', price: 0 },
+            { name: 'Ít sữa (Đậm vị)', price: 0 },
+            { name: 'Đá 100%', price: 0 },
+            { name: 'Đá 70%', price: 0 },
+            { name: 'Đá 50%', price: 0 },
+            { name: 'Không đá', price: 0 },
+            { name: 'Thêm shot Espresso', price: 10000 },
+            { name: 'Thêm sữa đặc', price: 5000 },
+            { name: 'Thêm kem béo', price: 10000 },
+            { name: 'Thêm trân châu đen', price: 5000 }
           ]
         }
       }
@@ -1141,7 +1505,78 @@
           }
         });
       }
+
+      // Update Description Tab
+      const descriptionTab = document.querySelector('#description-tab .prose');
+      if (descriptionTab) {
+        if (product.longDescription) {
+          descriptionTab.innerHTML = product.longDescription;
+        } else {
+          // Fallback if no longDescription
+          descriptionTab.innerHTML = `<p>${product.description}</p>`;
+        }
+      }
+
+      // Update Ingredients Tab
+      const ingredientsTab = document.getElementById('ingredients-tab');
+      if (ingredientsTab) {
+          if (product.ingredients && product.ingredients.length > 0) {
+              ingredientsTab.innerHTML = `
+                  <h4 class="font-medium text-gray-800 mb-4">Thành phần chính:</h4>
+                  <ul class="space-y-3">
+                     ${product.ingredients.map(item => `
+                       <li class="flex items-start gap-3">
+                         <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0"></div>
+                         <span class="text-gray-700">${item}</span>
+                       </li>
+                     `).join('')}
+                  </ul>
+              `;
+          } else {
+              ingredientsTab.innerHTML = '<p class="text-gray-500 italic">Thông tin thành phần đang được cập nhật.</p>';
+          }
+      }
       
+      // Update Reviews Summary
+      // Find the reviews tab content
+      const reviewsTab = document.getElementById('reviews-tab');
+      if (reviewsTab) {
+        // Update big number
+        const bigRating = reviewsTab.querySelector('.text-5xl');
+        if (bigRating) bigRating.textContent = product.rating;
+        
+        // Update review count text
+        const reviewCountText = reviewsTab.querySelector('.text-sm.text-gray-600');
+        if (reviewCountText && !reviewCountText.textContent.includes('%')) { // Avoid updating progress bars percentages
+             reviewCountText.textContent = `${product.reviewCount} đánh giá`;
+        } else {
+             // More specific selector if possible
+             const summaryContainer = reviewsTab.querySelector('.flex.flex-col.items-center');
+             if (summaryContainer) {
+                 const countEl = summaryContainer.querySelector('.text-sm.text-gray-600');
+                 if (countEl) countEl.textContent = `${product.reviewCount} đánh giá`;
+             }
+        }
+
+        // Update Big Stars
+        const bigStarsContainer = reviewsTab.querySelector('.flex.items-center.gap-1.text-amber-500.my-1');
+        if (bigStarsContainer) {
+            const bigStars = bigStarsContainer.querySelectorAll('i');
+            bigStars.forEach((star, i) => {
+               if (i < Math.floor(product.rating)) {
+                 star.classList.add('fill-amber-500');
+               } else if (i === Math.floor(product.rating) && product.rating % 1 >= 0.5) {
+                   // Handle half star if Lucide supports it or just fill/unfill
+                   // Lucide doesn't update icon type easily here without re-render, so just fill if close to full
+                   // Or assuming integer stars for simplicity or simple fill logic
+                   star.classList.add('fill-amber-500'); 
+               } else {
+                 star.classList.remove('fill-amber-500');
+               }
+            });
+        }
+      }
+
       // Update sizes
       if (product.options && product.options.sizes) {
         const sizesContainer = document.getElementById('product-sizes');
@@ -1441,5 +1876,6 @@
     }
   </script>
   <script src="init-lucide.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

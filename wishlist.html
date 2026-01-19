@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách yêu thích - Món Ngon Express</title>
+<meta name="description" content="Danh sách các món ăn bạn đã lưu lại">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Be Vietnam Pro"', 'sans-serif'],
+        },
+        colors: {
+          primary: {
+            50: '#fff0f0', 100: '#ffe1e1', 200: '#ffc7c7', 300: '#ffa0a0', 400: '#ff7878',
+            500: '#ff5252', 600: '#ff3838', 700: '#ff1f1f', 800: '#e60000', 900: '#c00000', 950: '#7a0000',
+          },
+        },
+        boxShadow: {
+            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <!-- Reuse Header from index/menu structure (simplified for brevity in this task but robust enough) -->
+  <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-white/90 backdrop-blur-md shadow-soft">
+  <div class="container mx-auto px-4">
+    <div class="flex h-20 items-center justify-between">
+      <div class="flex items-center">
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <i data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+        </button>
+        
+        <a href="index.html" class="flex items-center gap-2 font-bold text-2xl ml-2 md:ml-0 group">
+          <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="utensils" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <span class="text-primary-600">Món</span>
+            <span class="text-gray-800">Ngon</span>
+          </div>
+        </a>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Trang chủ</a>
+        <a href="menu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Thực đơn</a>
+        <a href="shop.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Cửa hàng</a>
+        <a href="gioithieu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Giới thiệu</a>
+        <a href="lienhe.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Liên hệ</a>
+      </nav>
+      
+      <div class="flex items-center gap-5">
+        <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
+        </button>
+        <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-colors text-primary-600">
+          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  </header>
+
+  <!-- Mobile Menu Placeholder (Hidden by default) -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden">
+    <div class="fixed inset-y-0 left-0 w-[300px] bg-white shadow-xl p-5" id="mobile-menu-container">
+      <div class="flex justify-between items-center mb-5">
+         <span class="font-bold text-xl">Menu</span>
+         <button id="close-mobile-menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="flex flex-col gap-3">
+        <a href="index.html" class="flex gap-2"><i data-lucide="home"></i> Trang chủ</a>
+        <a href="menu.html" class="flex gap-2"><i data-lucide="menu"></i> Thực đơn</a>
+        <a href="shop.html" class="flex gap-2"><i data-lucide="map-pin"></i> Cửa hàng</a>
+        <a href="gioithieu.html" class="flex gap-2"><i data-lucide="info"></i> Giới thiệu</a>
+        <a href="lienhe.html" class="flex gap-2"><i data-lucide="phone"></i> Liên hệ</a>
+        <div class="border-t my-2"></div>
+        <a href="login.html" id="mobile-login-link" class="flex gap-2"><i data-lucide="user"></i> Đăng nhập</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="flex-1 container mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Danh sách yêu thích</h1>
+    <div class="text-center py-16 bg-white rounded-xl shadow-soft">
+      <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="heart" class="h-8 w-8 text-gray-400"></i>
+      </div>
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">Chưa có món yêu thích nào</h2>
+      <p class="text-gray-500 mb-6">Hãy thả tim các món ăn bạn yêu thích để xem lại tại đây nhé!</p>
+      <a href="menu.html" class="bg-primary-600 text-white px-6 py-3 rounded-full hover:bg-primary-700 transition-colors inline-block">
+        Khám phá thực đơn
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-gray-900 text-white py-10 mt-auto">
+    <div class="container mx-auto px-4 text-center">
+      <p>© 2026 Món Ngon Express by tanbaycu</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    lucide.createIcons();
+    // Simple Mobile Menu Logic
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    const close = document.getElementById('close-mobile-menu');
+    btn.addEventListener('click', () => menu.classList.remove('hidden'));
+    close.addEventListener('click', () => menu.classList.add('hidden'));
+  </script>
+</body>
+</html>
