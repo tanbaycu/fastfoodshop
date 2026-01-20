@@ -213,7 +213,7 @@
                   </div>
                   <span class="font-bold text-red-600">Ưu đãi hôm nay!</span>
                 </div>
-                <p class="text-sm text-gray-600">Giảm 20% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">HELLO2024</span></p>
+                <p class="text-sm text-gray-600">Giảm 43% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">12A4</span></p>
               </div>
               <div class="p-3 bg-white rounded-b-xl">
                 <a href="menu.html" class="block w-full py-2 text-center bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors shadow-sm hover:shadow-md">
@@ -496,8 +496,8 @@
               id="place-order-button"
               class="w-full bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center">
               <span id="button-text">Đặt hàng</span>
-              <span id="button-loading" class="hidden">
-                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <span id="button-loading" class="hidden flex items-center justify-center gap-2">
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -528,8 +528,24 @@
               </div>
 
               <div id="discount-row" class="flex justify-between text-green-600 hidden">
-                <span>Giảm giá</span>
+                <span>Giảm giá (<span id="discount-code-display"></span>)</span>
                 <span id="summary-discount">-0₫</span>
+              </div>
+
+              <!-- Voucher Input -->
+              <div class="pt-2">
+                <div class="flex gap-2 relative">
+                  <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <i data-lucide="tag" class="h-4 w-4 text-gray-400"></i>
+                    </div>
+                    <input type="text" id="voucher-input" placeholder="Nhập mã giảm giá" class="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-all">
+                  </div>
+                  <button type="button" id="apply-voucher-btn" class="bg-primary-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-700 transition-all shadow-sm hover:shadow-md active:transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Áp dụng
+                  </button>
+                </div>
+                <p id="voucher-message" class="text-xs mt-2 ml-1 hidden font-medium transition-all duration-300"></p>
               </div>
             </div>
 
@@ -689,22 +705,16 @@
         <div>
           <h3 class="text-lg font-semibold mb-6">Liên hệ</h3>
           <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <i data-lucide="map-pin" class="h-5 w-5 text-primary-500 flex-shrink-0 mt-0.5"></i>
-              <span class="text-gray-400">
-                123 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh
-              </span>
-            </li>
             <li class="flex items-center gap-3">
               <i data-lucide="phone" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
               <span class="text-gray-400">
-                (028) 3123 4567
+                1900 123 456
               </span>
             </li>
             <li class="flex items-center gap-3">
               <i data-lucide="mail" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
               <span class="text-gray-400">
-                info@monngon.vn
+                tanbaycu@gmail.com
               </span>
             </li>
             <li class="flex items-center gap-3">
@@ -795,16 +805,19 @@
     // Delivery Method Toggle
     const deliveryMethodRadios = document.querySelectorAll('input[name="delivery-method"]');
     const deliveryAddressSection = document.getElementById('delivery-address-section');
+    const deliveryInputs = deliveryAddressSection.querySelectorAll('input');
     const summaryDelivery = document.getElementById('summary-delivery');
 
     deliveryMethodRadios.forEach(radio => {
       radio.addEventListener('change', () => {
         if (radio.value === 'delivery') {
           deliveryAddressSection.classList.remove('hidden');
+          deliveryInputs.forEach(input => input.setAttribute('required', ''));
           summaryDelivery.textContent = '15.000₫';
           updateTotal(15000);
         } else {
           deliveryAddressSection.classList.add('hidden');
+          deliveryInputs.forEach(input => input.removeAttribute('required'));
           summaryDelivery.textContent = '0₫';
           updateTotal(0);
         }
@@ -881,10 +894,83 @@
       const subtotalText = summarySubtotal.textContent;
       const subtotal = parseInt(subtotalText.replace(/\D/g, ''));
       
-      const total = subtotal + deliveryFee;
+      const total = Math.max(0, subtotal + deliveryFee - appliedDiscount);
       
       summaryTotal.textContent = formatCurrency(total);
     }
+
+    // Voucher Logic
+    let appliedDiscount = 0;
+    const voucherInput = document.getElementById('voucher-input');
+    const applyVoucherBtn = document.getElementById('apply-voucher-btn');
+    const voucherMessage = document.getElementById('voucher-message');
+    const discountRow = document.getElementById('discount-row');
+    const summaryDiscount = document.getElementById('summary-discount');
+    const discountCodeDisplay = document.getElementById('discount-code-display');
+
+    // Load saved voucher
+    const savedVoucher = localStorage.getItem('appliedVoucher');
+    if(savedVoucher) {
+         voucherInput.value = savedVoucher;
+         setTimeout(() => applyVoucherBtn.click(), 500); // Trigger auto-apply
+    }
+
+    applyVoucherBtn.addEventListener('click', () => {
+      const code = voucherInput.value.trim().toUpperCase();
+      let discountRate = 0;
+      let isValid = false;
+      
+      // Simple Mock Logic
+      // Simple Mock Logic
+      if (code === 'GIAM10') { discountRate = 0.1; isValid = true; } // 10%
+      else if (code === 'GIAM20') { discountRate = 0.2; isValid = true; } // 20%
+      else if (code === 'FREESHIP') { discountRate = 'freeship'; isValid = true; }
+      else if (code === '12A4') { discountRate = 0.43; isValid = true; } // 43%
+      else if (code === 'TANBAYCU') { discountRate = 1.0; isValid = true; } // 100%
+      
+      if (isValid) {
+        // ... (existing helper logic) ...
+        
+        // Calculate Discount
+        const subtotal = cart.reduce((total, item) => total + item.totalPrice, 0);
+        let discountAmount = 0;
+        
+        if (discountRate === 'freeship') {
+             discountAmount = 15000; // Assuming 15k ship fee
+             // Force delivery fee check
+             if(document.querySelector('input[name="delivery-method"]:checked').value !== 'delivery') {
+                 discountAmount = 0; 
+             }
+        } else {
+             discountAmount = subtotal * discountRate;
+        }
+
+        appliedDiscount = discountAmount;
+        localStorage.setItem('appliedVoucher', code); // Persist
+
+        // Update UI
+        voucherMessage.textContent = 'Áp dụng mã thành công!';
+        voucherMessage.className = 'text-xs mt-1 text-green-600 block';
+        
+        discountRow.classList.remove('hidden');
+        discountCodeDisplay.textContent = code;
+        summaryDiscount.textContent = '-' + formatCurrency(discountAmount);
+        
+        // Re-calculate Total
+        const deliveryFee = document.querySelector('input[name="delivery-method"]:checked').value === 'delivery' ? 15000 : 0;
+        const total = Math.max(0, subtotal + deliveryFee - appliedDiscount);
+        document.getElementById('summary-total').textContent = formatCurrency(total);
+        
+      } else {
+        // Error UI
+        voucherMessage.textContent = 'Mã giảm giá không hợp lệ';
+        voucherMessage.className = 'text-xs mt-1 text-red-500 block';
+        appliedDiscount = 0;
+        localStorage.removeItem('appliedVoucher');
+        discountRow.classList.add('hidden');
+        updateTotal(document.querySelector('input[name="delivery-method"]:checked').value === 'delivery' ? 15000 : 0);
+      }
+    });
 
     // Form Submission
     const checkoutForm = document.getElementById('checkout-form');
@@ -904,16 +990,33 @@
       
       // Generate random order number
       const orderNumber = Math.floor(100000 + Math.random() * 900000);
-      orderNumberElement.textContent = `#${orderNumber}`;
       
+      // Calculate final total text
+      const summaryTotal = document.getElementById('summary-total');
+      const totalAmount = parseInt(summaryTotal.textContent.replace(/\D/g, ''));
+      const paymentMethod = document.querySelector('.payment-tab[data-tab="card"]').classList.contains('border-primary-600') ? 'banking' : 'cod';
+
+      // Save order info for Thank You page
+      const orderInfo = {
+        id: orderNumber,
+        total: totalAmount,
+        method: paymentMethod,
+        items: cart,
+        discount: appliedDiscount,
+        voucher: document.getElementById('voucher-input').value.trim().toUpperCase(),
+        date: new Date().toISOString()
+      };
+      localStorage.setItem('lastOrder', JSON.stringify(orderInfo));
+      localStorage.removeItem('appliedVoucher'); // Clear voucher after use
+
       // Simulate order processing
       setTimeout(() => {
         // Clear cart
         localStorage.removeItem('cart');
         
-        // Show confirmation modal
-        confirmationModal.classList.remove('hidden');
-      }, 2000);
+        // Redirect to success page
+        window.location.href = 'thank-you.html';
+      }, 1500);
     });
 
     // Close confirmation modal when clicking outside

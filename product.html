@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
   <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="skeleton.css">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Lucide Icons -->
@@ -213,7 +214,7 @@
                   </div>
                   <span class="font-bold text-red-600">Ưu đãi hôm nay!</span>
                 </div>
-                <p class="text-sm text-gray-600">Giảm 20% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">HELLO2024</span></p>
+                <p class="text-sm text-gray-600">Giảm 43% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">12A4</span></p>
               </div>
               <div class="p-3 bg-white rounded-b-xl">
                 <a href="menu.html" class="block w-full py-2 text-center bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors shadow-sm hover:shadow-md">
@@ -309,20 +310,30 @@
           <!-- Product Images -->
           <div class="animate-fade-in">
             <div class="bg-white rounded-xl overflow-hidden shadow-soft mb-4">
-              <img id="product-main-image" src="https://i.postimg.cc/0QZcXyrB/image.png" alt="Sản phẩm" class="w-full h-auto object-cover">
+              <div class="relative skeleton image-wrapper min-h-[300px]">
+                <img id="product-main-image" src="https://i.postimg.cc/0QZcXyrB/image.png" alt="Sản phẩm" class="w-full h-auto object-cover img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+              </div>
             </div>
             <div class="grid grid-cols-4 gap-4">
               <button class="bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 product-thumbnail active">
-                <img src="https://i.postimg.cc/6Qbcx5d2/image.png" alt="Thumbnail 1" class="w-full h-24 object-cover">
+                <div class="relative skeleton image-wrapper h-24">
+                  <img src="https://i.postimg.cc/6Qbcx5d2/image.png" alt="Thumbnail 1" class="w-full h-24 object-cover img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+                </div>
               </button>
               <button class="bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 product-thumbnail">
-                <img src="https://i.postimg.cc/tgBxLZtW/image.png" alt="Thumbnail 2" class="w-full h-24 object-cover">
+                <div class="relative skeleton image-wrapper h-24">
+                  <img src="https://i.postimg.cc/tgBxLZtW/image.png" alt="Thumbnail 2" class="w-full h-24 object-cover img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+                </div>
               </button>
               <button class="bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 product-thumbnail">
-                <img src="https://i.postimg.cc/63N33CVD/image.png" alt="Thumbnail 3" class="w-full h-24 object-cover">
+                <div class="relative skeleton image-wrapper h-24">
+                   <img src="https://i.postimg.cc/63N33CVD/image.png" alt="Thumbnail 3" class="w-full h-24 object-cover img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+                </div>
               </button>
               <button class="bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 product-thumbnail">
-                <img src="https://i.postimg.cc/Mp8VR8pM/image.png" alt="Thumbnail 4" class="w-full h-24 object-cover">
+                <div class="relative skeleton image-wrapper h-24">
+                  <img src="https://i.postimg.cc/Mp8VR8pM/image.png" alt="Thumbnail 4" class="w-full h-24 object-cover img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+                </div>
               </button>
             </div>
           </div>
@@ -345,9 +356,9 @@
                 <i data-lucide="star" class="h-5 w-5 fill-amber-500"></i>
                 <span class="text-gray-600 ml-1" id="product-review-count">(350 đánh giá)</span>
               </div>
-              <button class="flex items-center gap-1 text-gray-600 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-5 w-5"></i>
-                <span>Yêu thích</span>
+              <button class="flex items-center gap-1 text-gray-600 hover:text-primary-600 transition-colors" id="wishlist-btn">
+                <i data-lucide="heart" class="h-5 w-5" id="wishlist-icon"></i>
+                <span id="wishlist-text">Yêu thích</span>
               </button>
               <button class="flex items-center gap-1 text-gray-600 hover:text-primary-600 transition-colors">
                 <i data-lucide="share-2" class="h-5 w-5"></i>
@@ -1438,6 +1449,40 @@
     if (product) {
       // Update page title and breadcrumb
       document.title = `${product.name} - Món Ngon Express`;
+      
+      // Wishlist Logic
+      const wishlistBtn = document.getElementById('wishlist-btn');
+      const wishlistIcon = document.getElementById('wishlist-icon');
+      const wishlistText = document.getElementById('wishlist-text');
+      
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      let isWishlisted = wishlist.includes(product.id);
+      
+      function updateWishlistUI() {
+          if(isWishlisted) {
+              wishlistIcon.classList.add('fill-primary-600', 'text-primary-600');
+              wishlistText.textContent = 'Đã thích';
+              wishlistText.classList.add('text-primary-600');
+          } else {
+              wishlistIcon.classList.remove('fill-primary-600', 'text-primary-600');
+              wishlistText.textContent = 'Yêu thích';
+              wishlistText.classList.remove('text-primary-600');
+          }
+      }
+      
+      updateWishlistUI();
+      
+      wishlistBtn.addEventListener('click', () => {
+          if(isWishlisted) {
+              wishlist = wishlist.filter(id => id !== product.id);
+              isWishlisted = false;
+          } else {
+              wishlist.push(product.id);
+              isWishlisted = true;
+          }
+          localStorage.setItem('wishlist', JSON.stringify(wishlist));
+          updateWishlistUI();
+      });
       document.getElementById('product-name-breadcrumb').textContent = product.name;
       
       // Update product info

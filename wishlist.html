@@ -1,137 +1,142 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Danh sách yêu thích - Món Ngon Express</title>
-<meta name="description" content="Danh sách các món ăn bạn đã lưu lại">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-
-<!-- Lucide Icons -->
-<script src="https://unpkg.com/lucide@latest"></script>
-
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<script>
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['"Be Vietnam Pro"', 'sans-serif'],
-        },
-        colors: {
-          primary: {
-            50: '#fff0f0', 100: '#ffe1e1', 200: '#ffc7c7', 300: '#ffa0a0', 400: '#ff7878',
-            500: '#ff5252', 600: '#ff3838', 700: '#ff1f1f', 800: '#e60000', 900: '#c00000', 950: '#7a0000',
-          },
-        },
-        boxShadow: {
-            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        }
-      }
-    }
-  }
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Món yêu thích - Món Ngon Express</title>
+  
+  <link rel="stylesheet" href="skeleton.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
-  <!-- Reuse Header from index/menu structure (simplified for brevity in this task but robust enough) -->
-  <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-white/90 backdrop-blur-md shadow-soft">
-  <div class="container mx-auto px-4">
-    <div class="flex h-20 items-center justify-between">
-      <div class="flex items-center">
-        <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors">
-          <i data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
-        </button>
-        
-        <a href="index.html" class="flex items-center gap-2 font-bold text-2xl ml-2 md:ml-0 group">
-          <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
-            <i data-lucide="utensils" class="h-5 w-5"></i>
-          </div>
-          <div>
-            <span class="text-primary-600">Món</span>
-            <span class="text-gray-800">Ngon</span>
-          </div>
-        </a>
-      </div>
-      
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="index.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Trang chủ</a>
-        <a href="menu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Thực đơn</a>
-        <a href="shop.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Cửa hàng</a>
-        <a href="gioithieu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Giới thiệu</a>
-        <a href="lienhe.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600">Liên hệ</a>
-      </nav>
-      
-      <div class="flex items-center gap-5">
-        <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
-          <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
-        </button>
-        <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-colors text-primary-600">
-          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
-        </a>
-      </div>
+
+  <!-- Reusing Header (Simplified) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-2xl">
+        <div class="w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full">
+           <i data-lucide="utensils" class="h-5 w-5"></i>
+        </div>
+        <span class="text-primary-600">Món</span><span>Ngon</span>
+      </a>
+      <a href="menu.html" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors">
+        <i data-lucide="arrow-left" class="h-5 w-5"></i>
+        <span>Tiếp tục xem món</span>
+      </a>
     </div>
-  </div>
   </header>
 
-  <!-- Mobile Menu Placeholder (Hidden by default) -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden">
-    <div class="fixed inset-y-0 left-0 w-[300px] bg-white shadow-xl p-5" id="mobile-menu-container">
-      <div class="flex justify-between items-center mb-5">
-         <span class="font-bold text-xl">Menu</span>
-         <button id="close-mobile-menu"><i data-lucide="x"></i></button>
-      </div>
-      <nav class="flex flex-col gap-3">
-        <a href="index.html" class="flex gap-2"><i data-lucide="home"></i> Trang chủ</a>
-        <a href="menu.html" class="flex gap-2"><i data-lucide="menu"></i> Thực đơn</a>
-        <a href="shop.html" class="flex gap-2"><i data-lucide="map-pin"></i> Cửa hàng</a>
-        <a href="gioithieu.html" class="flex gap-2"><i data-lucide="info"></i> Giới thiệu</a>
-        <a href="lienhe.html" class="flex gap-2"><i data-lucide="phone"></i> Liên hệ</a>
-        <div class="border-t my-2"></div>
-        <a href="login.html" id="mobile-login-link" class="flex gap-2"><i data-lucide="user"></i> Đăng nhập</a>
-      </nav>
-    </div>
-  </div>
+  <main class="flex-1 container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8 flex items-center gap-3">
+      <i data-lucide="heart" class="h-8 w-8 text-primary-500 fill-primary-500"></i>
+      Món yêu thích của bạn
+    </h1>
 
-  <main class="flex-1 container mx-auto px-4 py-10">
-    <h1 class="text-3xl font-bold mb-6">Danh sách yêu thích</h1>
-    <div class="text-center py-16 bg-white rounded-xl shadow-soft">
-      <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-        <i data-lucide="heart" class="h-8 w-8 text-gray-400"></i>
+    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Wishlist items will be rendered here -->
+    </div>
+
+    <div id="empty-wishlist" class="hidden flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 text-gray-400">
+        <i data-lucide="heart-off" class="h-12 w-12"></i>
       </div>
-      <h2 class="text-xl font-semibold text-gray-800 mb-2">Chưa có món yêu thích nào</h2>
-      <p class="text-gray-500 mb-6">Hãy thả tim các món ăn bạn yêu thích để xem lại tại đây nhé!</p>
-      <a href="menu.html" class="bg-primary-600 text-white px-6 py-3 rounded-full hover:bg-primary-700 transition-colors inline-block">
+      <h2 class="text-xl font-bold text-gray-800 mb-2">Chưa có món yêu thích nào</h2>
+      <p class="text-gray-500 mb-6 max-w-sm">Hãy thả tim các món ăn bạn thích để lưu lại vào đây nhé!</p>
+      <a href="menu.html" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
         Khám phá thực đơn
       </a>
     </div>
   </main>
 
-  <footer class="bg-gray-900 text-white py-10 mt-auto">
-    <div class="container mx-auto px-4 text-center">
-      <p>© 2026 Món Ngon Express by tanbaycu</p>
-    </div>
-  </footer>
-
   <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="init-lucide.js"></script>
   <script>
-    lucide.createIcons();
-    // Simple Mobile Menu Logic
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-    const close = document.getElementById('close-mobile-menu');
-    btn.addEventListener('click', () => menu.classList.remove('hidden'));
-    close.addEventListener('click', () => menu.classList.add('hidden'));
+    document.addEventListener('DOMContentLoaded', () => {
+       const wishlistGrid = document.getElementById('wishlist-grid');
+       const emptyWishlist = document.getElementById('empty-wishlist');
+       
+       // Get wishlist IDs
+       const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+       
+       if(wishlist.length === 0) {
+         wishlistGrid.classList.add('hidden');
+         emptyWishlist.classList.remove('hidden');
+         return;
+       }
+       
+       // Filter products
+       // products object is flat with ID keys { 'id': { ... } }
+       // but wait, the id is the key. The product object inside might not have 'id' property if it wasn't added explicitly.
+       // Let's ensure product object gets the id.
+       const favoriteProducts = wishlist.map(id => {
+           const p = products[id];
+           if(p) return { id, ...p }; // Add ID to object
+           return null;
+       }).filter(p => p !== null);
+       
+       if(favoriteProducts.length === 0) {
+          // IDs exist but products not found (maybe renamed)
+          localStorage.removeItem('wishlist'); // clean up
+          wishlistGrid.classList.add('hidden');
+          emptyWishlist.classList.remove('hidden');
+          return;
+       }
+
+       // Render
+       favoriteProducts.forEach(product => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl shadow-soft overflow-hidden group hover:shadow-hover transition-all duration-300 transform hover:-translate-y-1';
+          card.innerHTML = `
+              <div class="relative h-48 overflow-hidden skeleton image-wrapper">
+                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
+                <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-sm text-primary-500 hover:scale-110 transition-all duration-200 remove-btn" data-id="${product.id}" title="Bỏ thích">
+                  <i data-lucide="x" class="h-4 w-4"></i>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex justify-between items-start mb-2">
+                   <h3 class="font-bold text-gray-800 text-lg line-clamp-1 group-hover:text-primary-600 transition-colors">
+                     <a href="product.html?id=${product.id}">${product.name}</a>
+                   </h3>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                   <span class="text-primary-600 font-bold text-lg">${product.price.toLocaleString()}₫</span>
+                   <button class="w-10 h-10 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all add-cart-btn" data-id="${product.id}">
+                     <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                   </button>
+                </div>
+              </div>
+          `;
+          wishlistGrid.appendChild(card);
+       });
+       
+       lucide.createIcons();
+
+       // Handle Remove
+       document.querySelectorAll('.remove-btn').forEach(btn => {
+           btn.addEventListener('click', (e) => {
+               const id = btn.getAttribute('data-id');
+               const newWishlist = wishlist.filter(itemId => itemId !== id);
+               localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+               window.location.reload(); // Simple reload to update view
+           });
+       });
+       
+       // Handle Quick Add (Simplified)
+       document.querySelectorAll('.add-cart-btn').forEach(btn => {
+           btn.addEventListener('click', () => {
+               // Redirect to product page for now as we need options
+               const id = btn.getAttribute('data-id');
+               window.location.href = `product.html?id=${id}`;
+           });
+       });
+
+    });
   </script>
 </body>
 </html>

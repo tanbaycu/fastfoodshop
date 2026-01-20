@@ -214,7 +214,7 @@
                   </div>
                   <span class="font-bold text-red-600">Ưu đãi hôm nay!</span>
                 </div>
-                <p class="text-sm text-gray-600">Giảm 20% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">HELLO2024</span></p>
+                <p class="text-sm text-gray-600">Giảm 43% cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-500 bg-red-100 px-2 py-0.5 rounded border border-red-200 border-dashed">12A4</span></p>
               </div>
               <div class="p-3 bg-white rounded-b-xl">
                 <a href="menu.html" class="block w-full py-2 text-center bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors shadow-sm hover:shadow-md">
@@ -578,205 +578,20 @@
     // Cart Functionality
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
     
-    // Danh sách sản phẩm mẫu với giá và thông tin chi tiết
-    const productDatabase = {
-      // Cơm & Cơm tấm
-      'com-suon': { 
-        name: 'Cơm tấm sườn nướng', 
-        price: 55000, 
-        image: 'https://i.imgur.com/JKMnHRP.jpg',
-        category: 'com',
-        description: 'Cơm tấm với sườn nướng thơm ngon, kèm đồ chua và nước mắm truyền thống',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 10000 }
-          ],
-          extras: [
-            { name: 'Thêm trứng ốp la', price: 10000 },
-            { name: 'Thêm chả', price: 15000 },
-            { name: 'Thêm bì', price: 5000 }
-          ]
-        }
-      },
-      'com-ga': { 
-        name: 'Cơm gà xối mỡ', 
-        price: 50000, 
-        image: 'https://i.imgur.com/8LJCBvP.jpg',
-        category: 'com',
-        description: 'Cơm với gà xối mỡ giòn thơm, kèm nước mắm gừng đặc biệt',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 10000 }
-          ],
-          extras: [
-            { name: 'Thêm gà', price: 20000 },
-            { name: 'Thêm trứng ốp la', price: 10000 }
-          ]
-        }
-      },
-      
-      // Phở & Bún
-      'pho-bo': { 
-        name: 'Phở bò tái nạm', 
-        price: 65000, 
-        image: 'https://i.imgur.com/YLCdYTK.jpg',
-        category: 'pho',
-        description: 'Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm',
-        options: {
-          sizes: [
-            { name: 'Nhỏ', price: 0 },
-            { name: 'Vừa', price: 10000 },
-            { name: 'Lớn', price: 20000 }
-          ],
-          extras: [
-            { name: 'Thêm thịt bò', price: 20000 },
-            { name: 'Thêm bò viên', price: 15000 }
-          ]
-        }
-      },
-      'bun-cha': { 
-        name: 'Bún chả Hà Nội', 
-        price: 60000, 
-        image: 'https://i.imgur.com/9VYwppL.jpg',
-        category: 'pho',
-        description: 'Bún chả với thịt nướng thơm lừng, nước mắm chua ngọt đặc trưng Hà Nội',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 15000 }
-          ],
-          extras: [
-            { name: 'Thêm thịt', price: 20000 },
-            { name: 'Thêm nem rán', price: 15000 }
-          ]
-        }
-      },
-      
-      // Bánh mì
-      'banh-mi-thit': { 
-        name: 'Bánh mì thịt', 
-        price: 25000, 
-        image: 'https://i.imgur.com/Oup4cIT.jpg',
-        category: 'banh-mi',
-        description: 'Bánh mì giòn với nhiều loại thịt, pate, rau thơm và đồ chua',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 }
-          ],
-          extras: [
-            { name: 'Thêm thịt', price: 10000 },
-            { name: 'Thêm pate', price: 5000 },
-            { name: 'Thêm trứng ốp la', price: 8000 }
-          ]
-        }
-      },
-      'banh-mi-cha-ca': { 
-        name: 'Bánh mì chả cá', 
-        price: 30000, 
-        image: 'https://i.imgur.com/JdcCwmN.jpg',
-        category: 'banh-mi',
-        description: 'Bánh mì với chả cá thơm ngon, sốt mayonnaise và rau thơm',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 }
-          ],
-          extras: [
-            { name: 'Thêm chả cá', price: 15000 },
-            { name: 'Thêm sốt cay', price: 2000 }
-          ]
-        }
-      },
-      
-      // Món ăn nhanh
-      'burger-ga': { 
-        name: 'Burger gà giòn', 
-        price: 45000, 
-        image: 'https://i.imgur.com/8qc3mHT.jpg',
-        category: 'mon-an-nhanh',
-        description: 'Burger với thịt gà giòn, rau tươi và sốt đặc biệt',
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 15000 }
-          ],
-          extras: [
-            { name: 'Thêm phô mai', price: 10000 },
-            { name: 'Thêm thịt gà', price: 20000 },
-            { name: 'Thêm sốt cay', price: 5000 }
-          ]
-        }
-      },
-      'pizza-hai-san': { 
-        name: 'Pizza hải sản', 
-        price: 120000, 
-        image: 'https://i.imgur.com/Oup4cIT.jpg',
-        category: 'mon-an-nhanh',
-        description: 'Pizza với đế giòn, phủ hải sản tươi ngon và phô mai béo ngậy',
-        options: {
-          sizes: [
-            { name: 'Nhỏ (20cm)', price: 0 },
-            { name: 'Vừa (24cm)', price: 30000 },
-            { name: 'Lớn (30cm)', price: 60000 }
-          ],
-          extras: [
-            { name: 'Thêm phô mai', price: 15000 },
-            { name: 'Thêm hải sản', price: 25000 },
-            { name: 'Viền phô mai', price: 20000 }
-          ]
-        }
-      },
-      
-      // Đồ uống
-      'tra-sua': { 
-        name: 'Trà sữa trân châu', 
-        price: 35000, 
-        image: 'https://i.imgur.com/YLCdYTK.jpg',
-        category: 'do-uong',
-        description: 'Trà sữa thơm ngon với trân châu dẻo',
-        options: {
-          sizes: [
-            { name: 'Vừa', price: 0 },
-            { name: 'Lớn', price: 10000 }
-          ],
-          extras: [
-            { name: 'Thêm trân châu', price: 5000 },
-            { name: 'Thêm pudding', price: 8000 },
-            { name: 'Thêm kem cheese', price: 10000 }
-          ]
-        }
-      },
-      'ca-phe-sua-da': { 
-        name: 'Cà phê sữa đá', 
-        price: 25000, 
-        image: 'https://i.imgur.com/JdcCwmN.jpg',
-        category: 'do-uong',
-        description: 'Cà phê đậm đà hòa quyện với sữa đặc, phục vụ với đá',
-        options: {
-          sizes: [
-            { name: 'Vừa', price: 0 },
-            { name: 'Lớn', price: 8000 }
-          ],
-          extras: [
-            { name: 'Thêm shot espresso', price: 10000 },
-            { name: 'Ít đá', price: 0 },
-            { name: 'Ít đường', price: 0 }
-          ]
-        }
-      }
-    };
     
     // Fix for missing price data - ensure all cart items have proper price and totalPrice
     cart = cart.map(item => {
-      // Nếu không có thông tin sản phẩm, tìm trong database
+          // Nếu không có thông tin sản phẩm, tìm trong products (từ products.js)
       if (!item.price || !item.totalPrice) {
-        const productId = Object.keys(productDatabase).find(id => 
-          productDatabase[id].name.toLowerCase() === item.name.toLowerCase()
+        // products is defined in products.js. It's an object with keys like 'com-suon'. 
+        // We have to scan values to match name, or the cart item should store the ID.
+        // Assuming name match for backward compatibility.
+        const productId = Object.keys(products).find(id => 
+          products[id].name.toLowerCase() === item.name.toLowerCase()
         );
         
         if (productId) {
-          const product = productDatabase[productId];
+          const product = products[productId];
           item.price = product.price;
           
           // Tính thêm giá cho kích thước
@@ -989,17 +804,23 @@
                     <i data-lucide="ticket" class="h-5 w-5 text-primary-500"></i>
                     Mã khuyến mãi
                   </h3>
-                  <div class="flex gap-2">
-                    <input
-                      type="text"
-                      id="promo-code"
-                      placeholder="Nhập mã giảm giá"
-                      class="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    >
-                    <button id="apply-promo" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-lg font-medium transition-colors">
+                  <div class="flex gap-2 relative">
+                    <div class="relative flex-1">
+                      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i data-lucide="tag" class="h-4 w-4 text-gray-400"></i>
+                      </div>
+                      <input
+                        type="text"
+                        id="promo-code"
+                        placeholder="Nhập mã giảm giá"
+                        class="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-all"
+                      >
+                    </div>
+                    <button id="apply-promo" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-all shadow-sm hover:shadow-md hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
                       Áp dụng
                     </button>
                   </div>
+                  <p id="promo-message" class="text-xs mt-2 ml-1 hidden font-medium transition-all duration-300"></p>
                 </div>
                 
                 <a 
@@ -1118,23 +939,42 @@
         }
       });
       
-      // Áp dụng mã giảm giá
+       // Áp dụng mã giảm giá
       const applyPromoButton = document.getElementById('apply-promo');
       const promoCodeInput = document.getElementById('promo-code');
+      const promoMessage = document.getElementById('promo-message');
+      
+      // Kiểm tra xem đã có mã giảm giá được lưu chưa
+      const savedVoucher = localStorage.getItem('appliedVoucher');
+      if (savedVoucher && promoCodeInput) {
+          promoCodeInput.value = savedVoucher;
+          // Trigger click để áp dụng
+          setTimeout(() => {
+             if(document.getElementById('promo-code').value) applyPromoButton.click();
+          }, 500);
+      }
       
       applyPromoButton.addEventListener('click', () => {
-        const promoCode = promoCodeInput.value.trim().toLowerCase();
+        const promoCode = promoCodeInput.value.trim().toUpperCase();
         const discountContainer = document.getElementById('discount-container');
         
-        // Danh sách mã giảm giá hợp lệ
+        // Danh sách mã giảm giá hợp lệ (Đồng bộ với checkout.html)
         const validPromoCodes = {
-          'welcome10': { name: 'Chào mừng', discount: 0.1, type: 'percent' },
-          'freeship': { name: 'Miễn phí giao hàng', discount: 15000, type: 'fixed' },
-          'sale20': {  },
-          'freeship': { name: 'Miễn phí giao hàng', discount: 15000, type: 'fixed' },
-          'sale20': { name: 'Giảm 20%', discount: 0.2, type: 'percent' },
-          'giamgia30k': { name: 'Giảm 30K', discount: 30000, type: 'fixed' }
+          'WELCOME10': { name: 'Chào mừng', discount: 0.1, type: 'percent' },
+          'FREESHIP': { name: 'Miễn phí giao hàng', discount: 15000, type: 'fixed' },
+          'SALE20': { name: 'Giảm 20%', discount: 0.2, type: 'percent' },
+          'GIAM10': { name: 'Giảm 10%', discount: 0.1, type: 'percent' },
+          'GIAM20': { name: 'Giảm 20%', discount: 0.2, type: 'percent' },
+          'GIAM20': { name: 'Giảm 20%', discount: 0.2, type: 'percent' },
+          'GIAMGIA30K': { name: 'Giảm 30K', discount: 30000, type: 'fixed' },
+          '12A4': { name: 'Giảm 43%', discount: 0.43, type: 'percent' },
+          'TANBAYCU': { name: 'Giảm 100%', discount: 1.0, type: 'percent' }
         };
+        
+        // Reset message
+        promoMessage.classList.add('hidden');
+        promoMessage.textContent = '';
+        promoMessage.className = 'text-xs mt-2 ml-1 hidden font-medium transition-all duration-300';
         
         if (validPromoCodes[promoCode]) {
           const promoInfo = validPromoCodes[promoCode];
@@ -1149,7 +989,7 @@
           
           // Cập nhật UI với giảm giá
           discountContainer.innerHTML = `
-            <div class="flex justify-between text-green-600">
+            <div class="flex justify-between text-green-600 animate-fade-in">
               <span class="flex items-center gap-1">
                 <i data-lucide="tag" class="h-4 w-4"></i>
                 Giảm giá (${promoInfo.name})
@@ -1161,23 +1001,33 @@
           // Cập nhật tổng tiền
           const totalElement = document.querySelector('.font-bold.text-lg span:last-child');
           const deliveryFee = 15000;
-          const newTotal = subtotal + deliveryFee - discountAmount;
+          const newTotal = Math.max(0, subtotal + deliveryFee - discountAmount);
           totalElement.textContent = formatCurrency(newTotal);
+          
+          // Lưu vào localStorage để checkout sử dụng
+          localStorage.setItem('appliedVoucher', promoCode);
           
           // Khởi tạo lại Lucide icons
           lucide.createIcons();
           
-          // Hiển thị thông báo
-          showToast('Mã giảm giá hợp lệ', `Đã áp dụng mã "${promoCode.toUpperCase()}"`, 'check', 'success');
+          // Hiển thị thông báo thành công
+          promoMessage.textContent = `Đã áp dụng mã ${promoCode}`;
+          promoMessage.classList.remove('hidden');
+          promoMessage.classList.add('text-green-600');
+          showToast('Thành công', `Đã áp dụng mã giảm giá ${promoCode}`, 'check', 'success');
           
-          // Vô hiệu hóa nút áp dụng
-          applyPromoButton.disabled = true;
-          applyPromoButton.classList.add('bg-gray-400');
-          applyPromoButton.classList.remove('hover:bg-primary-700');
-          promoCodeInput.disabled = true;
         } else {
           // Hiển thị thông báo lỗi
-          showToast('Mã giảm giá không hợp lệ', 'Vui lòng kiểm tra lại mã giảm giá của bạn.', 'x', 'error');
+          promoMessage.textContent = 'Mã giảm giá không hợp lệ';
+          promoMessage.classList.remove('hidden');
+          promoMessage.classList.add('text-red-500');
+          
+          // Xóa voucher khỏi storage nếu không hợp lệ
+          localStorage.removeItem('appliedVoucher');
+          discountContainer.innerHTML = '';
+          const subtotal = cart.reduce((total, item) => total + item.totalPrice, 0);
+          const totalElement = document.querySelector('.font-bold.text-lg span:last-child');
+          totalElement.textContent = formatCurrency(subtotal + 15000);
         }
       });
     }
@@ -1263,6 +1113,7 @@
     }
   </script>
   <script src="init-lucide.js"></script>
+  <script src="products.js"></script>
   <script src="auth.js"></script>
 </body>
 </html>
