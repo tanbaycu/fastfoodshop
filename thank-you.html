@@ -128,7 +128,7 @@
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 via-yellow-400 to-primary-500 animate-shimmer"></div>
         
         <div class="flex items-center gap-4 mb-6">
-          <div class="p-3 bg-green-100 rounded-full text-green-600 animate-bounce">
+          <div class="p-3 bg-green-100 rounded-full text-green-600">
             <i data-lucide="check-circle-2" class="h-8 w-8"></i>
           </div>
           <div>
@@ -222,7 +222,7 @@
           <div class="flex-1 pr-2">
             <span class="font-bold">${item.quantity}x</span> 
             <span>${item.name}</span>
-            ${item.extras && item.extras.length > 0 ? `<div class="text-xs text-gray-500 pl-4">+ ${item.extras.join(', ')}</div>` : ''}
+            ${item.extras && item.extras.length > 0 ? `<div class="text-xs text-gray-500 pl-4">+ ${item.extras.map(e => typeof e === 'object' ? e.name : e).join(', ')}</div>` : ''}
           </div>
           <span class="font-mono">${formatCurrency(item.totalPrice)}</span>
         `;
@@ -260,6 +260,49 @@
         document.getElementById('receipt-items').innerHTML = '<div class="text-center text-gray-400 italic">Dữ liệu demo</div>';
     }
 
+    // Dynamic Dessert Suggestion
+    const dessertIds = ['banh-flan', 'che-khuc-bach']; // Requires products.js to be loaded and have these keys
+    // Since we don't have direct access to 'products' variable from products.js inside this block unless we ensure products.js is loaded.
+    // Let's assume products.js is loaded (it is included in menu.html, but checking thank-you.html headers...)
+    // thank-you.html DOES NOT include products.js in the head currently based on previous view.
+    // I will stick to hardcoded nice suggestions or simple logic if products not available.
+    // BUT! I can inject the suggestion logic using the data I just added.
+    
+    // Actually, let's just create a quick lookup here for the suggestion to be fast and fail-safe
+    const desserts = [
+        {
+            id: 'banh-flan',
+            name: 'Bánh Flan Caramen',
+            price: 18000,
+            image: 'https://i.pinimg.com/736x/24/1d/18/241d18408c0ef965c792415174092bba.jpg',
+            desc: 'Giảm 10% khi đặt ngay.'
+        },
+        {
+            id: 'che-khuc-bach',
+            name: 'Chè Khúc Bạch',
+            price: 35000,
+            image: 'https://i.pinimg.com/736x/87/b9/e2/87b9e28945892576269145890731057e.jpg',
+            desc: 'Mát lạnh giải nhiệt ngày hè.'
+        }
+    ];
+    
+    const randomDessert = desserts[Math.floor(Math.random() * desserts.length)];
+    
+    const suggestionBox = document.querySelector('.bg-primary-50.rounded-xl.p-4.flex');
+    if (suggestionBox) {
+        suggestionBox.innerHTML = `
+           <img src="${randomDessert.image}" alt="${randomDessert.name}" class="w-12 h-12 object-cover rounded-full border border-white shadow-sm">
+           <div>
+             <h4 class="font-bold text-gray-800 text-sm">Tráng miệng không?</h4>
+             <p class="text-xs text-gray-600">${randomDessert.name} - ${randomDessert.desc}</p>
+           </div>
+           <button onclick="window.location.href='menu.html?highlight=${randomDessert.id}'" class="ml-auto bg-primary-600 text-white p-2 rounded-lg hover:bg-primary-700 shadow-lg shadow-primary-500/30 transition-transform active:scale-95">
+             <i data-lucide="plus" class="h-4 w-4"></i>
+           </button>
+        `;
+        lucide.createIcons(); // Re-init icons for the new button
+    }
+
     // Fire Confetti
     window.addEventListener('load', () => {
       lucide.createIcons();
@@ -294,5 +337,167 @@
       }, 1000);
     });
   </script>
+  <!-- Fixed Floating Gift Button -->
+  <div class="fixed bottom-6 left-6 z-50">
+    <button id="gift-toggle" class="relative group p-3 bg-white rounded-full shadow-lg shadow-red-200 border border-red-50 hover:scale-110 transition-transform duration-300 animate-bounce-slow" onclick="toggleGiftModal()">
+      <div class="absolute inset-0 bg-red-500 rounded-full opacity-0 group-hover:opacity-10 transition-opacity"></div>
+      <i data-lucide="gift" class="h-6 w-6 text-red-500 relative z-10"></i>
+      <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
+      <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
+    </button>
+  </div>
+
+  <!-- Ultimate Gift Modal (Premium Landscape) -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 transition-all duration-500">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500" onclick="toggleGiftModal()"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative w-[95vw] max-w-3xl bg-white rounded-3xl shadow-2xl transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row border border-white/20">
+      
+      <!-- Close Button -->
+      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-30 p-2 bg-white/50 hover:bg-white rounded-full transition-all backdrop-blur-sm" onclick="toggleGiftModal()">
+        <i data-lucide="x" class="h-6 w-6"></i>
+      </button>
+      
+      <!-- Left: Image & Atmosphere -->
+      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden group">
+        <!-- Main Image -->
+        <img src="https://i.pinimg.com/736x/bc/7a/c1/bc7ac1958ab65fe4059a3fcc2c2e9493.jpg" alt="Special Gift" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        
+        <!-- Bottom Text -->
+        <div class="absolute bottom-6 left-6 text-white z-10">
+          <p class="text-sm font-medium opacity-90 tracking-wide uppercase mb-1">Dành riêng cho bạn</p>
+          <p class="text-2xl font-bold leading-tight">Món ngon<br>Mỗi ngày</p>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col justify-center text-left relative bg-white">
+        <!-- Decorative Floating Marks -->
+        <div class="absolute -top-6 -right-6 text-red-500/10 text-8xl font-black rotate-12 select-none pointer-events-none">!</div>
+        <div class="absolute bottom-4 left-4 text-orange-400/10 text-8xl font-black -rotate-12 select-none pointer-events-none">?</div>
+
+        <div class="mb-8 relative z-10">
+           <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-wider mb-4 border border-red-100 uppercase">
+             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+             Ưu đãi độc quyền
+           </span>
+           <h4 class="font-bold text-gray-900 text-3xl mb-3 leading-tight">Quà gặp mặt xịn xò!</h4>
+           <p class="text-gray-500 font-medium leading-relaxed">Nhận ngay ưu đãi <span class="text-red-600 font-bold">giảm 43%</span> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
+        </div>
+        
+        <!-- Coupon Box -->
+        <div id="coupon-box" class="relative flex items-stretch border-2 border-dashed border-red-200 rounded-xl overflow-hidden bg-red-50/30 mb-8 group/coupon hover:border-red-500 transition-all duration-300 cursor-pointer" onclick="copyCode('12A4')">
+           <div class="flex-1 p-4 flex flex-col justify-center transition-colors">
+              <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mã giảm giá</span>
+              <span class="text-3xl font-black text-red-600 font-mono tracking-wide group-hover/coupon:scale-105 transition-transform origin-left">12A4</span>
+           </div>
+           <div class="bg-white border-l-2 border-dashed border-red-200 flex flex-col items-center justify-center px-6 transition-colors group-hover/coupon:bg-red-50 group-hover/coupon:border-red-500">
+              <i data-lucide="copy" class="h-6 w-6 text-gray-400 group-hover/coupon:text-red-500 transition-all duration-300"></i>
+              <span class="text-[10px] text-gray-400 font-bold mt-1 group-hover/coupon:text-red-500 uppercase transition-colors">Copy</span>
+           </div>
+           
+           <!-- Success Overlay (Slide Up) -->
+           <div id="copy-success" class="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white transform translate-y-full transition-transform duration-300 z-20">
+              <div class="flex items-center gap-2">
+                <div class="bg-white/20 p-1 rounded-full"><i data-lucide="check" class="h-6 w-6"></i></div>
+                <span class="font-bold text-lg">Đã lưu mã!</span>
+              </div>
+           </div>
+        </div>
+        
+        <a href="menu.html" class="relative overflow-hidden w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 text-lg group/btn" onclick="toggleGiftModal()">
+          <span class="relative z-10">Dùng ngay kẻo lỡ</span>
+          <i data-lucide="arrow-right" class="relative z-10 h-5 w-5 group-hover/btn:translate-x-1 transition-transform"></i>
+          <!-- Button Glow Effect -->
+          <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-red-600 to-red-700 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script>
+    // Initialize Lenis Smooth Scroll
+    const lenis = new Lenis({
+       duration: 1.2,
+       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+       direction: 'vertical',
+       gestureDirection: 'vertical',
+       smooth: true,
+       mouseMultiplier: 1,
+       smoothTouch: false,
+       touchMultiplier: 2,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Modal Functions
+    function toggleGiftModal() {
+        const modal = document.getElementById('gift-tooltip');
+        if(!modal) return;
+        
+        if (modal.classList.contains('invisible')) {
+            // Open
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-95');
+            modal.querySelector('.transform').classList.add('scale-100');
+        } else {
+            // Close
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-100');
+            modal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+            modal.classList.add('invisible');
+            }, 300);
+        }
+    }
+
+    function copyCode(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => showCopySuccess(text), (err) => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            showCopySuccess(text);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function showCopySuccess(text) {
+        const successOverlay = document.getElementById('copy-success');
+        
+        if(successOverlay) {
+            successOverlay.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                successOverlay.style.transform = 'translateY(100%)';
+            }, 2000);
+        }
+    }
+  </script>
 </body>
 </html>
+

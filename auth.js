@@ -111,11 +111,11 @@ const Auth = {
                   </div>
                   
                   <div class="py-2">
-                    <a href="#" class="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors group/item relative">
+                    <a href="profile.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors group/item relative">
                       <i data-lucide="user" class="w-4 h-4 text-gray-400 group-hover/item:text-primary-500 transition-colors"></i>
                       Hồ sơ của tôi
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors group/item">
+                    <a href="cart.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors group/item">
                       <i data-lucide="shopping-bag" class="w-4 h-4 text-gray-400 group-hover/item:text-primary-500 transition-colors"></i>
                       Đơn hàng của tôi
                     </a>

@@ -198,117 +198,134 @@
             Đặt món ngay
           </a>
           
-          <div class="relative group" id="gift-container">
-            <button id="gift-toggle" class="relative p-2 rounded-full hover:bg-red-50 transition-colors animate-bounce-slow" onclick="document.getElementById('gift-tooltip').classList.toggle('invisible'); document.getElementById('gift-tooltip').classList.toggle('opacity-0'); document.getElementById('gift-tooltip').classList.toggle('translate-y-2');">
-              <i data-lucide="gift" class="h-6 w-6 text-red-600 drop-shadow-sm"></i>
-              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
-              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
-            
-            <!-- Gift Notification Tooltip -->
-            <div id="gift-tooltip" class="fixed left-1/2 -translate-x-1/2 top-24 w-[90vw] max-w-[340px] md:absolute md:left-auto md:right-0 md:top-full md:mt-3 md:w-80 md:translate-x-0 bg-white rounded-xl shadow-[0_10px_40px_-5px_rgba(239,68,68,0.25)] border-2 border-red-50 invisible opacity-0 transition-all duration-300 z-[60] transform translate-y-2 origin-top md:origin-top-right ring-1 ring-black/5">
-               <!-- Arrow (Desktop Only) -->
-               <div class="hidden md:block absolute -top-2 right-3 w-4 h-4 bg-white border-t border-l border-red-50 transform rotate-45 z-0"></div>
-               
-              <div class="relative z-10 p-5 bg-gradient-to-b from-red-50/80 to-white rounded-t-xl">
-                <div class="flex items-start gap-4 mb-3">
-                  <div class="p-3 bg-white rounded-2xl shadow-sm text-red-500 shrink-0">
-                    <i data-lucide="gift" class="h-6 w-6"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-gray-900 text-lg leading-tight">Ưu đãi độc quyền!</h4>
-                    <p class="text-xs text-red-500 font-medium mt-1">Dành riêng cho bạn hôm nay</p>
-                  </div>
-                  <!-- Close button (Mobile Only) -->
-                  <button class="md:hidden ml-auto text-gray-400 hover:text-gray-600" onclick="document.getElementById('gift-toggle').click()">
-                    <i data-lucide="x" class="h-5 w-5"></i>
-                  </button>
-                </div>
-                <div class="bg-white border border-red-100 rounded-lg p-3 shadow-sm">
-                  <p class="text-sm text-gray-600 leading-relaxed">Giảm ngay <span class="font-bold text-red-600">43%</span> cho đơn hàng đầu tiên. Nhập mã: <span class="font-bold text-red-600 font-mono">12A4</span></p>
-                  <div class="mt-2 flex items-center justify-between bg-gray-50 rounded-md px-3 py-2 border border-gray-200 border-dashed group/code cursor-pointer active:scale-95 transition-transform" onclick="copyCode('12A4')">
-                    <span class="font-mono font-bold text-gray-700 tracking-wider">CODE: <span class="text-red-600">12A4</span></span>
-                    <i data-lucide="copy" class="h-4 w-4 text-gray-400 group-hover/code:text-red-500"></i>
-                    <span class="text-[10px] text-gray-400 ml-2 hidden group-hover/code:inline">Chạm để copy</span>
-                  </div>
-                </div>
-              </div>
-              <div class="p-3 bg-gray-50 rounded-b-xl border-t border-red-50">
-                <a href="menu.html" class="flex items-center justify-center gap-2 w-full py-2.5 bg-red-600 text-white rounded-lg text-sm font-bold hover:bg-red-700 hover:shadow-lg transition-all active:scale-[0.98]">
-                  <span>Sử dụng ngay</span>
-                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                </a>
-              </div>
-            </div>
-            
-            <!-- Backdrop for Mobile -->
-            <div id="gift-backdrop" class="md:hidden fixed inset-0 bg-black/20 z-[55] invisible opacity-0 transition-all duration-300" onclick="document.getElementById('gift-toggle').click()"></div>
-
-            <script>
-              // Robust Copy Function
-              function copyCode(text) {
-                if (navigator.clipboard && window.isSecureContext) {
-                  navigator.clipboard.writeText(text).then(() => {
-                    alert('Đã sao chép mã: ' + text);
-                  }, (err) => {
-                    console.error('Async: Could not copy text: ', err);
-                    fallbackCopyTextToClipboard(text);
-                  });
-                } else {
-                  fallbackCopyTextToClipboard(text);
-                }
-              }
-
-              function fallbackCopyTextToClipboard(text) {
-                var textArea = document.createElement("textarea");
-                textArea.value = text;
-                textArea.style.top = "0";
-                textArea.style.left = "0";
-                textArea.style.position = "fixed";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                  var successful = document.execCommand('copy');
-                  if(successful) alert('Đã sao chép mã: ' + text);
-                  else alert('Không thể sao chép, vui lòng thử lại.');
-                } catch (err) {
-                  console.error('Fallback: Oops, unable to copy', err);
-                  alert('Lỗi sao chép: ' + err);
-                }
-                document.body.removeChild(textArea);
-              }
-
-              // Sync backdrop with tooltip
-              const tooltipObserver = new MutationObserver((mutations) => {
-                const tooltip = document.getElementById('gift-tooltip');
-                const backdrop = document.getElementById('gift-backdrop');
-                if (tooltip.classList.contains('invisible')) {
-                  backdrop.classList.add('invisible', 'opacity-0');
-                } else {
-                  backdrop.classList.remove('invisible', 'opacity-0');
-                }
-              });
-              tooltipObserver.observe(document.getElementById('gift-tooltip'), { attributes: true, attributeFilter: ['class'] });
+        <div class="relative group" id="gift-container">
               
-              // Close on click outside (Desktop logic remains)
-              document.addEventListener('click', function(event) {
-                const container = document.getElementById('gift-container');
-                const tooltip = document.getElementById('gift-tooltip');
-                 // Only run if not mobile (mobile uses backdrop)
-                 if(window.innerWidth >= 768) {
-                    if (!container.contains(event.target)) {
-                       tooltip.classList.add('invisible', 'opacity-0', 'translate-y-2');
-                    }
-                 }
-              });
-            </script>
+              <!-- Gift Icon Trigger -->
+              <button id="gift-toggle" class="relative group/icon p-2 transition-transform active:scale-95 outline-none" onclick="document.getElementById('gift-tooltip').classList.toggle('invisible'); document.getElementById('gift-tooltip').classList.toggle('opacity-0'); document.getElementById('gift-tooltip').classList.toggle('translate-y-2');">
+                <div class="relative z-10 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg shadow-red-100 group-hover/icon:shadow-red-200 transition-all duration-300 border border-red-50">
+                   <i data-lucide="gift" class="h-5 w-5 text-red-500 group-hover/icon:scale-110 transition-transform duration-300"></i>
+                </div>
+                <!-- Ping Animation -->
+                <span class="absolute top-1 right-1 h-3 w-3 bg-red-500 rounded-full border-2 border-white z-20"></span>
+                <span class="absolute top-1 right-1 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping z-10"></span>
+              </button>
+
+              <script>
+                // Robust Copy Function
+                function copyCode(text) {
+                  if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(() => {
+                      alert('Đã sao chép mã: ' + text);
+                    }, (err) => {
+                      console.error('Async: Could not copy text: ', err);
+                      fallbackCopyTextToClipboard(text);
+                    });
+                  } else {
+                    fallbackCopyTextToClipboard(text);
+                  }
+                }
+
+                function fallbackCopyTextToClipboard(text) {
+                  var textArea = document.createElement("textarea");
+                  textArea.value = text;
+                  textArea.style.top = "0";
+                  textArea.style.left = "0";
+                  textArea.style.position = "fixed";
+                  document.body.appendChild(textArea);
+                  textArea.focus();
+                  textArea.select();
+                  try {
+                    var successful = document.execCommand('copy');
+                    if(successful) alert('Đã sao chép mã: ' + text);
+                    else alert('Không thể sao chép, vui lòng thử lại.');
+                  } catch (err) {
+                    console.error('Fallback: Oops, unable to copy', err);
+                    alert('Lỗi sao chép: ' + err);
+                  }
+                  document.body.removeChild(textArea);
+                }
+
+                // Sync backdrop with tooltip
+                const tooltipObserver = new MutationObserver((mutations) => {
+                  const tooltip = document.getElementById('gift-tooltip');
+                  const backdrop = document.getElementById('gift-backdrop');
+                  if (tooltip.classList.contains('invisible')) {
+                    backdrop.classList.add('invisible', 'opacity-0');
+                  } else {
+                    backdrop.classList.remove('invisible', 'opacity-0');
+                  }
+                });
+                tooltipObserver.observe(document.getElementById('gift-tooltip'), { attributes: true, attributeFilter: ['class'] });
+                
+                // Close on click outside (Desktop logic remains)
+                document.addEventListener('click', function(event) {
+                  const container = document.getElementById('gift-container');
+                  const tooltip = document.getElementById('gift-tooltip');
+                   // Only run if not mobile (mobile uses backdrop)
+                   if(window.innerWidth >= 768) {
+                      if (!container.contains(event.target)) {
+                         tooltip.classList.add('invisible', 'opacity-0', 'translate-y-2');
+                      }
+                   }
+                });
+              </script>
           </div>
-          
-          <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors">
-            <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
-            <span class="sr-only">Tài khoản</span>
-          </button>
+                    <div class="relative group" id="user-menu-container">
+              <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleUserMenu(event)">
+                <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
+                <span class="sr-only">Tài khoản</span>
+              </button>
+              
+              <!-- Dropdown Menu -->
+              <div id="user-menu" class="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100 transform origin-top-right transition-all duration-200 opacity-0 invisible scale-95 z-50">
+                <div class="p-4 border-b border-gray-50 bg-gray-50/50 rounded-t-xl">
+                  <p class="font-bold text-gray-800 text-sm">tranminhtan</p>
+                  <p class="text-xs text-gray-500">tanbaycu@gmail.com</p>
+                </div>
+                <div class="py-1">
+                  <a href="profile.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors">
+                    <i data-lucide="user" class="h-4 w-4"></i>
+                    Hồ sơ của tôi
+                  </a>
+                  <a href="cart.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors bg-red-50/30">
+                    <i data-lucide="shopping-bag" class="h-4 w-4 text-red-500"></i>
+                    Đơn hàng của tôi
+                  </a>
+                  <a href="wishlist.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors">
+                    <i data-lucide="heart" class="h-4 w-4"></i>
+                    Món yêu thích
+                  </a>
+                </div>
+                <div class="border-t border-gray-50 py-1">
+                  <a href="login.html" class="flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors rounded-b-xl">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>
+                    Đăng xuất
+                  </a>
+                </div>
+              </div>
+              <script>
+                function toggleUserMenu(e) {
+                  if(e) e.stopPropagation();
+                  const menu = document.getElementById('user-menu');
+                  if(menu.classList.contains('invisible')) {
+                    menu.classList.remove('invisible', 'opacity-0', 'scale-95');
+                    menu.classList.add('opacity-100', 'scale-100');
+                  } else {
+                    menu.classList.add('invisible', 'opacity-0', 'scale-95');
+                    menu.classList.remove('opacity-100', 'scale-100');
+                  }
+                }
+                // Close on click outside
+                document.addEventListener('click', function(e) {
+                  const menu = document.getElementById('user-menu');
+                  const container = document.getElementById('user-menu-container');
+                  if (menu && !menu.classList.contains('invisible') && !container.contains(e.target)) {
+                    menu.classList.add('invisible', 'opacity-0', 'scale-95');
+                    menu.classList.remove('opacity-100', 'scale-100');
+                  }
+                });
+              </script>
+            </div>
           
           <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-colors text-primary-600 group">
             <i data-lucide="shopping-bag" class="h-5 w-5 group-hover:scale-110 transition-transform"></i>
@@ -909,153 +926,165 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 text-white pt-16 pb-8">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <a href="index.html" class="flex items-center gap-2 font-bold text-2xl mb-6 group">
-            <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
-              <i data-lucide="utensils" class="h-5 w-5"></i>
+  <footer class="bg-gray-950 text-white border-t-4 border-primary-600 relative">
+      <!-- Decorative background pattern (optional) -->
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
+
+      <div class="container mx-auto px-4 py-16 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <!-- Brand Column -->
+          <div class="md:col-span-1 space-y-6">
+            <a href="index.html" class="flex items-center gap-3 group">
+              <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-primary-500 to-primary-700 text-white rounded-full shadow-lg shadow-primary-900/50 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="utensils" class="h-6 w-6"></i>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xl font-bold leading-none tracking-tight">Món <span class="text-primary-500">Ngon</span></span>
+                <span class="text-xs text-gray-400 font-medium tracking-widest uppercase mt-1">Express Food</span>
+              </div>
+            </a>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Trải nghiệm ẩm thực tuyệt vời ngay tại nhà. Chúng tôi cam kết mang đến những món ăn nóng hổi, vệ sinh và đậm đà hương vị Việt.
+            </p>
+            <div class="flex gap-4 pt-2">
+              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-600 hover:border-primary-600 transition-all duration-300" aria-label="Facebook">
+                <i data-lucide="facebook" class="h-5 w-5"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-pink-600 hover:border-pink-600 transition-all duration-300" aria-label="Instagram">
+                <i data-lucide="instagram" class="h-5 w-5"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-400 hover:border-blue-400 transition-all duration-300" aria-label="Twitter">
+                <i data-lucide="twitter" class="h-5 w-5"></i>
+              </a>
             </div>
-            <div>
-              <span class="text-primary-500">Món</span>
-              <span class="text-white">Ngon</span>
+          </div>
+          
+          <!-- Links Column 1 -->
+          <div>
+            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
+              Thực đơn
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <a href="menu.html?category=com" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Cơm & Cơm tấm
+                </a>
+              </li>
+              <li>
+                <a href="menu.html?category=pho" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Phở & Bún
+                </a>
+              </li>
+              <li>
+                <a href="menu.html?category=banh-mi" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Bánh mì
+                </a>
+              </li>
+              <li>
+                <a href="menu.html?category=mon-an-nhanh" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Món ăn nhanh
+                </a>
+              </li>
+              <li>
+                <a href="menu.html?category=do-uong" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Đồ uống
+                </a>
+              </li>
+              <li>
+                <a href="menu.html?category=trang-mieng" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
+                  Tráng miệng
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Links Column 2 -->
+          <div>
+            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
+              Khám phá
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  Tuyển dụng
+                </a>
+              </li>
+              <li>
+                <a href="lienhe.html" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  Liên hệ
+                </a>
+              </li>
+              <li>
+                <a href="shop.html" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
+                  Cửa hàng
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Newsletter Column -->
+          <div>
+            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
+              Kết nối
+            </h3>
+            <p class="text-gray-400 text-sm mb-4">
+              Nhận voucher giảm giá 50% cho đơn hàng đầu tiên khi đăng ký.
+            </p>
+            <div class="relative group">
+              <input 
+                type="email" 
+                placeholder="Email của bạn..." 
+                class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-600 transition-all"
+              >
+              <button class="absolute right-1 top-1 bottom-1 bg-primary-600 hover:bg-primary-700 text-white px-4 rounded-md font-medium transition-colors text-sm">
+                Gửi
+              </button>
             </div>
-          </a>
-          <p class="text-gray-400 mb-6">
-            Món Ngon Express - Đưa hương vị Việt Nam đến tận nhà bạn. Chúng tôi cam kết mang đến những món ăn ngon, chất lượng với dịch vụ giao hàng nhanh chóng.
-          </p>
-          <div class="flex gap-4">
-            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-              <i data-lucide="facebook" class="h-5 w-5"></i>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-              <i data-lucide="instagram" class="h-5 w-5"></i>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-              <i data-lucide="twitter" class="h-5 w-5"></i>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors">
-              <i data-lucide="youtube" class="h-5 w-5"></i>
-            </a>
+            
+            <div class="mt-8 space-y-3">
+              <div class="flex items-start gap-3">
+                <i data-lucide="headphones" class="h-5 w-5 text-primary-500 mt-1"></i>
+                <div>
+                  <p class="text-xs text-gray-500 uppercase font-bold">Hotline</p>
+                  <a href="tel:1900123456" class="text-white hover:text-primary-400 font-medium transition-colors">1900 123 456</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="mail" class="h-5 w-5 text-primary-500 mt-1"></i>
+                <div>
+                  <p class="text-xs text-gray-500 uppercase font-bold">Email</p>
+                  <a href="mailto:contact@monngon.com" class="text-white hover:text-primary-400 font-medium transition-colors">contact@monngon.com</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         
-        <div>
-          <h3 class="text-lg font-semibold mb-6">Thực đơn</h3>
-          <ul class="space-y-3">
-            <li>
-              <a href="menu.html?category=com" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Cơm
-              </a>
-            </li>
-            <li>
-              <a href="menu.html?category=bun" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Bún & Phở
-              </a>
-            </li>
-            <li>
-              <a href="menu.html?category=mon-an-nhanh" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Món ăn nhanh
-              </a>
-            </li>
-            <li>
-              <a href="menu.html?category=do-uong" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Đồ uống
-              </a>
-            </li>
-            <li>
-              <a href="menu.html?category=trang-mieng" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Tráng miệng
-              </a>
-            </li>
-          </ul>
-        </div>
+        <div class="border-t border-gray-800 my-10"></div>
         
-        <div>
-          <h3 class="text-lg font-semibold mb-6">Thông tin</h3>
-          <ul class="space-y-3">
-            <li>
-              <a href="gioithieu.html" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Giới thiệu
-              </a>
-            </li>
-            <li>
-              <a href="shop.html" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Cửa hàng
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Tuyển dụng
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Điều khoản dịch vụ
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-gray-400 hover:text-primary-500 transition-colors flex items-center gap-2">
-                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                Chính sách bảo mật
-              </a>
-            </li>
-          </ul>
-        </div>
-        
-        <div>
-          <h3 class="text-lg font-semibold mb-6">Liên hệ</h3>
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <i data-lucide="map-pin" class="h-5 w-5 text-primary-500 flex-shrink-0 mt-0.5"></i>
-              <span class="text-gray-400">
-                123 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh
-              </span>
-            </li>
-            <li class="flex items-center gap-3">
-              <i data-lucide="phone" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
-              <span class="text-gray-400">
-                (028) 3123 4567
-              </span>
-            </li>
-            <li class="flex items-center gap-3">
-              <i data-lucide="mail" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
-              <span class="text-gray-400">
-                <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4c25222a230c212322222b2322623a22">[email&#160;protected]</a>
-              </span>
-            </li>
-            <li class="flex items-center gap-3">
-              <i data-lucide="clock" class="h-5 w-5 text-primary-500 flex-shrink-0"></i>
-              <span class="text-gray-400">
-                Mở cửa: 7:00 - 22:00
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="border-t border-gray-800 mt-12 pt-8">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-gray-500 text-sm">
-            © 2026 Món Ngon Express by tanbaycu
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+          <p class="text-gray-500">
+            © 2026 Món Ngon Express. Made by <span class="text-white font-medium">MNE Teams</span>.
           </p>
           <div class="flex items-center gap-4">
-            <img src="https://i.imgur.com/ZTEvBG5.png" alt="Payment methods" class="h-8">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" class="h-3 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Mastercard">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/2560px-PayPal.svg.png" class="h-4 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Paypal">
           </div>
         </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 bg-accent-600 text-white px-4 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center z-50">
@@ -1068,449 +1097,11 @@
     lucide.createIcons();
   </script>
 
+  <!-- Local Data source -->
+  <script src="products.js"></script>
+
   <!-- JavaScript for Interactivity -->
   <script>
-    // Menu Data
-    const menuItems = [
-      {
-        id: "com-suon",
-        name: "Cơm tấm sườn nướng",
-        description: "Cơm tấm Sài Gòn trứ danh với sườn nướng ngũ vị thấm đẫm gia vị, chả trứng vàng ươm và bì heo giòn sần sật.",
-        price: 55000,
-        image: "https://i.postimg.cc/J4nMqpp1/thuong-thuc-huong-vi-doc-dao-voi-com-tam-suon-bo-nuong-vi-pho-20230803094524-386999.jpg",
-        category: "com",
-        dietary: ["meat"],
-        rating: 4.8,
-        reviewCount: 120,
-        tags: ["bestseller", "recommend"],
-        longDescription: `
-          <p class="mb-4"><strong>Cơm tấm sườn nướng</strong> là món ăn đặc sản "huyền thoại" của Sài Gòn, mang hương vị đậm đà khó quên.</p>
-          <p class="mb-4">Tại Món Ngon Express, chúng tôi chăm chút từng thành phần:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Sườn nướng:</strong> Sườn cốt lết được tuyển chọn kỹ, ướp với mật ong và các loại gia vị thượng hạng trong suốt 12 giờ, nướng trên than hoa cho màu vàng nâu óng ánh, thơm lừng và mềm ngọt.</li>
-            <li><strong>Cơm tấm:</strong> Nấu từ hạt gạo tấm mẳn, nở xốp, trắng tinh, giữ được độ dẻo thơm đặc trưng.</li>
-            <li><strong>Chả trứng & Bì:</strong> Chả trứng hấp béo ngậy với thịt bằm, nấm mèo; Bì heo được xắt sợi nhuyễn, trộn thính gạo rang thơm phức.</li>
-            <li><strong>Nước mắm:</strong> Nước mắm chua ngọt "thần thánh", kẹo sệt, rưới lên cơm tạo nên sự hòa quyện tuyệt vời.</li>
-          </ul>
-        `,
-        ingredients: [
-          "Sườn cốt lết heo",
-          "Gạo tấm thơm",
-          "Trứng gà, thịt bằm (Chả)",
-          "Da heo, thính gạo (Bì)",
-          "Mỡ hành, Tóp mỡ",
-          "Đồ chua (Cà rốt, Củ cải)",
-          "Nước mắm gia truyền"
-        ],
-        images: [
-          "https://i.postimg.cc/J4nMqpp1/thuong-thuc-huong-vi-doc-dao-voi-com-tam-suon-bo-nuong-vi-pho-20230803094524-386999.jpg",
-          "https://i.postimg.cc/zXc5PTQT/mon-com-tam.jpg",
-          "https://i.postimg.cc/N0htQBBM/Cach-lam-com-tam-suon-bi-174771141-10222974590285980-4766378650033100313-n-1620088151-815-width2048h.jpg",
-          "https://i.postimg.cc/52Q1c6cT/7-Hoan-thien-thanh-pham-1-6244-1709800134.jpg"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 10000 }
-          ],
-          extras: [
-            { name: 'Thêm sườn', price: 25000 },
-            { name: 'Thêm trứng ốp la', price: 10000 },
-            { name: 'Thêm chả', price: 15000 },
-            { name: 'Thêm bì', price: 5000 },
-            { name: 'Thêm cơm', price: 5000 }
-          ]
-        }
-      },
-      {
-        id: "com-ga",
-        name: "Cơm gà xối mỡ",
-        description: "Cơm gà xối mỡ là món ăn hấp dẫn với miếng gà được chiên giòn rụm bên ngoài nhưng vẫn giữ được độ mềm ngọt bên trong. Cơm được nấu từ nước luộc gà thơm lừng, có màu vàng óng đẹp mắt.",
-        price: 50000,
-        image: "https://i.pinimg.com/originals/a6/50/66/a65066db6501257404313f8c85923986.jpg",
-        category: "com",
-        dietary: ["meat"],
-        rating: 4.6,
-        reviewCount: 124,
-        tags: ["new", "bestseller"],
-        longDescription: `
-          <p class="mb-4"><strong>Cơm gà xối mỡ</strong> là một trong những món ăn "quốc dân" được yêu thích nhất bởi hương vị đậm đà và sự kết hợp hoàn hảo giữa cơm và gà.</p>
-          <p class="mb-4">Điểm đặc biệt của món ăn tại Món Ngon Express:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Gà xối mỡ:</strong> Đùi gà góc tư to bản được tẩm ướp gia vị thấm đều, sau đó chiên xối mỡ theo kỹ thuật đặc biệt giúp da gà giòn tan rôm rốp mà thịt bên trong vẫn mềm mọng nước, không bị khô.</li>
-            <li><strong>Cơm chiên:</strong> Cơm được nấu từ nước luộc gà và nghệ tươi tạo nên màu vàng óng ả đẹp mắt, hạt cơm dẻo tơi, được chiên sơ thơm phức.</li>
-            <li><strong>Đồ ăn kèm:</strong> Dưa leo, cà chua tươi mát và đồ chua (đu đủ, cà rốt ngâm) giúp cân bằng vị giác, giảm độ ngấy của món chiên.</li>
-            <li><strong>Nước chấm:</strong> Nước mắm gừng tỏi ớt pha kẹo, đậm đà, cay nồng vừa phải, là linh hồn của món ăn này.</li>
-          </ul>
-          <p>Món ăn thích hợp cho cả bữa trưa và bữa tối, cung cấp đầy đủ năng lượng cho một ngày làm việc.</p>
-        `,
-        ingredients: [
-          "Đùi gà góc tư",
-          "Gạo thơm",
-          "Nghệ tươi",
-          "Dưa leo, cà chua",
-          "Đu đủ, cà rốt",
-          "Gừng, tỏi, ớt",
-          "Gia vị truyền thống"
-        ],
-        images: [
-          "https://i.pinimg.com/originals/a6/50/66/a65066db6501257404313f8c85923986.jpg",
-          "https://cdn.tgdd.vn/2021/04/CookProduct/1200-1200x676-3.jpg",
-          "https://monngonmoingay.com/wp-content/uploads/2015/08/ComGaXoiMo-600x362.jpg",
-          "https://statics.vinpearl.com/com-ga-xoi-mo-01_1628393526.jpg"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn', price: 10000 }
-          ],
-          extras: [
-            { name: 'Thêm gà', price: 25000 },
-            { name: 'Thêm trứng ốp la', price: 10000 },
-            { name: 'Thêm canh rong biển', price: 5000 },
-            { name: 'Thêm sốt mắm tỏi', price: 0 }
-          ]
-        }
-      },
-      {
-        id: "pho-bo",
-        name: "Phở bò tái nạm",
-        description: "Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm, hòa quyện cùng bánh phở dai ngon.",
-        price: 65000,
-        image: "https://i.pinimg.com/736x/8e/3e/2d/8e3e2d786fa05d8f28962c6762319f6a.jpg",
-        category: "pho",
-        dietary: ["meat"],
-        rating: 4.8,
-        reviewCount: 95,
-        tags: ["bestseller"],
-        longDescription: `
-          <p class="mb-4"><strong>Phở bò tái nạm</strong> là món ăn truyền thống mang đậm hương vị Việt Nam. Sự kết hợp giữa nước dùng thanh ngọt được hầm từ xương bò và sá sùng trong nhiều giờ, cùng với bánh phở trắng ngần.</p>
-          <p class="mb-4">Điểm đặc biệt của Phở tại Món Ngon Express:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Nước dùng:</strong> Trong veo, ngọt thanh tự nhiên từ xương hầm, dậy mùi thơm của quế, hồi, thảo quả.</li>
-            <li><strong>Thịt bò:</strong> Thịt bò tái mềm ngọt, nạm bò giòn sần sật được thái bản to vừa ăn.</li>
-            <li><strong>Bánh phở:</strong> Tươi mới mỗi ngày, không hàn the, độ dai vừa phải.</li>
-            <li><strong>Rau sống:</strong> Ăn kèm với các loại rau thơm tươi sạch, giá trụng, chanh ớt tươi.</li>
-          </ul>
-        `,
-        ingredients: [
-          "Bánh phở tươi",
-          "Thịt bò tái, nạm bò",
-          "Nước dùng xương hầm",
-          "Hành tây, hành lá, ngò rí",
-          "Gia vị phở truyền thống (quế, hồi...)"
-        ],
-        images: [
-          "https://i.pinimg.com/736x/8e/3e/2d/8e3e2d786fa05d8f28962c6762319f6a.jpg",
-          "https://cdn.tgdd.vn/2021/07/CookProduct/1200-1200x676-18.jpg",
-          "https://static.vinwonders.com/production/pho-bo-ha-noi-1.jpg",
-          "https://cdn.daotaobeptruong.vn/wp-content/uploads/2020/11/pho-bo-ha-noi.jpg"
-        ],
-        options: {
-          sizes: [
-            { name: 'Nhỏ', price: 0 },
-            { name: 'Vừa', price: 10000 },
-            { name: 'Lớn', price: 20000 }
-          ],
-          extras: [
-            { name: 'Thêm thịt bò', price: 20000 },
-            { name: 'Thêm bò viên', price: 15000 },
-            { name: 'Thêm quẩy', price: 5000 },
-            { name: 'Thêm trứng trần', price: 5000 }
-          ]
-        }
-      },
-      {
-        id: "bun-cha",
-        name: "Bún chả Hà Nội",
-        description: "Bún chả với thịt nướng thơm lừng, nước mắm chua ngọt đặc trưng Hà Nội, kèm nem rán giòn rụm.",
-        price: 60000,
-        image: "https://i.postimg.cc/8k9hpv8b/image.png",
-        category: "pho",
-        dietary: ["meat"],
-        rating: 4.9,
-        reviewCount: 156,
-        tags: ["bestseller", "delicacy"],
-        longDescription: `
-          <p class="mb-4"><strong>Bún chả Hà Nội</strong> - Tinh hoa ẩm thực đất Kinh Kỳ, món ăn đã làm say lòng biết bao thực khách quốc tế.</p>
-          <p class="mb-4">Tại Món Ngon Express, chúng tôi giữ trọn vẹn hương vị truyền thống:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Chả nướng:</strong> Gồm chả viên (thịt băm tẩm ướp cầu kỳ) và chả miếng (thịt ba chỉ thái mỏng), nướng trên than hoa đượm lửa cho dậy mùi thơm quyến rũ, xém cạnh nhưng vẫn mềm ngọt.</li>
-            <li><strong>Nước chấm:</strong> Được pha chế theo công thức gia truyền, cân bằng hoàn hảo giữa vị mặn - ngọt - chua - cay, thêm chút đu đủ, cà rốt giòn sần sật.</li>
-            <li><strong>Bún rối:</strong> Sợi bún trắng ngần, mềm mướt, được lấy mới mỗi ngày.</li>
-            <li><strong>Nem rán (Chả giò):</strong> Vỏ bánh đa nem mỏng tang, giòn tan, nhân thịt nấm hương mộc nhĩ đậm đà (đi kèm trong combo đặc biệt).</li>
-            <li><strong>Rau sống:</strong> Xà lách, tía tô, kinh giới, rau thơm các loại, tươi sạch chuẩn VietGAP.</li>
-          </ul>
-        `,
-        ingredients: [
-          "Thịt heo (nạc vai, ba chỉ)",
-          "Bún tươi",
-          "Nước mắm cốt",
-          "Đu đủ, cà rốt",
-          "Nem rán (Chả giò)",
-          "Rau sống đa dạng",
-          "Tỏi, ớt, hạt tiêu"
-        ],
-        images: [
-          "https://i.postimg.cc/8k9hpv8b/image.png",
-          "https://file.hstatic.net/1000394081/file/bun-cha-ha-noi-thuy-khue_13998fde147c474092497d3914cb5f58_grande.jpg",
-          "https://cdn.tgdd.vn/Files/2017/03/23/964402/cach-lam-bun-cha-ha-noi-truyen-thong-ngon-tai-nha-202201240957252656.jpg",
-          "https://static.vinwonders.com/production/bun-cha-ha-noi-1.jpg"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn (Thêm thịt)', price: 15000 },
-            { name: 'Đặc biệt (Thêm nem)', price: 25000 }
-          ],
-          extras: [
-            { name: 'Thêm chả viên', price: 20000 },
-            { name: 'Thêm chả miếng', price: 20000 },
-            { name: 'Thêm nem rán (1 cái)', price: 10000 },
-            { name: 'Thêm bún', price: 5000 },
-            { name: 'Rau sống thêm', price: 0 }
-          ]
-        }
-      },
-      {
-        id: "banh-mi-thit",
-        name: "Bánh mì thịt",
-        description: "Bánh mì giòn rụm với 3 loại thịt nguội, pate gan nhà làm béo ngậy và đồ chua, rau thơm thanh mát.",
-        price: 25000,
-        image: "https://i.postimg.cc/tC6FYgpG/image.png",
-        category: "banh-mi",
-        dietary: ["meat"],
-        rating: 4.6,
-        reviewCount: 150,
-        tags: ["bestseller", "musttry", "traditional"],
-        longDescription: `
-          <p class="mb-4"><strong>Bánh mì thịt</strong> - "Bản giao hưởng" của ẩm thực đường phố Việt Nam.</p>
-          <p class="mb-4">Sự kết hợp hoàn hảo giữa vỏ bánh mì nướng giòn tan và nhân thịt đậm đà:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Vỏ bánh:</strong> Nướng mới liên tục, nóng hổi, giòn rụm bên ngoài, mềm xốp bên trong.</li>
-            <li><strong>Nhân thịt:</strong> Gồm chả lụa, thịt nguội (jambon), và thịt xá xíu đỏ au mọng nước.</li>
-            <li><strong>Pate gan:</strong> Công thức gia truyền, thơm béo, không hôi, trải đều lớp nền đậm đà.</li>
-            <li><strong>Sốt bơ trứng:</strong> Béo ngậy, vàng óng, làm dịu vị mặn của thịt.</li>
-            <li><strong>Rau củ:</strong> Dưa leo giòn tan, đồ chua (cà rốt, củ cải) chua ngọt chống ngán, ngò rí và ớt sừng cay nồng.</li>
-          </ul>
-        `,
-        ingredients: [
-          "Bánh mì tươi",
-          "Pate gan heo",
-          "Chả lụa, Jambon, Thịt xá xíu",
-          "Bơ trứng (Mayonnaise hand-made)",
-          "Đồ chua, Dưa leo",
-          "Ngò rí, Hành lá, Ớt",
-          "Nước tương, Muối tiêu"
-        ],
-        images: [
-          "https://i.postimg.cc/tC6FYgpG/image.png",
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg/1200px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg",
-          "https://cdn.tgdd.vn/2021/05/CookProduct/Banh-mi-thit-heo-quay-thumb-620x620.jpg"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Nhiều thịt', price: 10000 },
-            { name: 'Nhiều Pate', price: 5000 }
-          ],
-          extras: [
-            { name: 'Thêm trứng ốp la', price: 8000 },
-            { name: 'Thêm chả lụa', price: 5000 },
-            { name: 'Thêm phô mai', price: 5000 },
-            { name: 'Không ớt', price: 0 },
-            { name: 'Không rau', price: 0 }
-          ]
-        }
-      },
-      {
-        id: "banh-mi-cha-ca",
-        name: "Bánh mì chả cá",
-        description: "Hương vị biển cả - Chả cá thu Nha Trang quết tay thủ công, chiên vàng ươm, kẹp cùng rau răm thơm nồng và nước sốt tỏi ớt chua ngọt.",
-        price: 30000,
-        image: "https://i.postimg.cc/Mp8VR8pM/image.png",
-        category: "banh-mi",
-        dietary: ["seafood"],
-        rating: 4.8,
-        reviewCount: 95,
-        tags: ["musttry", "new"],
-        longDescription: `
-          <p class="mb-4"><strong>Bánh mì chả cá</strong> - Đặc sản biển cả giữa lòng phố thị.</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Chả cá:</strong> Được làm từ cá thu tươi quết tay thủ công, dai ngon tự nhiên, không hàn the.</li>
-            <li><strong>Nước sốt:</strong> Sốt tỏi ớt chua ngọt đặc biệt, dậy mùi chanh cốm.</li>
-            <li><strong>Rau ăn kèm:</strong> Rau răm cay nhẹ, dưa leo giòn tan.</li>
-          </ul>
-        `,
-        ingredients: [
-          "Bánh mì tươi",
-          "Chả cá thu Nha Trang",
-          "Rau răm, Dưa leo",
-          "Sốt tỏi ớt chua ngọt"
-        ],
-        images: [
-          "https://i.postimg.cc/Mp8VR8pM/image.png"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Thêm chả cá', price: 15000 }
-          ],
-          extras: [
-            { name: 'Thêm sốt cay', price: 0 }
-          ]
-        }
-      },
-      {
-        id: "burger-ga",
-        name: "Burger gà giòn",
-        description: "Burger với thịt gà chiên giòn rụm, rau xà lách tươi và sốt mayonnaise béo ngậy.",
-        price: 45000,
-        image: "https://i.postimg.cc/N0sXJ7TQ/image.png",
-        category: "mon-an-nhanh",
-        dietary: ["meat"],
-        rating: 4.5,
-        reviewCount: 110,
-        tags: ["sale"],
-        longDescription: `
-           <p class="mb-4"><strong>Lưu ý:</strong> Mua size Lớn tặng ngay 1 Coca tươi mát!</p>
-           <p>Thịt gà được tẩm ướp gia vị bí truyền, chiên giòn tan nhưng vẫn giữ được độ mọng nước bên trong.</p>
-        `,
-        ingredients: [
-          "Vỏ bánh burger mè",
-          "Thịt gà chiên giòn",
-          "Xà lách, Cà chua",
-          "Sốt Mayonnaise"
-        ],
-        images: [
-          "https://i.postimg.cc/N0sXJ7TQ/image.png"
-        ],
-        options: {
-          sizes: [
-            { name: 'Thường', price: 0 },
-            { name: 'Lớn (Tặng Coca)', price: 15000 }
-          ],
-          extras: [
-             { name: 'Thêm phô mai', price: 5000 },
-             { name: 'Thêm khoai tây chiên', price: 15000 }
-          ]
-        }
-      },
-      {
-        id: "pizza-hai-san",
-        name: "Pizza Hải Sản Nhiệt Đới",
-        description: "Đế bánh nướng giòn tan, phủ đầy tôm tươi, mực giòn và phô mai Mozzarella thượng hạng.",
-        price: 129000,
-        image: "https://i.postimg.cc/tgBxLZtW/image.png",
-        category: "mon-an-nhanh",
-        dietary: ["seafood"],
-        rating: 4.7,
-        reviewCount: 38,
-        tags: ["bestseller", "spicy"],
-        longDescription: `
-          <p class="mb-4"><strong>Pizza Hải Sản</strong> - Bữa tiệc vị giác từ đại dương.</p>
-          <p>Hương vị tươi ngon của hải sản kết hợp cùng sốt cà chua Ý và phô mai béo ngậy:</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-            <li><strong>Đế bánh:</strong> Ủ bột tươi mỗi ngày, nướng củi thơm lừng.</li>
-            <li><strong>Topping:</strong> Tôm sú bóc vỏ, mực ống tươi, thanh cua và ớt chuông.</li>
-            <li><strong>Phô mai:</strong> Lớp Mozzarella dày dặn, kéo sợi hấp dẫn.</li>
-          </ul>
-        `,
-        ingredients: ["Đế Pizza tươi", "Tôm, Mực, Thanh cua", "Phô mai Mozzarella", "Sốt cà chua Ý", "Ớt chuông, Hành tây"],
-        images: ["https://i.postimg.cc/tgBxLZtW/image.png"],
-        options: {
-          sizes: [
-            { name: 'Nhỏ (20cm)', price: 0 },
-            { name: 'Vừa (24cm)', price: 40000 },
-            { name: 'Lớn (30cm)', price: 80000 }
-          ],
-          extras: [
-            { name: 'Đế dày', price: 0 },
-            { name: 'Đế mỏng giòn', price: 0 },
-            { name: 'Viền phô mai', price: 25000 },
-            { name: 'Viền xúc xích', price: 30000 },
-            { name: 'Gấp đôi phô mai', price: 20000 },
-            { name: 'Thêm hải sản', price: 35000 }
-          ]
-        }
-      },
-      {
-        id: "tra-sua",
-        name: "Trà Sữa Trân Châu Đường Đen",
-        description: "Trà đen ủ lạnh 12h kết hợp sữa tươi thanh trùng và trân châu đường đen dẻo dai.",
-        price: 35000,
-        image: "https://i.postimg.cc/6Qbcx5d2/image.png",
-        category: "do-uong",
-        dietary: ["vegetarian"],
-        rating: 4.9,
-        reviewCount: 205,
-        tags: ["bestseller", "musttry"],
-        longDescription: `
-          <p class="mb-4"><strong>Trà Sữa Quốc Dân</strong> - Vị ngon khó cưỡng.</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-             <li><strong>Trà:</strong> Sử dụng trà đen Ceylon ủ lạnh để giữ trọn hương thơm.</li>
-             <li><strong>Sữa:</strong> Sữa tươi nguyên kem béo ngậy.</li>
-             <li><strong>Trân châu:</strong> Nấu mới mỗi 4 tiếng, giữ độ dai dẻo hoàn hảo, thấm đẫm vị đường đen Hàn Quốc.</li>
-          </ul>
-        `,
-        ingredients: ["Trà đen Ceylon", "Sữa tươi thanh trùng", "Đường đen Hàn Quốc", "Trân châu Tapioca"],
-        images: ["https://i.postimg.cc/6Qbcx5d2/image.png"],
-        options: {
-          sizes: [
-            { name: 'Size M', price: 0 },
-            { name: 'Size L', price: 8000 }
-          ],
-          extras: [
-            { name: 'Đường 100%', price: 0 }, { name: 'Đường 50%', price: 0 }, { name: 'Không đường', price: 0 },
-            { name: 'Đá 100%', price: 0 }, { name: 'Đá 50%', price: 0 }, { name: 'Không đá', price: 0 },
-            { name: 'Trân châu đen', price: 5000 }, { name: 'Trân châu trắng', price: 5000 },
-            { name: 'Pudding trứng', price: 7000 }, { name: 'Kem Cheese', price: 10000 }
-          ]
-        }
-      },
-      {
-        id: "ca-phe-sua-da",
-        name: "Cà Phê Sữa Đá Sài Gòn",
-        description: "Cà phê rang xay nguyên chất pha phin truyền thống, kết hợp cùng sữa đặc béo ngậy.",
-        price: 29000,
-        image: "https://i.postimg.cc/63N33CVD/image.png",
-        category: "do-uong",
-        dietary: ["vegetarian"],
-        rating: 4.8,
-        reviewCount: 98,
-        tags: ["bestseller", "traditional"],
-        longDescription: `
-          <p class="mb-4"><strong>Cà Phê Sữa Đá Sài Gòn</strong> - Hương vị đánh thức mọi giác quan.</p>
-          <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
-             <li><strong>Cà phê:</strong> Robusta & Arabica được tuyển chọn, rang mộc và pha phin chậm.</li>
-             <li><strong>Sữa:</strong> Sữa đặc có đường cao cấp tạo độ béo mượt mà.</li>
-             <li><strong>Hương vị:</strong> Đậm đà, đắng nhẹ hậu vị ngọt, thơm nồng nàn.</li>
-          </ul>
-        `,
-        ingredients: ["Cà phê rang mộc", "Sữa đặc béo", "Đá viên tinh khiết"],
-        images: ["https://i.postimg.cc/63N33CVD/image.png"],
-        options: {
-          sizes: [
-            { name: 'Size M', price: 0 },
-            { name: 'Size L', price: 10000 }
-          ],
-          extras: [
-            { name: 'Nhiều sữa (Ngọt)', price: 0 },
-            { name: 'Sữa vừa (Chuẩn)', price: 0 },
-            { name: 'Ít sữa (Đậm vị)', price: 0 },
-            { name: 'Đá 100%', price: 0 },
-            { name: 'Đá 70%', price: 0 },
-            { name: 'Đá 50%', price: 0 },
-            { name: 'Không đá', price: 0 },
-            { name: 'Thêm shot Espresso', price: 10000 },
-            { name: 'Thêm sữa đặc', price: 5000 },
-            { name: 'Thêm kem béo', price: 10000 },
-            { name: 'Thêm trân châu đen', price: 5000 }
-          ]
-        }
-      }
-    ];
-
     // Mobile Menu Toggle
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const closeMobileMenuButton = document.getElementById('close-mobile-menu');
@@ -1542,11 +1133,26 @@
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id') || "com-suon"; // Default to com-suon if no ID provided
     
-    // Find product by ID
-    const product = menuItems.find(item => item.id === productId);
+    // Find product by ID from products object (loaded from products.js)
+    const product = products[productId];
+    
+    // Helper to get Category Name
+    function getCategoryName(key) {
+        const names = {
+            'com': 'Cơm & Cơm tấm',
+            'pho': 'Phở & Bún',
+            'banh-mi': 'Bánh Mì',
+            'mon-an-nhanh': 'Món ăn nhanh',
+            'do-uong': 'Đồ uống',
+            'trang-mieng': 'Tráng miệng'
+        };
+        return names[key] || 'Món ăn';
+    }
     
     // Display product details
     if (product) {
+        // Ensure ID is attached for Wishlist logic reference
+        product.id = productId;
       // Update page title and breadcrumb
       document.title = `${product.name} - Món Ngon Express`;
       
@@ -1583,11 +1189,18 @@
           localStorage.setItem('wishlist', JSON.stringify(wishlist));
           updateWishlistUI();
       });
-      document.getElementById('product-name-breadcrumb').textContent = product.name;
-      
       // Update product info
       document.getElementById('product-name').textContent = product.name;
-      document.getElementById('product-description').textContent = product.description;
+      // prioritize longDescription HTML if available, fall back to simple description
+      if (product.longDescription) {
+          // You might need to add a container or replace innerHTML for HTML content
+          // For now, let's assume #product-description stores simple text, 
+          // but we can put longDescription in the tabs.
+          document.getElementById('product-description').textContent = product.description; 
+      } else {
+          document.getElementById('product-description').textContent = product.description;
+      }
+      
       document.getElementById('product-price').textContent = `${product.price.toLocaleString()}₫`;
       document.getElementById('product-category').textContent = getCategoryName(product.category);
       
@@ -1595,7 +1208,59 @@
       document.getElementById('product-main-image').src = product.image;
       document.getElementById('product-main-image').alt = product.name;
       
-      // Show discount if available
+      // Update Tab Content: Description
+      const descTab = document.querySelector('#description-tab .prose');
+      if(descTab) {
+          descTab.innerHTML = product.longDescription || `<p>${product.description}</p>`;
+      }
+      
+      // Update Tab Content: Ingredients
+      const ingTab = document.querySelector('#ingredients-tab .prose');
+      if(ingTab && product.ingredients) {
+          let ingHtml = `<h3 class="text-lg font-semibold mb-4">Thành phần chính</h3><ul class="list-disc pl-5 mb-6">`;
+          product.ingredients.forEach(item => {
+              ingHtml += `<li>${item}</li>`;
+          });
+          ingHtml += `</ul>`;
+          ingHtml += `
+            <h3 class="text-lg font-semibold mb-4">Cam kết chất lượng</h3>
+            <ul class="list-disc pl-5 mb-6">
+              <li>Nguyên liệu tươi nhập trong ngày</li>
+              <li>Chế biến vệ sinh, an toàn</li>
+            </ul>
+          `;
+          ingTab.innerHTML = ingHtml;
+      }
+      
+      // Render Image Gallery
+      // Assuming .grid.grid-cols-4.gap-4 is the container for thumbnails
+      // We look for the parent of product thumbnails to clear and rebuild
+      const thumbContainer = document.querySelector('.product-thumbnail').parentElement;
+      if(thumbContainer && product.images && product.images.length > 0) {
+          thumbContainer.innerHTML = ''; // Clear existing
+          
+          product.images.forEach((imgSrc, index) => {
+              const btn = document.createElement('button');
+              btn.className = `bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 product-thumbnail ${index === 0 ? 'active' : ''}`;
+              btn.onclick = function() {
+                  document.getElementById('product-main-image').src = imgSrc;
+                  document.querySelectorAll('.product-thumbnail').forEach(b => b.classList.remove('active', 'ring-2', 'ring-primary-500'));
+                  this.classList.add('active', 'ring-2', 'ring-primary-500');
+              };
+              
+              const div = document.createElement('div');
+              div.className = 'relative image-wrapper h-24';
+              
+              const img = document.createElement('img');
+              img.src = imgSrc;
+              img.className = 'w-full h-24 object-cover';
+              img.alt = `Thumbnail ${index + 1}`;
+              
+              div.appendChild(img);
+              btn.appendChild(div);
+              thumbContainer.appendChild(btn);
+          });
+      }
       if (product.originalPrice) {
         document.getElementById('product-original-price').textContent = `${product.originalPrice.toLocaleString()}₫`;
         document.getElementById('product-original-price').classList.remove('hidden');
@@ -1994,7 +1659,8 @@
     
     function updateCartCount() {
       const cartCount = document.getElementById('cart-count');
-      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalItems = currentCart.reduce((total, item) => total + item.quantity, 0);
       
       cartCount.textContent = totalItems;
       
@@ -2002,6 +1668,13 @@
         cartCount.classList.add('hidden');
       } else {
         cartCount.classList.remove('hidden');
+        // Add animation
+        cartCount.classList.remove('scale-100');
+        cartCount.classList.add('scale-125', 'bg-red-500'); // Pop effect
+        setTimeout(() => {
+          cartCount.classList.remove('scale-125', 'bg-red-500');
+          cartCount.classList.add('scale-100');
+        }, 200);
       }
     }
     
@@ -2022,5 +1695,158 @@
   </script>
   <script src="init-lucide.js"></script>
   <script src="auth.js"></script>
+
+  <!-- Ultimate Gift Modal (Premium Landscape) -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 transition-all duration-500">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500" onclick="toggleGiftModal()"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative w-[95vw] max-w-3xl bg-white rounded-3xl shadow-2xl transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row border border-white/20">
+      
+      <!-- Close Button -->
+      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-30 p-2 bg-white/50 hover:bg-white rounded-full transition-all backdrop-blur-sm" onclick="toggleGiftModal()">
+        <i data-lucide="x" class="h-6 w-6"></i>
+      </button>
+      
+      <!-- Left: Image & Atmosphere -->
+      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden group">
+        <!-- Main Image -->
+        <img src="https://i.pinimg.com/736x/bc/7a/c1/bc7ac1958ab65fe4059a3fcc2c2e9493.jpg" alt="Special Gift" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        
+        <!-- Bottom Text -->
+        <div class="absolute bottom-6 left-6 text-white z-10">
+          <p class="text-sm font-medium opacity-90 tracking-wide uppercase mb-1">Dành riêng cho bạn</p>
+          <p class="text-2xl font-bold leading-tight">Món ngon<br>Mỗi ngày</p>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col justify-center text-left relative bg-white">
+        <!-- Decorative Floating Marks -->
+        <div class="absolute -top-6 -right-6 text-red-500/10 text-8xl font-black rotate-12 select-none pointer-events-none">!</div>
+        <div class="absolute bottom-4 left-4 text-orange-400/10 text-8xl font-black -rotate-12 select-none pointer-events-none">?</div>
+
+        <div class="mb-8 relative z-10">
+           <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-wider mb-4 border border-red-100 uppercase">
+             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+             Ưu đãi độc quyền
+           </span>
+           <h4 class="font-bold text-gray-900 text-3xl mb-3 leading-tight">Quà gặp mặt xịn xò!</h4>
+           <p class="text-gray-500 font-medium leading-relaxed">Nhận ngay ưu đãi <span class="text-red-600 font-bold">giảm 43%</span> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
+        </div>
+        
+        <!-- Coupon Box -->
+        <div id="coupon-box" class="relative flex items-stretch border-2 border-dashed border-red-200 rounded-xl overflow-hidden bg-red-50/30 mb-8 group/coupon hover:border-red-500 transition-all duration-300 cursor-pointer" onclick="copyCode('12A4')">
+           <div class="flex-1 p-4 flex flex-col justify-center transition-colors">
+              <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mã giảm giá</span>
+              <span class="text-3xl font-black text-red-600 font-mono tracking-wide group-hover/coupon:scale-105 transition-transform origin-left">12A4</span>
+           </div>
+           <div class="bg-white border-l-2 border-dashed border-red-200 flex flex-col items-center justify-center px-6 transition-colors group-hover/coupon:bg-red-50 group-hover/coupon:border-red-500">
+              <i data-lucide="copy" class="h-6 w-6 text-gray-400 group-hover/coupon:text-red-500 transition-all duration-300"></i>
+              <span class="text-[10px] text-gray-400 font-bold mt-1 group-hover/coupon:text-red-500 uppercase transition-colors">Copy</span>
+           </div>
+           
+           <!-- Success Overlay (Slide Up) -->
+           <div id="copy-success" class="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white transform translate-y-full transition-transform duration-300 z-20">
+              <div class="flex items-center gap-2">
+                <div class="bg-white/20 p-1 rounded-full"><i data-lucide="check" class="h-6 w-6"></i></div>
+                <span class="font-bold text-lg">Đã lưu mã!</span>
+              </div>
+           </div>
+        </div>
+        
+        <a href="menu.html" class="relative overflow-hidden w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 text-lg group/btn" onclick="toggleGiftModal()">
+          <span class="relative z-10">Dùng ngay kẻo lỡ</span>
+          <i data-lucide="arrow-right" class="relative z-10 h-5 w-5 group-hover/btn:translate-x-1 transition-transform"></i>
+          <!-- Button Glow Effect -->
+          <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-red-600 to-red-700 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script>
+    // Initialize Lenis Smooth Scroll
+    const lenis = new Lenis({
+       duration: 1.2,
+       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+       direction: 'vertical',
+       gestureDirection: 'vertical',
+       smooth: true,
+       mouseMultiplier: 1,
+       smoothTouch: false,
+       touchMultiplier: 2,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Modal Functions
+    function toggleGiftModal() {
+        const modal = document.getElementById('gift-tooltip');
+        if(!modal) return;
+        
+        if (modal.classList.contains('invisible')) {
+            // Open
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-95');
+            modal.querySelector('.transform').classList.add('scale-100');
+        } else {
+            // Close
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-100');
+            modal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+            modal.classList.add('invisible');
+            }, 300);
+        }
+    }
+
+    function copyCode(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => showCopySuccess(text), (err) => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            showCopySuccess(text);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function showCopySuccess(text) {
+        const successOverlay = document.getElementById('copy-success');
+        
+        if(successOverlay) {
+            successOverlay.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                successOverlay.style.transform = 'translateY(100%)';
+            }, 2000);
+        }
+    }
+  </script>
 </body>
 </html>
+

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hồ sơ của tôi - Món Ngon Express</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] },
+          colors: {
+            primary: { 500: '#ff5252', 600: '#ff3838', 700: '#ff1f1f' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  
+  <!-- Header (Simplified) -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-xl">
+        <i data-lucide="arrow-left" class="h-5 w-5 text-gray-500"></i>
+        <span>Trang chủ</span>
+      </a>
+      <h1 class="text-lg font-bold">Hồ sơ của tôi</h1>
+      <div class="w-8"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Sidebar -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 h-fit md:sticky md:top-24">
+        <div class="text-center mb-6">
+          <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden border-4 border-primary-500/20">
+            <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" class="w-full h-full object-cover">
+          </div>
+          <h2 class="font-bold text-xl">Nguyễn Văn A</h2>
+          <p class="text-gray-500 text-sm">Thành viên Bạc</p>
+        </div>
+        
+        <nav class="space-y-1">
+          <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-primary-50 text-primary-600 font-medium">
+            <i data-lucide="user" class="h-5 w-5"></i>
+            Thông tin tài khoản
+          </a>
+          <a href="cart.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
+            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+            Đơn hàng của tôi
+          </a>
+          <a href="wishlist.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
+            <i data-lucide="heart" class="h-5 w-5"></i>
+            Sản phẩm yêu thích
+          </a>
+          <a href="address.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
+            <i data-lucide="map-pin" class="h-5 w-5"></i>
+            Sổ địa chỉ
+          </a>
+          <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 text-red-600 font-medium transition-colors mt-4 border-t border-gray-100">
+            <i data-lucide="log-out" class="h-5 w-5"></i>
+            Đăng xuất
+          </button>
+        </nav>
+      </div>
+
+      <!-- Content -->
+      <div class="md:col-span-2 space-y-6">
+        <!-- Personal Info -->
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-bold text-lg">Thông tin cá nhân</h3>
+            <button class="text-primary-600 text-sm font-medium hover:underline">Chỉnh sửa</button>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm text-gray-500 mb-1">Họ và tên</label>
+              <p class="font-medium">Nguyễn Văn A</p>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-500 mb-1">Số điện thoại</label>
+              <p class="font-medium">0901234567</p>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-500 mb-1">Email</label>
+              <p class="font-medium">nguyenvana@gmail.com</p>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-500 mb-1">Ngày sinh</label>
+              <p class="font-medium">01/01/1990</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Preview -->
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-bold text-lg">Đơn hàng gần đây</h3>
+            <a href="cart.html" class="text-primary-600 text-sm font-medium hover:underline">Xem tất cả</a>
+          </div>
+          
+          <div class="text-center py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+            <i data-lucide="shopping-basket" class="h-12 w-12 text-gray-300 mx-auto mb-3"></i>
+            <p class="text-gray-500">Chưa có đơn hàng nào</p>
+            <a href="menu.html" class="inline-block mt-3 text-primary-600 font-medium hover:underline">Đặt món ngay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (Copied from index.html) -->
+  <footer class="bg-gray-950 text-white border-t-4 border-primary-600 relative mt-auto">
+    <div class="container mx-auto px-4 py-8 relative z-10">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+        <p class="text-gray-500">
+          © 2026 Món Ngon Express. Made by <span class="text-white font-medium">MNE Teams</span>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    lucide.createIcons();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.getCurrentUser();
+      
+      if (user) {
+        // Sidebar
+        const avatarSidebar = document.querySelector('.w-24.h-24 img');
+        if(avatarSidebar) avatarSidebar.src = user.avatar;
+        
+        const nameSidebar = document.querySelector('.bg-white.rounded-2xl.shadow-sm.p-6.h-fit .text-center h2');
+        if(nameSidebar) nameSidebar.textContent = user.name;
+        
+        // Main Content
+        const infoItems = document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.gap-6 div p.font-medium');
+        if (infoItems.length >= 4) {
+          infoItems[0].textContent = user.name; // Name
+          infoItems[1].textContent = user.phone || 'Chưa cập nhật'; // Phone
+          infoItems[2].textContent = user.email; // Email
+          infoItems[3].textContent = user.dob || 'Chưa cập nhật'; // DOB
+        }
+      } else {
+        // Redirect to login if not logged in (optional, but good UX)
+        // window.location.href = 'login.html';
+      }
+    });
+  </script>
+</body>
+</html>
