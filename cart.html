@@ -186,7 +186,7 @@
       <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
     </div>
     <div class="flex-1 min-w-0">
-      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thông báo</h4>
+      <p class="font-display font-bold text-sm text-ink" id="toast-title">Thông báo</p>
       <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
     </div>
     <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
@@ -219,7 +219,7 @@
           <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
           Ưu đãi độc quyền
         </span>
-        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
+        <h3 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h3>
         <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
         <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 group/coupon hover:border-primary-600 transition-colors cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
           <div class="flex-1 p-4 flex flex-col justify-center">
@@ -467,10 +467,15 @@
                 </div>
 
                 <div class="bg-paper-alt border border-ink/15 p-4 rounded-[2px] mt-5">
-                  <h3 class="editorial-kicker text-[10px] text-ink mb-2.5 flex items-center gap-1.5">
-                    <i data-lucide="ticket" class="h-3.5 w-3.5 text-primary-600"></i>
-                    Mã khuyến mãi
-                  </h3>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <h3 class="editorial-kicker text-[10px] text-ink flex items-center gap-1.5">
+                      <i data-lucide="ticket" class="h-3.5 w-3.5 text-primary-600"></i>
+                      Mã khuyến mãi
+                    </h3>
+                    <button type="button" data-open-vouchers class="font-mono text-[11px] uppercase tracking-wider text-primary-600 font-semibold hover:underline">
+                      Mở Ví Voucher
+                    </button>
+                  </div>
                   <div class="flex gap-2">
                     <div class="relative flex-1 min-w-0">
                       <label for="promo-code" class="sr-only">Nhập mã giảm giá</label>
@@ -538,15 +543,23 @@
 
         const clearCartButton = document.getElementById('clear-cart');
         if (clearCartButton) {
-          clearCartButton.addEventListener('click', () => {
-            if (confirm('Bạn có chắc chắn muốn xóa tất cả món ăn trong giỏ hàng?')) {
-              cart = [];
-              localStorage.setItem('cart', JSON.stringify(cart));
-              localStorage.removeItem('appliedVoucher');
-              window.updateCartCount();
-              renderCart();
-              window.showToast('Đã xóa giỏ hàng', 'Tất cả món ăn đã được xóa khỏi giỏ hàng.', 'check', 'success');
-            }
+          clearCartButton.addEventListener('click', async () => {
+            const confirmed = window.MNE_KIT
+              ? await window.MNE_KIT.confirm({
+                  title: 'Xóa toàn bộ giỏ hàng?',
+                  message: 'Tất cả món ăn bạn đã chọn sẽ được gỡ khỏi giỏ hàng hiện tại.',
+                  confirmText: 'Xóa tất cả',
+                  cancelText: 'Giữ lại',
+                  variant: 'danger'
+                })
+              : true;
+            if (!confirmed) return;
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.removeItem('appliedVoucher');
+            window.updateCartCount();
+            renderCart();
+            window.showToast('Đã xóa giỏ hàng', 'Tất cả món ăn đã được xóa khỏi giỏ hàng.', 'check', 'success');
           });
         }
 
@@ -562,6 +575,13 @@
       window.addEventListener('mne:cart-updated', () => {
         cart = readAndNormalizeCart();
         renderCart();
+      });
+
+      window.addEventListener('mne:voucher-updated', (e) => {
+        const nextCode = e && e.detail ? e.detail.code || '' : localStorage.getItem('appliedVoucher') || '';
+        const promoInput = document.getElementById('promo-code');
+        if (promoInput) promoInput.value = nextCode;
+        applyVoucherUI(nextCode, false);
       });
 
       renderCart();

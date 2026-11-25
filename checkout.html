@@ -173,7 +173,8 @@
             <!-- 02. Delivery Address -->
             <div id="delivery-address-section" class="bg-paper-card border border-ink/20 p-6 sm:p-7 rounded-[2px]">
               <p class="editorial-kicker text-primary-600 mb-1">Bước 02</p>
-              <h2 class="font-display font-bold text-2xl mb-5 text-ink">Địa chỉ giao hàng</h2>
+              <h2 class="font-display font-bold text-2xl mb-4 text-ink">Địa chỉ giao hàng</h2>
+              <div id="saved-address-picker" class="hidden mb-5 p-3.5 bg-paper-alt border border-ink/15 rounded-[2px]"></div>
               <div class="grid gap-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -298,12 +299,18 @@
               </div>
 
               <div class="pt-3">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="editorial-kicker text-[10px] text-ink-muted">Mã ưu đãi</span>
+                  <button type="button" data-open-vouchers class="font-mono text-[11px] uppercase tracking-wider text-primary-600 font-semibold hover:underline">
+                    Mở Ví Voucher
+                  </button>
+                </div>
                 <div class="flex gap-2">
-                  <div class="relative flex-1">
+                  <div class="relative flex-1 min-w-0">
                     <label for="voucher-input" class="sr-only">Mã giảm giá</label>
                     <input type="text" id="voucher-input" aria-label="Nhập mã giảm giá" placeholder="Nhập mã giảm giá" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm uppercase focus:outline-none focus:border-ink">
                   </div>
-                  <button type="button" id="apply-voucher-btn" class="editorial-btn-ink px-4 py-2.5 font-mono text-xs uppercase font-semibold">Áp dụng</button>
+                  <button type="button" id="apply-voucher-btn" class="editorial-btn-ink px-4 py-2.5 font-mono text-xs uppercase font-semibold shrink-0">Áp dụng</button>
                 </div>
                 <p id="voucher-message" class="text-xs mt-2 hidden"></p>
               </div>
@@ -635,6 +642,53 @@
       }
 
       applyVoucherBtn.addEventListener('click', () => applyVoucher(true));
+
+      window.addEventListener('mne:voucher-updated', (e) => {
+        const nextCode = e && e.detail ? e.detail.code || '' : localStorage.getItem('appliedVoucher') || '';
+        voucherInput.value = nextCode;
+        applyVoucher(false);
+      });
+
+      const savedAddressPicker = document.getElementById('saved-address-picker');
+      if (savedAddressPicker) {
+        let savedList = [];
+        try {
+          savedList = JSON.parse(localStorage.getItem('mne_addresses') || '[]');
+          if (!Array.isArray(savedList)) savedList = [];
+        } catch {
+          savedList = [];
+        }
+        if (savedList.length > 0) {
+          savedAddressPicker.classList.remove('hidden');
+          savedAddressPicker.innerHTML = `
+            <p class="editorial-kicker text-[10px] text-ink-muted mb-2">Điền nhanh từ sổ địa chỉ đã lưu</p>
+            <div class="flex flex-wrap gap-2">
+              ${savedList
+                .map(
+                  (addr, idx) => `
+                <button type="button" data-fill-addr-idx="${idx}" class="px-3 py-1.5 border ${addr.isDefault ? 'border-primary-600 bg-paper-card text-primary-600' : 'border-ink/20 bg-paper-card text-ink hover:border-ink'} rounded-[2px] font-mono text-xs transition-colors">
+                  ${escapeHtml(addr.label)}${addr.isDefault ? ' · Mặc định' : ''}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          `;
+          savedAddressPicker.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-fill-addr-idx]');
+            if (!btn) return;
+            const chosen = savedList[parseInt(btn.getAttribute('data-fill-addr-idx'), 10)];
+            if (!chosen) return;
+            const addrEl = document.getElementById('address');
+            const phoneEl = document.getElementById('phone');
+            if (addrEl) addrEl.value = chosen.detail || '';
+            if (phoneEl) phoneEl.value = chosen.phone || '';
+            if (window.showToast) {
+              window.showToast('Đã điền địa chỉ', `Đã chọn địa chỉ "${chosen.label}".`, 'map-pin', 'success');
+            }
+          });
+        }
+      }
 
       const savedVoucher = localStorage.getItem('appliedVoucher');
       if (savedVoucher) {

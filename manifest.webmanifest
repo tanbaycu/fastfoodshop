@@ -1,0 +1,17 @@
+{
+  "name": "Món Ngon Express",
+  "short_name": "Món Ngon",
+  "description": "Tinh hoa ẩm thực Việt nóng hổi giao tận cửa trong 15–30 phút.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#C8232C",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "images/ui/fallback-food.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

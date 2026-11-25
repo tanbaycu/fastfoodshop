@@ -1,6 +1,14 @@
 // Shared Tailwind CSS Configuration — Editorial Culinary Magazine System
+(function () {
+  try {
+    if (localStorage.getItem("mne_theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch {}
+})();
+
 tailwind.config = {
-  darkMode: "class",
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
@@ -10,16 +18,16 @@ tailwind.config = {
       },
       colors: {
         paper: {
-          DEFAULT: "#FAF6F0",
-          alt: "#F2EAE0",
-          card: "#FFFDFA",
-          border: "#DDD4C6",
+          DEFAULT: "rgb(var(--rgb-paper) / <alpha-value>)",
+          alt: "rgb(var(--rgb-paper-alt) / <alpha-value>)",
+          card: "rgb(var(--rgb-paper-card) / <alpha-value>)",
+          border: "rgb(var(--rgb-paper-border) / <alpha-value>)",
         },
         ink: {
-          DEFAULT: "#181412",
-          soft: "#332C28",
-          muted: "#5E5650",
-          subtle: "#8A8078",
+          DEFAULT: "rgb(var(--rgb-ink) / <alpha-value>)",
+          soft: "rgb(var(--rgb-ink-soft) / <alpha-value>)",
+          muted: "rgb(var(--rgb-ink-muted) / <alpha-value>)",
+          subtle: "rgb(var(--rgb-ink-subtle) / <alpha-value>)",
         },
         primary: {
           50: "#FBE9EA",

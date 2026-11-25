@@ -119,22 +119,23 @@
           </div>
         </div>
 
+        <h2 class="sr-only">Tiến trình đơn hàng</h2>
         <div class="relative pl-5 border-l border-paper/20 space-y-7 my-6">
           <div class="relative">
             <span class="w-3.5 h-3.5 bg-accent-500 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h4 class="font-semibold text-sm text-paper">Đã tiếp nhận đơn hàng</h4>
+            <h3 class="font-semibold text-sm text-paper">Đã tiếp nhận đơn hàng</h3>
             <span class="font-mono text-xs text-paper/60" id="time-placed">--:--</span>
           </div>
 
           <div class="relative">
             <span class="w-3.5 h-3.5 bg-primary-500 border-2 border-paper rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h4 class="font-semibold text-sm text-secondary-300">Gian bếp đang chế biến</h4>
+            <h3 class="font-semibold text-sm text-secondary-300">Gian bếp đang chế biến</h3>
             <p class="text-xs text-paper/70 mt-0.5">Đầu bếp đang chuẩn bị phần ăn nóng hổi cho bạn.</p>
           </div>
 
           <div class="relative opacity-65">
             <span class="w-3.5 h-3.5 bg-paper/30 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h4 class="font-semibold text-sm text-paper" id="delivery-step-title">Đang giao hàng</h4>
+            <h3 class="font-semibold text-sm text-paper" id="delivery-step-title">Đang giao hàng</h3>
             <p class="text-xs text-paper/70 mt-0.5" id="delivery-step-desc">Dự kiến giao trong 30 phút</p>
           </div>
         </div>
@@ -143,7 +144,7 @@
         <div id="dessert-suggestion" class="bg-paper text-ink border border-paper rounded-[2px] p-4 flex items-center gap-4">
           <img src="images/desserts/banh-flan-1.jpg" alt="Bánh Flan Caramen" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
           <div>
-            <h4 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h4>
+            <h3 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h3>
             <p class="text-xs text-ink-muted">Bánh Flan Caramen – Ngọt thanh tan nhẹ.</p>
           </div>
           <a href="menu.html?highlight=banh-flan" class="ml-auto editorial-btn-primary p-2" aria-label="Xem món tráng miệng">
@@ -152,7 +153,11 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" id="print-receipt-btn" class="editorial-btn-outline bg-paper-card py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="printer" class="h-4 w-4"></i>
+          In hóa đơn
+        </button>
         <a href="index.html" class="editorial-btn-outline bg-paper-card py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
           <i data-lucide="home" class="h-4 w-4"></i>
           Trang chủ
@@ -192,7 +197,7 @@
         </div>
       </div>
       <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
-        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
+        <h3 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h3>
         <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng tiếp theo.</p>
         <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
           <div class="flex-1 p-4 flex flex-col justify-center">
@@ -221,7 +226,7 @@
       <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
     </div>
     <div class="flex-1 min-w-0">
-      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</h4>
+      <p class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</p>
       <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
     </div>
     <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
@@ -249,17 +254,22 @@
         document.getElementById('status-order-id').textContent = '#' + lastOrder.id;
         document.getElementById('time-placed').textContent = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
+        const esc = window.escapeHtml || ((v) => String(v == null ? '' : v));
         const itemsContainer = document.getElementById('receipt-items');
         itemsContainer.innerHTML = '';
 
         (lastOrder.items || []).forEach(item => {
+          const extrasStr = item.extras && item.extras.length > 0
+            ? item.extras.map(e => esc(typeof e === 'object' ? e.name : e)).filter(Boolean).join(', ')
+            : '';
           const div = document.createElement('div');
           div.className = 'flex justify-between items-start';
           div.innerHTML = `
             <div class="flex-1 pr-2">
-              <span class="font-bold">${item.quantity}x</span>
-              <span>${item.name}</span>
-              ${item.extras && item.extras.length > 0 ? `<div class="text-xs text-ink-muted pl-4">+ ${item.extras.map(e => typeof e === 'object' ? e.name : e).join(', ')}</div>` : ''}
+              <span class="font-bold">${Number(item.quantity) || 1}x</span>
+              <span>${esc(item.name)}</span>
+              ${extrasStr ? `<div class="text-xs text-ink-muted pl-4">+ ${extrasStr}</div>` : ''}
+              ${item.notes ? `<div class="text-xs text-accent-700 italic pl-4">Ghi chú: ${esc(item.notes)}</div>` : ''}
             </div>
             <span class="font-mono tabular-nums">${window.formatCurrency(item.totalPrice)}</span>
           `;
@@ -271,7 +281,13 @@
         const shippingFee = lastOrder.shippingFee ?? (lastOrder.deliveryMethod === 'pickup' ? 0 : 15000);
 
         document.getElementById('receipt-subtotal').textContent = window.formatCurrency(subtotal);
-        document.getElementById('receipt-shipping').textContent = window.formatCurrency(shippingFee);
+        const shipEl = document.getElementById('receipt-shipping');
+        if (lastOrder.deliveryMethod === 'delivery' && shippingFee === 0) {
+          shipEl.textContent = 'Miễn phí';
+          shipEl.className = 'font-mono font-semibold text-accent-700 tabular-nums';
+        } else {
+          shipEl.textContent = window.formatCurrency(shippingFee);
+        }
 
         if (lastOrder.deliveryMethod === 'pickup') {
           document.getElementById('delivery-step-title').textContent = 'Sẵn sàng nhận tại quán';
@@ -310,7 +326,7 @@
         suggestionBox.innerHTML = `
           <img src="${randomDessert.image}" alt="${randomDessert.name}" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
           <div>
-            <h4 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h4>
+            <h3 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h3>
             <p class="text-xs text-ink-muted">${randomDessert.name} - ${randomDessert.desc}</p>
           </div>
           <a href="menu.html?highlight=${randomDessert.id}" class="ml-auto editorial-btn-primary p-2" aria-label="Xem ${randomDessert.name}">
@@ -319,6 +335,11 @@
         `;
         window.initSafeImages(suggestionBox);
         if (window.lucide) lucide.createIcons();
+      }
+
+      const printBtn = document.getElementById('print-receipt-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
       }
     });
 

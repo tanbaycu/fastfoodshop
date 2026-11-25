@@ -11,6 +11,79 @@
 
   window.MNE_FREE_SHIPPING_THRESHOLD = 200000;
   window.MNE_DELIVERY_FEE = 15000;
+  const RECENT_DISHES_KEY = "mne_recent_dishes";
+
+  window.MNE_THEME = {
+    get() {
+      return document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    },
+    set(mode, silent = false) {
+      const next = mode === "dark" ? "dark" : "light";
+      if (next === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("mne_theme", next);
+      } catch {}
+
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+        btn.setAttribute(
+          "aria-label",
+          next === "dark" ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Night Bistro Tối"
+        );
+        const label = btn.querySelector("[data-theme-label]");
+        if (label) {
+          label.textContent = next === "dark" ? "Chế độ: Night Bistro (Tối)" : "Chế độ: Giấy Ấm (Sáng)";
+        }
+        const iconEl = btn.querySelector("[data-lucide], svg");
+        if (iconEl) {
+          const replacement = document.createElement("i");
+          replacement.setAttribute("data-lucide", next === "dark" ? "sun" : "moon");
+          replacement.className = iconEl.getAttribute("class") || "h-4 w-4 shrink-0";
+          iconEl.replaceWith(replacement);
+        }
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+      if (!silent) {
+        window.dispatchEvent(
+          new CustomEvent("mne:theme-changed", { detail: { theme: next } })
+        );
+      }
+      return next;
+    },
+    toggle() {
+      const next = this.get() === "dark" ? "light" : "dark";
+      return this.set(next, false);
+    },
+  };
+
+  window.MNE_RECENT = {
+    get() {
+      try {
+        const list = JSON.parse(localStorage.getItem(RECENT_DISHES_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    },
+    add(id) {
+      if (!id) return [];
+      const next = [
+        String(id),
+        ...this.get().filter((existing) => existing !== String(id)),
+      ].slice(0, 6);
+      try {
+        localStorage.setItem(RECENT_DISHES_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    },
+  };
 
   window.escapeHtml = function (value) {
     return String(value == null ? "" : value)
@@ -810,6 +883,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    window.MNE_THEME.set(window.MNE_THEME.get(), true);
     initLenisScroll();
     initScrollProgress();
     initLenisParallax();

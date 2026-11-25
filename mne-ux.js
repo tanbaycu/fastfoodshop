@@ -190,6 +190,12 @@
     if (except !== "quickview" && activeOverlay === "quickview") {
       hideQuickViewDomOnly();
     }
+    if (except !== "voucher" && activeOverlay === "voucher") {
+      hideVoucherDomOnly();
+    }
+    if (except !== "confirm" && activeOverlay === "confirm") {
+      hideConfirmDomOnly(false);
+    }
   }
 
   /* ========================================================================
@@ -238,6 +244,16 @@
             <div class="flex items-center justify-between text-ink-muted">
               <span>Phí giao hàng</span>
               <span id="mne-drawer-shipping" class="font-mono font-medium tabular-nums">0₫</span>
+            </div>
+            <div id="mne-drawer-voucher-row" class="hidden flex items-center justify-between text-accent-700 font-medium">
+              <span id="mne-drawer-voucher-label" class="font-mono text-xs uppercase tracking-wider">Giảm giá</span>
+              <span id="mne-drawer-voucher-amount" class="font-mono font-semibold tabular-nums">-0₫</span>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <button type="button" data-open-vouchers class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-primary-600 hover:underline font-semibold">
+                <i data-lucide="ticket" class="h-3.5 w-3.5"></i>
+                <span id="mne-drawer-voucher-cta">Chọn / Đổi mã ưu đãi</span>
+              </button>
             </div>
             <div class="flex items-baseline justify-between pt-2 border-t border-ink/15">
               <span class="font-display font-bold text-base text-ink">Ước tính</span>
@@ -331,7 +347,13 @@
           ? 0
           : 15000
       : 0;
-    const total = subtotal + shipping;
+    const savedCode = (localStorage.getItem("appliedVoucher") || "").trim();
+    const voucherCheck =
+      cart.length && savedCode && window.calculateVoucherDiscount
+        ? window.calculateVoucherDiscount(savedCode, subtotal, "delivery")
+        : { valid: false, code: "", discountAmount: 0 };
+    const discountAmt = voucherCheck.valid ? voucherCheck.discountAmount : 0;
+    const total = Math.max(0, subtotal + shipping - discountAmt);
     const pct = cart.length ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
     const remaining = Math.max(0, threshold - subtotal);
     const unlocked = cart.length > 0 && subtotal >= threshold;
@@ -479,6 +501,21 @@
       shipEl.textContent = fmt(shipping);
       shipEl.className = "font-mono font-medium text-ink tabular-nums";
     }
+
+    const vRow = wrap.querySelector("#mne-drawer-voucher-row");
+    const vLbl = wrap.querySelector("#mne-drawer-voucher-label");
+    const vAmt = wrap.querySelector("#mne-drawer-voucher-amount");
+    const vCta = wrap.querySelector("#mne-drawer-voucher-cta");
+    if (voucherCheck.valid && cart.length) {
+      vRow.classList.remove("hidden");
+      vLbl.textContent = `Ưu đãi (${voucherCheck.code})`;
+      vAmt.textContent = `-${fmt(discountAmt)}`;
+      vCta.textContent = `Đang dùng: ${voucherCheck.code} · Đổi mã`;
+    } else {
+      vRow.classList.add("hidden");
+      vCta.textContent = "Chọn / Đổi mã ưu đãi";
+    }
+
     wrap.querySelector("#mne-drawer-total").textContent = fmt(total);
 
     if (window.initSafeImages) window.initSafeImages(wrap);
@@ -1308,6 +1345,10 @@
       }
       return;
     }
+    if (window.MNE_RECENT) {
+      window.MNE_RECENT.add(id);
+      renderRecentlyViewedStrip();
+    }
     closeOtherOverlays("quickview");
     const wrap = ensureQuickViewDom();
     renderQuickView(id, prod);
@@ -1329,34 +1370,62 @@
   }
 
   /* ========================================================================
-   * 4. Header Search Injection & Mobile Editorial Bottom Tab Bar
+   * 4. Header Search & Theme Triggers + Mobile Editorial Bottom Tab Bar
    * ====================================================================== */
   function injectHeaderSearchTrigger() {
     const header = document.querySelector("header");
-    if (!header || document.getElementById("mne-header-search-btn")) return;
+    if (!header) return;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "mne-header-search-btn";
-    btn.setAttribute("data-open-search", "true");
-    btn.setAttribute("aria-label", "Tìm kiếm toàn trang (Ctrl+K)");
-    btn.className =
-      "hidden md:inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink text-ink transition-colors whitespace-nowrap shrink-0";
-    btn.innerHTML = `
-      <i data-lucide="search" class="h-4 w-4 shrink-0"></i>
-      <span class="hidden 2xl:inline text-xs font-mono text-ink-soft">Tìm món...</span>
-      <kbd class="hidden lg:inline-block font-mono text-[10px] px-1.5 py-0.5 bg-paper-alt border border-ink/20 text-ink-muted">Ctrl K</kbd>
-    `;
+    const anchorTarget =
+      header.querySelector("#gift-container") ||
+      header.querySelector('a[href="cart.html"]');
 
-    const giftContainer = header.querySelector("#gift-container");
-    if (giftContainer && giftContainer.parentNode) {
-      giftContainer.parentNode.insertBefore(btn, giftContainer);
-      return;
+    if (!document.getElementById("mne-theme-toggle") && anchorTarget && anchorTarget.parentNode) {
+      const themeBtn = document.createElement("button");
+      themeBtn.type = "button";
+      themeBtn.id = "mne-theme-toggle";
+      themeBtn.setAttribute("data-theme-toggle", "true");
+      themeBtn.setAttribute("aria-label", "Chuyển giao diện Sáng / Tối");
+      themeBtn.setAttribute("aria-pressed", "false");
+      themeBtn.title = "Đổi chế độ Sáng / Night Bistro";
+      themeBtn.className =
+        "hidden md:inline-flex items-center justify-center p-2 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink text-ink transition-colors shrink-0";
+      themeBtn.innerHTML = `<i data-lucide="moon" class="h-4 w-4 shrink-0"></i>`;
+      anchorTarget.parentNode.insertBefore(themeBtn, anchorTarget);
     }
 
-    const cartAnchor = header.querySelector('a[href="cart.html"]');
-    if (cartAnchor && cartAnchor.parentNode) {
-      cartAnchor.parentNode.insertBefore(btn, cartAnchor);
+    if (!document.getElementById("mne-header-search-btn") && anchorTarget && anchorTarget.parentNode) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "mne-header-search-btn";
+      btn.setAttribute("data-open-search", "true");
+      btn.setAttribute("aria-label", "Tìm kiếm toàn trang (Ctrl+K)");
+      btn.className =
+        "hidden md:inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink text-ink transition-colors whitespace-nowrap shrink-0";
+      btn.innerHTML = `
+        <i data-lucide="search" class="h-4 w-4 shrink-0"></i>
+        <span class="hidden 2xl:inline text-xs font-mono text-ink-soft">Tìm món...</span>
+        <kbd class="hidden lg:inline-block font-mono text-[10px] px-1.5 py-0.5 bg-paper-alt border border-ink/20 text-ink-muted">Ctrl K</kbd>
+      `;
+      anchorTarget.parentNode.insertBefore(btn, anchorTarget);
+    }
+
+    const mobileDrawerNav = document.querySelector("#mobile-menu-container nav");
+    if (mobileDrawerNav && !document.getElementById("mne-mobile-theme-btn")) {
+      const mBtn = document.createElement("button");
+      mBtn.type = "button";
+      mBtn.id = "mne-mobile-theme-btn";
+      mBtn.setAttribute("data-theme-toggle", "true");
+      mBtn.className =
+        "w-full py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors";
+      mBtn.innerHTML = `
+        <span class="flex items-center gap-3">
+          <i data-lucide="moon" class="h-4 w-4 text-secondary-600"></i>
+          <span data-theme-label>Chế độ: Giấy Ấm (Sáng)</span>
+        </span>
+        <span class="editorial-kicker text-[10px] text-ink-subtle">UI</span>
+      `;
+      mobileDrawerNav.appendChild(mBtn);
     }
   }
 
@@ -1443,9 +1512,362 @@
   }
 
   /* ========================================================================
+   * 5. Editorial Confirm Modal, 1-Click Voucher Wallet & Recently Viewed Kit
+   * ====================================================================== */
+  let confirmEl = null;
+  let confirmResolve = null;
+
+  function ensureConfirmDom() {
+    if (confirmEl) return confirmEl;
+    const wrap = document.createElement("div");
+    wrap.id = "mne-confirm-modal";
+    wrap.className = "fixed inset-0 z-[90] hidden flex items-center justify-center p-4";
+    wrap.setAttribute("role", "alertdialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "mne-confirm-title");
+    wrap.setAttribute("aria-describedby", "mne-confirm-msg");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = `
+      <div id="mne-confirm-backdrop" class="absolute inset-0 bg-ink/75"></div>
+      <div class="mne-modal-panel relative z-10 w-full max-w-md bg-paper-card border-2 border-ink shadow-ink-offset rounded-[2px] p-6 sm:p-7">
+        <div class="flex items-start gap-4 mb-5">
+          <div id="mne-confirm-icon-box" class="w-11 h-11 bg-primary-50 border border-primary-600/30 text-primary-600 rounded-[2px] flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="editorial-kicker text-[10px] text-primary-600 mb-1">Xác nhận thao tác</p>
+            <h2 id="mne-confirm-title" class="font-display font-bold text-2xl text-ink leading-tight">Bạn có chắc chắn?</h2>
+          </div>
+        </div>
+        <p id="mne-confirm-msg" class="text-sm text-ink-muted leading-relaxed mb-6"></p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="mne-confirm-cancel" class="editorial-btn-outline py-3 font-mono text-xs uppercase tracking-wider font-semibold">
+            Giữ lại
+          </button>
+          <button type="button" id="mne-confirm-ok" class="editorial-btn-primary py-3 font-mono text-xs uppercase tracking-wider font-semibold">
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    confirmEl = wrap;
+
+    wrap.querySelector("#mne-confirm-backdrop").addEventListener("click", () => hideConfirmDomOnly(false));
+    wrap.querySelector("#mne-confirm-cancel").addEventListener("click", () => hideConfirmDomOnly(false));
+    wrap.querySelector("#mne-confirm-ok").addEventListener("click", () => hideConfirmDomOnly(true));
+
+    return wrap;
+  }
+
+  function hideConfirmDomOnly(result) {
+    if (confirmEl) {
+      confirmEl.classList.remove("is-open");
+      confirmEl.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        if (activeOverlay !== "confirm" && confirmEl) {
+          confirmEl.classList.add("hidden");
+        }
+      }, 240);
+    }
+    const resolver = confirmResolve;
+    confirmResolve = null;
+    if (activeOverlay === "confirm") {
+      releaseBodyIfNoOverlay();
+    }
+    if (typeof resolver === "function") {
+      resolver(Boolean(result));
+    }
+  }
+
+  function openConfirmModal(options = {}) {
+    if (typeof confirmResolve === "function") {
+      confirmResolve(false);
+      confirmResolve = null;
+    }
+    closeOtherOverlays("confirm");
+    const wrap = ensureConfirmDom();
+    wrap.querySelector("#mne-confirm-title").textContent =
+      options.title || "Xác nhận thao tác";
+    wrap.querySelector("#mne-confirm-msg").textContent =
+      options.message || "Hành động này không thể hoàn tác.";
+    wrap.querySelector("#mne-confirm-cancel").textContent =
+      options.cancelText || "Hủy bỏ";
+    wrap.querySelector("#mne-confirm-ok").textContent =
+      options.confirmText || "Xác nhận";
+
+    if (window.lucide) window.lucide.createIcons();
+    wrap.classList.remove("hidden");
+    wrap.setAttribute("aria-hidden", "false");
+    lockBodyForOverlay("confirm");
+
+    requestAnimationFrame(() => {
+      wrap.classList.add("is-open");
+      const cancelBtn = wrap.querySelector("#mne-confirm-cancel");
+      if (cancelBtn) cancelBtn.focus();
+    });
+
+    return new Promise((resolve) => {
+      confirmResolve = resolve;
+    });
+  }
+
+  let voucherModalEl = null;
+  let returnToCartAfterVoucher = false;
+
+  const PUBLIC_VOUCHER_ORDER = [
+    { code: "12A4", tag: "Nổi bật", desc: "Giảm 43% cho thực khách mới" },
+    { code: "SALE20", tag: "Hot", desc: "Giảm 20% trên giá trị đơn hàng" },
+    { code: "GIAM20", tag: "Tiết kiệm", desc: "Giảm 20% mọi món bếp nóng" },
+    { code: "GIAMGIA30K", tag: "Tiền mặt", desc: "Trừ thẳng 30.000₫ hóa đơn" },
+    { code: "FREESHIP", tag: "Giao hàng", desc: "Miễn phí vận chuyển nội thành" },
+    { code: "WELCOME10", tag: "Thành viên", desc: "Giảm 10% đơn đặt trực tuyến" },
+    { code: "GIAM10", tag: "Ưu đãi", desc: "Giảm 10% tổng tiền món ăn" },
+  ];
+
+  function ensureVoucherDom() {
+    if (voucherModalEl) return voucherModalEl;
+    const wrap = document.createElement("div");
+    wrap.id = "mne-voucher-modal";
+    wrap.className = "fixed inset-0 z-[85] hidden flex items-center justify-center p-4";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "mne-voucher-title");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = `
+      <div id="mne-voucher-backdrop" class="absolute inset-0 bg-ink/75"></div>
+      <div class="mne-modal-panel relative z-10 w-full max-w-xl max-h-[86vh] bg-paper border-2 border-ink shadow-ink-offset rounded-[2px] overflow-hidden flex flex-col">
+        <div class="px-5 py-4 border-b border-ink/20 bg-paper-card flex items-center justify-between gap-3 shrink-0">
+          <div>
+            <p class="editorial-kicker text-[10px] text-primary-600 mb-0.5">Ví ưu đãi 1 chạm</p>
+            <h2 id="mne-voucher-title" class="font-display font-bold text-2xl text-ink leading-none">Chọn mã khuyến mãi</h2>
+          </div>
+          <button type="button" id="mne-voucher-close" class="w-9 h-9 border border-ink/20 hover:border-ink hover:bg-paper-alt rounded-[2px] flex items-center justify-center text-ink transition-colors" aria-label="Đóng ví voucher">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <div id="mne-voucher-list" class="flex-1 overflow-y-auto p-5 space-y-3" data-lenis-prevent></div>
+        <div class="px-5 py-3 border-t border-ink/15 bg-paper-alt font-mono text-[11px] text-ink-muted flex items-center justify-between">
+          <span id="mne-voucher-sub-note">Áp dụng tức thì cho giỏ hàng &amp; thanh toán</span>
+          <button type="button" id="mne-voucher-clear-btn" class="hidden text-primary-600 font-semibold uppercase hover:underline">Gỡ mã hiện tại</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    voucherModalEl = wrap;
+
+    wrap.querySelector("#mne-voucher-backdrop").addEventListener("click", () => closeVoucherWallet(true));
+    wrap.querySelector("#mne-voucher-close").addEventListener("click", () => closeVoucherWallet(true));
+
+    wrap.querySelector("#mne-voucher-clear-btn").addEventListener("click", () => {
+      localStorage.removeItem("appliedVoucher");
+      window.dispatchEvent(new CustomEvent("mne:voucher-updated", { detail: { code: "" } }));
+      if (window.showToast) {
+        window.showToast("Đã gỡ mã", "Mã ưu đãi đã được gỡ khỏi đơn hàng.", "tag", "info");
+      }
+      closeVoucherWallet(true);
+    });
+
+    wrap.addEventListener("click", (e) => {
+      const applyBtn = e.target.closest("[data-apply-wallet-code]");
+      if (!applyBtn) return;
+      const code = applyBtn.getAttribute("data-apply-wallet-code") || "";
+      if (!code) return;
+      localStorage.setItem("appliedVoucher", code);
+      window.dispatchEvent(new CustomEvent("mne:voucher-updated", { detail: { code } }));
+      if (window.showToast) {
+        window.showToast("Đã áp dụng mã!", `Mã ${code} đã được áp dụng cho đơn hàng.`, "ticket", "success");
+      }
+      closeVoucherWallet(true);
+    });
+
+    return wrap;
+  }
+
+  function renderVoucherWallet() {
+    const wrap = ensureVoucherDom();
+    const listEl = wrap.querySelector("#mne-voucher-list");
+    const clearBtn = wrap.querySelector("#mne-voucher-clear-btn");
+    const subNote = wrap.querySelector("#mne-voucher-sub-note");
+
+    const cart = window.MNE_CART ? window.MNE_CART.get() : [];
+    const subtotal = window.MNE_CART ? window.MNE_CART.subtotal(cart) : 0;
+    const activeCode = (localStorage.getItem("appliedVoucher") || "").trim().toUpperCase();
+
+    clearBtn.classList.toggle("hidden", !activeCode);
+    subNote.textContent = subtotal
+      ? `Tạm tính hiện tại: ${fmt(subtotal)}`
+      : "Thêm món vào giỏ để tính mức tiết kiệm chính xác";
+
+    listEl.innerHTML = PUBLIC_VOUCHER_ORDER.map((meta) => {
+      const info = window.MNE_VOUCHERS && window.MNE_VOUCHERS[meta.code];
+      if (!info) return "";
+      const isApplied = activeCode === meta.code;
+      const preview =
+        subtotal > 0 && window.calculateVoucherDiscount
+          ? window.calculateVoucherDiscount(meta.code, subtotal, "delivery").discountAmount
+          : 0;
+      return `
+        <div class="border ${isApplied ? "border-accent-700 bg-accent-50/40" : "border-ink/20 bg-paper-card hover:border-ink"} rounded-[2px] p-4 flex items-center justify-between gap-4 transition-colors">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="font-mono font-bold text-base tracking-wider text-primary-600">${esc(meta.code)}</span>
+              <span class="editorial-kicker text-[9px] px-2 py-0.5 bg-paper-alt border border-ink/15 text-ink-soft rounded-[2px]">${esc(meta.tag)}</span>
+              ${isApplied ? '<span class="editorial-kicker text-[9px] px-2 py-0.5 bg-accent-700 text-paper rounded-[2px]">Đang áp dụng</span>' : ""}
+            </div>
+            <p class="text-sm font-medium text-ink">${esc(meta.desc)}</p>
+            ${
+              preview > 0
+                ? `<p class="font-mono text-xs text-accent-700 mt-1">Tiết kiệm dự kiến: -${fmt(preview)}</p>`
+                : ""
+            }
+          </div>
+          <button type="button" data-apply-wallet-code="${esc(meta.code)}" class="${
+            isApplied
+              ? "editorial-btn-outline px-3.5 py-2 font-mono text-[11px] uppercase font-semibold shrink-0"
+              : "editorial-btn-primary px-3.5 py-2 font-mono text-[11px] uppercase font-semibold shrink-0"
+          }">
+            ${isApplied ? "Đang dùng" : "Áp dụng"}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function hideVoucherDomOnly() {
+    if (!voucherModalEl) return;
+    voucherModalEl.classList.remove("is-open");
+    voucherModalEl.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (activeOverlay !== "voucher" && voucherModalEl) {
+        voucherModalEl.classList.add("hidden");
+      }
+    }, 240);
+  }
+
+  function openVoucherWallet() {
+    returnToCartAfterVoucher = activeOverlay === "cart";
+    closeOtherOverlays("voucher");
+    const wrap = ensureVoucherDom();
+    renderVoucherWallet();
+    wrap.classList.remove("hidden");
+    wrap.setAttribute("aria-hidden", "false");
+    lockBodyForOverlay("voucher");
+    requestAnimationFrame(() => {
+      wrap.classList.add("is-open");
+      const closeBtn = wrap.querySelector("#mne-voucher-close");
+      if (closeBtn) closeBtn.focus();
+    });
+  }
+
+  function closeVoucherWallet(allowReturnToCart = false) {
+    hideVoucherDomOnly();
+    const shouldReopenCart = allowReturnToCart && returnToCartAfterVoucher;
+    returnToCartAfterVoucher = false;
+    if (activeOverlay === "voucher") {
+      releaseBodyIfNoOverlay();
+    }
+    if (shouldReopenCart) {
+      openCartDrawer();
+    }
+  }
+
+  async function renderRecentlyViewedStrip() {
+    if (CURRENT_FILE !== "menu.html" && CURRENT_FILE !== "product.html") return;
+    if (!window.MNE_RECENT) return;
+
+    const currentParamId =
+      CURRENT_FILE === "product.html"
+        ? new URLSearchParams(window.location.search).get("id")
+        : null;
+    const recentIds = window.MNE_RECENT.get().filter(
+      (id) => id && id !== currentParamId
+    );
+    if (!recentIds.length) return;
+
+    await ensureCatalog();
+    const validItems = recentIds
+      .map((id) => getCatalogById(id))
+      .filter(Boolean)
+      .slice(0, 4);
+    if (!validItems.length) return;
+
+    let section = document.getElementById("mne-recently-viewed");
+    if (!section) {
+      section = document.createElement("section");
+      section.id = "mne-recently-viewed";
+      section.className = "py-14 bg-paper-alt border-t border-ink/15";
+      const footer = document.querySelector("footer");
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(section, footer);
+      } else {
+        document.body.appendChild(section);
+      }
+    }
+
+    section.innerHTML = `
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex items-end justify-between gap-4 pb-5 mb-6 border-b border-ink/15">
+          <div>
+            <p class="editorial-kicker text-primary-600 mb-1">Ghi chú ẩm thực của bạn</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Món bạn vừa xem</h2>
+          </div>
+          <span class="font-mono text-xs text-ink-muted">${validItems.length} món gần đây</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          ${validItems
+            .map(
+              (item) => `
+            <article class="bg-paper-card border border-ink/20 hover:border-ink rounded-[2px] overflow-hidden flex flex-col justify-between transition-colors">
+              <a href="product.html?id=${encodeURIComponent(item.id)}" class="block h-36 overflow-hidden border-b border-ink/10 bg-paper">
+                <img src="${esc(item.image || FALLBACK_IMAGE)}" alt="${esc(item.name)}" loading="lazy" class="w-full h-full object-cover">
+              </a>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="editorial-kicker text-[9px] text-ink-subtle">${esc(catName(item.category))}</span>
+                  <a href="product.html?id=${encodeURIComponent(item.id)}" class="block">
+                    <h3 class="font-display font-bold text-lg text-ink hover:text-primary-600 line-clamp-1">${esc(item.name)}</h3>
+                  </a>
+                </div>
+                <div class="flex items-center justify-between pt-2.5 border-t border-ink/10">
+                  <span class="font-mono font-bold text-sm text-primary-600 tabular-nums">${fmt(item.price)}</span>
+                  <button type="button" data-quick-view="${esc(item.id)}" class="px-2.5 py-1.5 border border-ink/20 hover:border-ink bg-paper text-ink font-mono text-[10px] uppercase tracking-wider rounded-[2px] transition-colors">
+                    Xem nhanh
+                  </button>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    if (window.initSafeImages) window.initSafeImages(section);
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* ========================================================================
    * Global Event Wiring & Initialization
    * ====================================================================== */
   document.addEventListener("click", (e) => {
+    const themeBtn = e.target.closest("[data-theme-toggle]");
+    if (themeBtn && window.MNE_THEME) {
+      e.preventDefault();
+      window.MNE_THEME.toggle();
+      return;
+    }
+
+    const voucherBtn = e.target.closest("[data-open-vouchers]");
+    if (voucherBtn) {
+      e.preventDefault();
+      openVoucherWallet();
+      return;
+    }
+
     const qvBtn = e.target.closest("[data-quick-view]");
     if (qvBtn) {
       e.preventDefault();
@@ -1505,7 +1927,9 @@
     }
 
     if (e.key === "Escape") {
-      if (activeOverlay === "quickview") closeQuickView();
+      if (activeOverlay === "confirm") hideConfirmDomOnly(false);
+      else if (activeOverlay === "voucher") closeVoucherWallet(true);
+      else if (activeOverlay === "quickview") closeQuickView();
       else if (activeOverlay === "search") closeSearch();
       else if (activeOverlay === "cart") closeCartDrawer();
     }
@@ -1523,6 +1947,12 @@
     }
   });
 
+  window.addEventListener("mne:voucher-updated", () => {
+    if (activeOverlay === "cart") {
+      renderCartDrawer();
+    }
+  });
+
   window.MNE_UX = {
     openCartDrawer,
     closeCartDrawer,
@@ -1530,12 +1960,26 @@
     closeSearch,
     openQuickView,
     closeQuickView,
+    openVoucherWallet,
+    closeVoucherWallet,
     ensureCatalog,
+  };
+
+  window.MNE_KIT = {
+    confirm: openConfirmModal,
+    openVoucherWallet,
+    closeVoucherWallet,
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     injectHeaderSearchTrigger();
     injectMobileBottomNav();
+    if (window.MNE_THEME) window.MNE_THEME.set(window.MNE_THEME.get(), true);
+    if (CURRENT_FILE === "product.html" && window.MNE_RECENT) {
+      const pid = new URLSearchParams(window.location.search).get("id");
+      if (pid) window.MNE_RECENT.add(pid);
+    }
+    renderRecentlyViewedStrip();
     if (window.updateCartCount) window.updateCartCount();
     if (window.lucide) window.lucide.createIcons();
   });

@@ -268,27 +268,33 @@
         return history;
       }
 
-      function renderOrderCard(order) {
+      function renderOrderCard(order, idx) {
+        const esc = window.escapeHtml || ((v) => String(v == null ? '' : v));
         const dateStr = order.date
           ? new Date(order.date).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })
           : 'Vừa đặt';
         const itemsSummary = (order.items || [])
-          .map(i => `${i.quantity || 1}x ${i.name}`)
+          .map(i => `${Number(i.quantity) || 1}x ${esc(i.name)}`)
           .join(', ');
 
         return `
           <div class="border border-ink/20 hover:border-ink bg-paper rounded-[2px] p-4 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2.5">
-                <span class="font-mono font-bold text-ink">#${order.id}</span>
-                <span class="editorial-kicker text-[9px] px-2 py-0.5 bg-accent-100 text-accent-800 border border-accent-700/20 rounded-[2px]">Đang chuẩn bị</span>
+                <span class="font-mono font-bold text-ink">#${esc(order.id)}</span>
+                <span class="editorial-kicker text-[9px] px-2 py-0.5 bg-accent-100 text-accent-800 border border-accent-700/20 rounded-[2px]">${esc(order.status || 'Đang chuẩn bị')}</span>
               </div>
-              <span class="font-mono text-xs text-ink-muted">${dateStr}</span>
+              <span class="font-mono text-xs text-ink-muted">${esc(dateStr)}</span>
             </div>
             <p class="text-sm text-ink-soft line-clamp-2 mb-3">${itemsSummary || 'Đơn hàng Món Ngon Express'}</p>
-            <div class="flex items-center justify-between pt-2.5 border-t border-ink/10 text-xs font-mono">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-ink/10 text-xs font-mono">
               <span class="text-ink-muted">${order.deliveryMethod === 'pickup' ? 'Tự đến lấy' : 'Giao tận nơi'}</span>
-              <span class="font-bold text-base text-primary-600 tabular-nums">${window.formatCurrency(order.total || 0)}</span>
+              <div class="flex items-center gap-3">
+                <button type="button" data-reorder-idx="${idx}" class="px-2.5 py-1.5 border border-ink/25 hover:border-primary-600 hover:bg-primary-600 hover:text-paper text-ink rounded-[2px] text-[11px] uppercase tracking-wider font-semibold transition-colors">
+                  Đặt lại
+                </button>
+                <span class="font-bold text-base text-primary-600 tabular-nums">${window.formatCurrency(order.total || 0)}</span>
+              </div>
             </div>
           </div>
         `;
@@ -311,8 +317,38 @@
           previewEl.innerHTML = emptyHtml;
           allListEl.innerHTML = emptyHtml;
         } else {
-          previewEl.innerHTML = `<div class="space-y-3">${orders.slice(0, 2).map(renderOrderCard).join('')}</div>`;
-          allListEl.innerHTML = orders.map(renderOrderCard).join('');
+          previewEl.innerHTML = `<div class="space-y-3">${orders.slice(0, 2).map((o, i) => renderOrderCard(o, i)).join('')}</div>`;
+          allListEl.innerHTML = orders.map((o, i) => renderOrderCard(o, i)).join('');
+
+          document.querySelectorAll('[data-reorder-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.getAttribute('data-reorder-idx'), 10);
+              const order = orders[idx];
+              if (!order || !Array.isArray(order.items) || !order.items.length) return;
+              if (window.MNE_CART) {
+                order.items.forEach(item => {
+                  window.MNE_CART.add({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    basePrice: item.basePrice || item.price,
+                    image: item.image,
+                    category: item.category || '',
+                    size: item.size || 'Thường',
+                    extras: Array.isArray(item.extras) ? item.extras : [],
+                    notes: item.notes || '',
+                    quantity: item.quantity || 1
+                  });
+                });
+              }
+              if (window.MNE_UX && typeof window.MNE_UX.openCartDrawer === 'function') {
+                window.MNE_UX.openCartDrawer();
+              }
+              if (window.showToast) {
+                window.showToast('Đã thêm lại đơn!', `Các món từ đơn #${order.id} đã vào giỏ hàng.`, 'rotate-ccw', 'success');
+              }
+            });
+          });
         }
         if (window.lucide) lucide.createIcons();
       }
@@ -344,15 +380,16 @@
           return;
         }
 
+        const esc = window.escapeHtml || ((v) => String(v == null ? '' : v));
         listEl.innerHTML = addresses.map((addr, idx) => `
           <div class="border ${addr.isDefault ? 'border-primary-600 bg-primary-50/40' : 'border-ink/20 bg-paper'} rounded-[2px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-display font-bold text-ink">${addr.label}</span>
+                <span class="font-display font-bold text-ink">${esc(addr.label)}</span>
                 ${addr.isDefault ? '<span class="editorial-kicker text-[9px] bg-primary-600 text-paper px-2 py-0.5 rounded-[2px]">Mặc định</span>' : ''}
               </div>
-              <p class="text-sm text-ink-soft">${addr.detail}</p>
-              <p class="font-mono text-xs text-ink-muted mt-1">SĐT: ${addr.phone}</p>
+              <p class="text-sm text-ink-soft">${esc(addr.detail)}</p>
+              <p class="font-mono text-xs text-ink-muted mt-1">SĐT: ${esc(addr.phone)}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0 font-mono text-xs">
               ${!addr.isDefault ? `<button type="button" data-default-idx="${idx}" class="text-primary-600 hover:underline px-2 py-1 font-semibold">Đặt mặc định</button>` : ''}
@@ -372,7 +409,16 @@
         });
 
         listEl.querySelectorAll('[data-delete-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
+            const ok = window.MNE_KIT
+              ? await window.MNE_KIT.confirm({
+                  title: 'Xóa địa chỉ này?',
+                  message: 'Địa chỉ sẽ bị xóa khỏi sổ địa chỉ giao hàng nhanh của bạn.',
+                  confirmText: 'Xóa địa chỉ',
+                  cancelText: 'Hủy'
+                })
+              : true;
+            if (!ok) return;
             const idx = Number(btn.getAttribute('data-delete-idx'));
             const next = loadAddresses().filter((_, i) => i !== idx);
             saveAddresses(next);

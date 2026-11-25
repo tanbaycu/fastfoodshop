@@ -162,37 +162,37 @@ const Auth = {
 
         container.innerHTML = `
           <div class="relative group" id="auth-menu">
-            <button type="button" id="auth-menu-toggle" class="flex items-center gap-2 focus:outline-none p-1 rounded-[2px] border border-[#181412]/15 hover:border-[#C8232C] bg-[#FFFDFA] transition-all" aria-haspopup="true" aria-expanded="false" aria-label="Tài khoản ${safeName}">
-              <img src="${avatarSrc}" alt="${safeName}" class="w-8 h-8 rounded-[2px] border border-[#181412]/15 object-cover">
-              <span class="hidden lg:block text-sm font-medium text-[#181412] max-w-[100px] truncate pr-1">${safeName}</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-[#5E5650] hidden lg:block group-hover:text-[#C8232C] transition-colors"></i>
+            <button type="button" id="auth-menu-toggle" class="flex items-center gap-2 focus:outline-none p-1 rounded-[2px] border border-ink/15 hover:border-primary-600 bg-paper-card transition-all" aria-haspopup="true" aria-expanded="false" aria-label="Tài khoản ${safeName}">
+              <img src="${avatarSrc}" alt="${safeName}" class="w-8 h-8 rounded-[2px] border border-ink/15 object-cover">
+              <span class="hidden lg:block text-sm font-medium text-ink max-w-[100px] truncate pr-1">${safeName}</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted hidden lg:block group-hover:text-primary-600 transition-colors"></i>
             </button>
 
             <div id="auth-menu-dropdown" class="absolute right-0 pt-3 w-64 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 ease-out transform translate-y-2 group-hover:translate-y-0 z-50">
-              <div class="bg-[#FFFDFA] rounded-[2px] shadow-[6px_6px_0_0_#181412] border border-[#181412] overflow-hidden">
-                <div class="px-5 py-4 border-b border-[#DDD4C6] bg-[#F2EAE0]">
-                  <p class="text-sm font-bold text-[#181412] truncate">${safeName}</p>
-                  <p class="text-xs font-mono text-[#5E5650] truncate mt-0.5">${safeEmail}</p>
+              <div class="bg-paper-card rounded-[2px] shadow-ink-offset border border-ink overflow-hidden">
+                <div class="px-5 py-4 border-b border-ink/15 bg-paper-alt">
+                  <p class="text-sm font-bold text-ink truncate">${safeName}</p>
+                  <p class="text-xs font-mono text-ink-muted truncate mt-0.5">${safeEmail}</p>
                 </div>
 
                 <div class="py-2">
-                  <a href="profile.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-[#181412] hover:bg-[#F2EAE0] hover:text-[#C8232C] transition-colors">
-                    <i data-lucide="user" class="w-4 h-4 text-[#5E5650]"></i>
+                  <a href="profile.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
+                    <i data-lucide="user" class="w-4 h-4 text-ink-muted"></i>
                     Hồ sơ của tôi
                   </a>
-                  <a href="cart.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-[#181412] hover:bg-[#F2EAE0] hover:text-[#C8232C] transition-colors">
-                    <i data-lucide="shopping-bag" class="w-4 h-4 text-[#5E5650]"></i>
+                  <a href="cart.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-ink-muted"></i>
                     Đơn hàng của tôi
                   </a>
-                  <a href="wishlist.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-[#181412] hover:bg-[#F2EAE0] hover:text-[#C8232C] transition-colors">
-                    <i data-lucide="heart" class="w-4 h-4 text-[#5E5650]"></i>
+                  <a href="wishlist.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
+                    <i data-lucide="heart" class="w-4 h-4 text-ink-muted"></i>
                     Món yêu thích
                   </a>
                 </div>
 
-                <div class="border-t border-[#DDD4C6]"></div>
+                <div class="border-t border-ink/15"></div>
 
-                <button type="button" id="header-logout-btn" class="flex w-full items-center gap-3 px-5 py-3 text-sm text-[#C8232C] hover:bg-[#FBE9EA] transition-colors font-semibold">
+                <button type="button" id="header-logout-btn" class="flex w-full items-center gap-3 px-5 py-3 text-sm text-primary-600 hover:bg-primary-50 transition-colors font-semibold">
                   <i data-lucide="log-out" class="w-4 h-4"></i>
                   Đăng xuất
                 </button>
@@ -228,8 +228,8 @@ const Auth = {
         }
       } else {
         container.innerHTML = `
-          <a href="login.html" class="relative p-2 rounded-[2px] border border-transparent hover:border-[#181412]/20 hover:bg-[#F2EAE0] transition-colors group inline-flex items-center justify-center" title="Đăng nhập" aria-label="Đăng nhập">
-            <i data-lucide="user" class="h-5 w-5 text-[#181412] group-hover:text-[#C8232C] transition-colors"></i>
+          <a href="login.html" class="relative p-2 rounded-[2px] border border-transparent hover:border-ink/20 hover:bg-paper-alt transition-colors group inline-flex items-center justify-center" title="Đăng nhập" aria-label="Đăng nhập">
+            <i data-lucide="user" class="h-5 w-5 text-ink group-hover:text-primary-600 transition-colors"></i>
             <span class="sr-only">Đăng nhập</span>
           </a>
         `;
@@ -255,7 +255,7 @@ const Auth = {
         logoutLink.id = "mobile-logout-link";
         logoutLink.type = "button";
         logoutLink.className =
-          "w-full text-left p-3 rounded-[2px] text-[#C8232C] font-medium hover:bg-[#FBE9EA] transition-colors flex items-center gap-3";
+          "w-full text-left p-3 rounded-[2px] text-primary-600 font-medium hover:bg-primary-50 transition-colors flex items-center gap-3";
         logoutLink.innerHTML = `
           <i data-lucide="log-out" class="h-5 w-5"></i>
           Đăng xuất

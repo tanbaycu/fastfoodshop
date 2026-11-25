@@ -1,6 +1,16 @@
 /* Editorial Culinary Magazine Design System — Món Ngon Express */
 
 :root {
+  /* RGB Channels for Tailwind alpha modifiers + Theme switching */
+  --rgb-paper: 250 246 240;
+  --rgb-paper-alt: 242 234 224;
+  --rgb-paper-card: 255 253 250;
+  --rgb-paper-border: 221 212 198;
+  --rgb-ink: 24 20 18;
+  --rgb-ink-soft: 51 44 40;
+  --rgb-ink-muted: 94 86 80;
+  --rgb-ink-subtle: 138 128 120;
+
   /* Core Palette (HSL tokens for tonal consistency) */
   --paper: hsl(36, 48%, 96%);       /* #FAF6F0 Warm rice paper */
   --paper-alt: hsl(33, 38%, 91%);   /* #F2EAE0 Parchment contrast */
@@ -19,6 +29,26 @@
   --text-h1: clamp(2.15rem, 4.4vw, 3.85rem);
   --text-h2: clamp(1.65rem, 3vw, 2.75rem);
   --text-h3: clamp(1.2rem, 1.8vw, 1.55rem);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --rgb-paper: 20 17 15;
+  --rgb-paper-alt: 28 23 20;
+  --rgb-paper-card: 37 31 27;
+  --rgb-paper-border: 66 56 49;
+  --rgb-ink: 244 238 229;
+  --rgb-ink-soft: 218 208 196;
+  --rgb-ink-muted: 176 164 150;
+  --rgb-ink-subtle: 138 126 114;
+
+  --paper: hsl(24, 14%, 7%);
+  --paper-alt: hsl(23, 17%, 9%);
+  --surface: hsl(24, 16%, 13%);
+  --ink: hsl(36, 36%, 93%);
+  --ink-soft: hsl(33, 27%, 81%);
+  --ink-muted: hsl(32, 17%, 64%);
+  --hairline: hsl(25, 15%, 23%);
 }
 
 html {
@@ -441,7 +471,9 @@ header a[href="index.html"] span,
 
 #mne-cart-drawer,
 #mne-search-modal,
-#mne-quickview-modal {
+#mne-quickview-modal,
+#mne-voucher-modal,
+#mne-confirm-modal {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -449,13 +481,15 @@ header a[href="index.html"] span,
 
 #mne-cart-drawer.is-open,
 #mne-search-modal.is-open,
-#mne-quickview-modal.is-open {
+#mne-quickview-modal.is-open,
+#mne-voucher-modal.is-open,
+#mne-confirm-modal.is-open {
   opacity: 1;
   pointer-events: auto;
 }
 
 #mne-cart-panel {
-  border-left: 2px solid #181412;
+  border-left: 2px solid var(--ink);
   transform: translate3d(100%, 0, 0);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -470,8 +504,207 @@ header a[href="index.html"] span,
 }
 
 #mne-search-modal.is-open .mne-modal-panel,
-#mne-quickview-modal.is-open .mne-modal-panel {
+#mne-quickview-modal.is-open .mne-modal-panel,
+#mne-voucher-modal.is-open .mne-modal-panel,
+#mne-confirm-modal.is-open .mne-modal-panel {
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Night Bistro Dark Ink Theme Adaptation & Strict Contrast Guards */
+html[data-theme="dark"] body {
+  background-color: #14110f;
+  color: #f4eee5;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #1c1714;
+}
+
+html[data-theme="dark"] footer.bg-ink,
+html[data-theme="dark"] section.bg-ink,
+html[data-theme="dark"] body > div.bg-ink,
+html[data-theme="dark"] div.bg-ink.text-paper,
+html[data-theme="dark"] .bg-ink.editorial-marquee {
+  background-color: #0d0b09 !important;
+  color: #f4eee5 !important;
+  border-color: rgba(244, 238, 229, 0.16) !important;
+}
+
+html[data-theme="dark"] footer.bg-ink [class*="text-paper"],
+html[data-theme="dark"] section.bg-ink [class*="text-paper"],
+html[data-theme="dark"] section.bg-accent-800 [class*="text-paper"],
+html[data-theme="dark"] section.bg-primary-700 [class*="text-paper"],
+html[data-theme="dark"] body > div.bg-ink [class*="text-paper"],
+html[data-theme="dark"] div.bg-ink.text-paper [class*="text-paper"],
+html[data-theme="dark"] .bg-ink.editorial-marquee [class*="text-paper"] {
+  color: rgba(244, 238, 229, 0.86) !important;
+}
+
+html[data-theme="dark"] section.bg-ink input,
+html[data-theme="dark"] section.bg-accent-800 input {
+  background-color: rgba(244, 238, 229, 0.08) !important;
+  border-color: rgba(244, 238, 229, 0.28) !important;
+  color: #f4eee5 !important;
+}
+
+html[data-theme="dark"] section.bg-ink input::placeholder,
+html[data-theme="dark"] section.bg-accent-800 input::placeholder {
+  color: rgba(244, 238, 229, 0.55) !important;
+}
+
+html[data-theme="dark"] .bg-primary-700,
+html[data-theme="dark"] .bg-accent-800,
+html[data-theme="dark"] .bg-accent-700,
+html[data-theme="dark"] .bg-primary-600 {
+  color: #fffdfa !important;
+}
+
+html[data-theme="dark"] #mne-cart-backdrop,
+html[data-theme="dark"] #mne-search-backdrop,
+html[data-theme="dark"] #mne-qv-backdrop,
+html[data-theme="dark"] #mne-voucher-backdrop,
+html[data-theme="dark"] #mne-confirm-backdrop,
+html[data-theme="dark"] .js-gift-backdrop,
+html[data-theme="dark"] #mobile-menu {
+  background-color: rgba(7, 5, 4, 0.82) !important;
+}
+
+html[data-theme="dark"] .editorial-btn-ink {
+  background-color: #f4eee5;
+  color: #14110f;
+  border-color: #f4eee5;
+}
+
+html[data-theme="dark"] .editorial-btn-ink:hover {
+  background-color: #c8232c;
+  border-color: #c8232c;
+  color: #fffdfa;
+  box-shadow: 4px 4px 0 0 #070504;
+}
+
+html[data-theme="dark"] .editorial-btn-outline {
+  color: #f4eee5;
+  border-color: rgba(244, 238, 229, 0.32);
+}
+
+html[data-theme="dark"] .editorial-btn-outline:hover {
+  background-color: #f4eee5;
+  border-color: #f4eee5;
+  color: #14110f;
+}
+
+html[data-theme="dark"] .shadow-ink-offset {
+  box-shadow: 6px 6px 0 0 #070504 !important;
+}
+
+html[data-theme="dark"] .shadow-ink-offset-sm {
+  box-shadow: 4px 4px 0 0 #070504 !important;
+}
+
+html[data-theme="dark"] .bg-primary-50 {
+  background-color: rgba(200, 35, 44, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-accent-50,
+html[data-theme="dark"] .bg-accent-100 {
+  background-color: rgba(30, 77, 59, 0.28) !important;
+}
+
+html[data-theme="dark"] .bg-secondary-50,
+html[data-theme="dark"] .bg-secondary-100 {
+  background-color: rgba(183, 121, 31, 0.2) !important;
+}
+
+html[data-theme="dark"] .text-accent-700,
+html[data-theme="dark"] .text-accent-800 {
+  color: #74b299 !important;
+}
+
+html[data-theme="dark"] .text-secondary-700 {
+  color: #eabd59 !important;
+}
+
+html[data-theme="dark"] .text-primary-600 {
+  color: #e3747a !important;
+}
+
+html[data-theme="dark"] .bg-primary-600 {
+  color: #fffdfa;
+}
+
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-gray-600 {
+  color: #d6cbbe !important;
+}
+
+html[data-theme="dark"] .text-gray-500 {
+  color: #b0a496 !important;
+}
+
+html[data-theme="dark"] .timeline::after {
+  background-color: rgba(244, 238, 229, 0.2) !important;
+}
+
+html[data-theme="dark"] .timeline-content {
+  background-color: #251f1b !important;
+  border-color: rgba(244, 238, 229, 0.2) !important;
+}
+
+html[data-theme="dark"] .receipt-paper {
+  background: #251f1b !important;
+  border-color: rgba(244, 238, 229, 0.28) !important;
+  box-shadow: 6px 6px 0 0 #070504 !important;
+}
+
+html[data-theme="dark"] .receipt-paper::after {
+  background: radial-gradient(circle, transparent 62%, #251f1b 64%) !important;
+  background-size: 16px 16px !important;
+  background-position: 0 -8px !important;
+}
+
+html[data-theme="dark"] .barcode {
+  filter: invert(0.92);
+}
+
+html[data-theme="dark"] .mne-search-item[aria-selected="true"] {
+  background-color: #2f2722;
+  border-color: #f4eee5;
+}
+
+/* Clean Thermal Receipt Print Sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+  #scroll-progress,
+  #mne-mobile-bottom-nav,
+  #gift-toggle,
+  #gift-tooltip,
+  #toast,
+  #back-to-top,
+  header,
+  footer,
+  main > div:not(.receipt-paper) {
+    display: none !important;
+  }
+  main {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .receipt-paper {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+  }
+  .receipt-paper::after {
+    display: none !important;
+  }
 }
 
 .mne-search-item[aria-selected="true"] {
