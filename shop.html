@@ -514,6 +514,7 @@
   <script src="shop-products.js"></script>
   <script src="auth.js"></script>
   <script src="app.js"></script>
+  <script src="mne-ux.js"></script>
   <script>
     (function () {
       const ITEMS_PER_PAGE = 6;
@@ -603,13 +604,16 @@
                 </a>
                 <p class="text-sm text-ink-muted mt-1.5 line-clamp-2 leading-relaxed">${product.description}</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">${formatCurrency(product.price)}</span>
-                <div class="flex gap-2">
-                  <a href="product.html?id=${id}" class="px-3 py-1.5 border border-ink/20 hover:border-ink bg-paper text-ink text-xs font-mono uppercase tracking-wider font-medium rounded-[2px] transition-colors flex items-center">
+              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10 gap-2">
+                <span class="font-mono font-bold text-primary-600 text-base sm:text-lg tabular-nums whitespace-nowrap">${formatCurrency(product.price)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-quick-view="${id}" aria-label="Xem nhanh ${product.name}" title="Xem nhanh" class="p-2 border border-ink/20 hover:border-ink bg-paper text-ink rounded-[2px] transition-colors flex items-center justify-center">
+                    <i data-lucide="eye" class="h-4 w-4"></i>
+                  </button>
+                  <a href="product.html?id=${id}" class="px-2.5 py-2 border border-ink/20 hover:border-ink bg-paper text-ink text-xs font-mono uppercase tracking-wider font-medium rounded-[2px] transition-colors flex items-center whitespace-nowrap">
                     Chi tiết
                   </a>
-                  <button type="button" class="editorial-btn-ink px-3 py-1.5 text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 add-to-cart-btn" data-id="${id}" aria-label="Thêm ${product.name} vào giỏ">
+                  <button type="button" class="editorial-btn-ink px-3 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 add-to-cart-btn whitespace-nowrap" data-id="${id}" aria-label="Thêm ${product.name} vào giỏ">
                     <i data-lucide="shopping-cart" class="h-3.5 w-3.5"></i>
                     <span>Mua</span>
                   </button>

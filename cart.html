@@ -251,28 +251,39 @@
   <script src="shop-products.js"></script>
   <script src="auth.js"></script>
   <script src="app.js"></script>
+  <script src="mne-ux.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const DELIVERY_FEE = 15000;
       const catalog = { ...(window.products || {}), ...(window.shopProducts || {}) };
+      const esc = (v) => (window.escapeHtml ? window.escapeHtml(v) : String(v == null ? '' : v));
 
-      let cart = [];
-      try {
-        cart = JSON.parse(localStorage.getItem('cart')) || [];
-      } catch {
-        cart = [];
+      function getCartShippingFee(subtotal) {
+        return window.getDeliveryFee
+          ? window.getDeliveryFee(subtotal, 'delivery')
+          : (subtotal >= 200000 ? 0 : 15000);
       }
 
-      cart = cart.map(item => {
-        const matchedProduct = catalog[item.id];
-        if (matchedProduct) {
-          if (!item.image) item.image = matchedProduct.image;
-          if (!item.category) item.category = matchedProduct.category;
+      function readAndNormalizeCart() {
+        let parsed = [];
+        try {
+          parsed = JSON.parse(localStorage.getItem('cart')) || [];
+          if (!Array.isArray(parsed)) parsed = [];
+        } catch {
+          parsed = [];
         }
-        item.quantity = Math.max(1, Number(item.quantity) || 1);
-        item.totalPrice = item.price * item.quantity;
-        return item;
-      });
+        return parsed.map(item => {
+          const matchedProduct = catalog[item.id];
+          if (matchedProduct) {
+            if (!item.image) item.image = matchedProduct.image;
+            if (!item.category) item.category = matchedProduct.category;
+          }
+          item.quantity = Math.max(1, Number(item.quantity) || 1);
+          item.totalPrice = item.price * item.quantity;
+          return item;
+        });
+      }
+
+      let cart = readAndNormalizeCart();
 
       localStorage.setItem('cart', JSON.stringify(cart));
       window.updateCartCount();
@@ -287,10 +298,11 @@
         const promoMessage = document.getElementById('promo-message');
         const totalElement = document.getElementById('cart-total-amount');
         const subtotal = cart.reduce((total, item) => total + item.totalPrice, 0);
+        const shippingFee = getCartShippingFee(subtotal);
 
         if (!code) {
           if (discountContainer) discountContainer.innerHTML = '';
-          if (totalElement) totalElement.textContent = window.formatCurrency(subtotal + DELIVERY_FEE);
+          if (totalElement) totalElement.textContent = window.formatCurrency(subtotal + shippingFee);
           return;
         }
 
@@ -302,14 +314,14 @@
               <div class="flex justify-between text-accent-700 font-medium animate-fade-in">
                 <span class="flex items-center gap-1.5">
                   <i data-lucide="tag" class="h-4 w-4"></i>
-                  Giảm giá (${result.promoInfo.name})
+                  Giảm giá (${esc(result.promoInfo.name)})
                 </span>
                 <span class="font-mono tabular-nums">-${window.formatCurrency(result.discountAmount)}</span>
               </div>
             `;
           }
           if (totalElement) {
-            const newTotal = Math.max(0, subtotal + DELIVERY_FEE - result.discountAmount);
+            const newTotal = Math.max(0, subtotal + shippingFee - result.discountAmount);
             totalElement.textContent = window.formatCurrency(newTotal);
           }
           if (promoMessage) {
@@ -323,7 +335,7 @@
         } else {
           localStorage.removeItem('appliedVoucher');
           if (discountContainer) discountContainer.innerHTML = '';
-          if (totalElement) totalElement.textContent = window.formatCurrency(subtotal + DELIVERY_FEE);
+          if (totalElement) totalElement.textContent = window.formatCurrency(subtotal + shippingFee);
           if (promoMessage && showNotice) {
             promoMessage.textContent = 'Mã giảm giá không hợp lệ';
             promoMessage.className = 'text-xs mt-2 font-mono font-medium text-primary-600 block';
@@ -345,7 +357,12 @@
         emptyCartContainer.classList.add('hidden');
 
         const subtotal = cart.reduce((total, item) => total + item.totalPrice, 0);
-        const total = subtotal + DELIVERY_FEE;
+        const shippingFee = getCartShippingFee(subtotal);
+        const total = subtotal + shippingFee;
+        const threshold = window.MNE_FREE_SHIPPING_THRESHOLD || 200000;
+        const freeshipPct = Math.min(100, Math.round((subtotal / threshold) * 100));
+        const freeshipRemaining = Math.max(0, threshold - subtotal);
+        const isFreeship = subtotal >= threshold;
 
         cartContentContainer.innerHTML = `
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -359,39 +376,40 @@
                 ${cart.map((item, index) => `
                   <div class="p-5 flex gap-4 sm:gap-5 items-start">
                     <div class="relative w-24 h-24 rounded-[2px] border border-ink/15 overflow-hidden flex-shrink-0 bg-paper-alt">
-                      <img src="${item.image || 'images/ui/fallback-food.svg'}" alt="${item.name}" class="w-full h-full object-cover">
+                      <img src="${esc(item.image || 'images/ui/fallback-food.svg')}" alt="${esc(item.name)}" class="w-full h-full object-cover">
                       ${item.category ? `
                         <div class="absolute bottom-0 left-0 right-0 bg-ink/85 text-paper font-mono text-[9px] uppercase px-1.5 py-0.5 truncate">
-                          ${window.getCategoryName(item.category)}
+                          ${esc(window.getCategoryName(item.category))}
                         </div>
                       ` : ''}
                     </div>
 
                     <div class="flex-1 min-w-0">
                       <div class="flex justify-between gap-3">
-                        <h3 class="font-display font-bold text-lg text-ink truncate">${item.name}</h3>
+                        <h3 class="font-display font-bold text-lg text-ink truncate">${esc(item.name)}</h3>
                         <p class="font-mono font-bold text-primary-600 shrink-0 tabular-nums">${window.formatCurrency(item.totalPrice)}</p>
                       </div>
 
                       <p class="text-xs text-ink-muted mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                        ${item.size ? `<span class="inline-flex items-center gap-1"><i data-lucide="ruler" class="h-3 w-3"></i> ${item.size}</span>` : ''}
+                        ${item.size ? `<span class="inline-flex items-center gap-1"><i data-lucide="ruler" class="h-3 w-3"></i> ${esc(item.size)}</span>` : ''}
                         ${item.extras && item.extras.length > 0 ? `
-                          <span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="h-3 w-3"></i> ${formatExtras(item.extras)}</span>
+                          <span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="h-3 w-3"></i> ${esc(formatExtras(item.extras))}</span>
                         ` : ''}
                       </p>
+                      ${item.notes ? `<p class="text-xs text-accent-700 italic mt-1">Ghi chú: ${esc(item.notes)}</p>` : ''}
 
                       <div class="flex items-center justify-between mt-4">
                         <div class="flex items-center border border-ink/25 rounded-[2px] bg-paper">
-                          <button type="button" class="w-8 h-8 flex items-center justify-center hover:bg-paper-alt transition-colors update-quantity disabled:opacity-35" data-index="${index}" data-action="decrease" aria-label="Giảm số lượng ${item.name}" ${item.quantity <= 1 ? 'disabled' : ''}>
+                          <button type="button" class="w-8 h-8 flex items-center justify-center hover:bg-paper-alt transition-colors update-quantity disabled:opacity-35" data-index="${index}" data-action="decrease" aria-label="Giảm số lượng ${esc(item.name)}" ${item.quantity <= 1 ? 'disabled' : ''}>
                             <i data-lucide="minus" class="h-3.5 w-3.5"></i>
                           </button>
                           <span class="w-8 text-center font-mono text-sm font-semibold">${item.quantity}</span>
-                          <button type="button" class="w-8 h-8 flex items-center justify-center hover:bg-paper-alt transition-colors update-quantity" data-index="${index}" data-action="increase" aria-label="Tăng số lượng ${item.name}">
+                          <button type="button" class="w-8 h-8 flex items-center justify-center hover:bg-paper-alt transition-colors update-quantity" data-index="${index}" data-action="increase" aria-label="Tăng số lượng ${esc(item.name)}">
                             <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                           </button>
                         </div>
 
-                        <button type="button" class="text-ink-muted hover:text-primary-600 transition-colors remove-item p-2 rounded-[2px] hover:bg-primary-50" data-index="${index}" aria-label="Xóa ${item.name} khỏi giỏ hàng">
+                        <button type="button" class="text-ink-muted hover:text-primary-600 transition-colors remove-item p-2 rounded-[2px] hover:bg-primary-50" data-index="${index}" aria-label="Xóa ${esc(item.name)} khỏi giỏ hàng">
                           <i data-lucide="trash-2" class="h-4 w-4"></i>
                         </button>
                       </div>
@@ -409,7 +427,22 @@
             <div class="lg:col-span-5">
               <div class="bg-paper-card border border-ink shadow-ink-offset p-6 sm:p-7 sticky top-24">
                 <p class="editorial-kicker text-primary-600 mb-1">Tổng kết tạm tính</p>
-                <h2 class="font-display font-bold text-2xl mb-5 text-ink pb-4 border-b border-ink/15">Tóm tắt đơn hàng</h2>
+                <h2 class="font-display font-bold text-2xl mb-4 text-ink pb-4 border-b border-ink/15">Tóm tắt đơn hàng</h2>
+
+                <div id="cart-freeship-banner" class="p-3.5 mb-5 border border-ink/15 bg-paper-alt rounded-[2px]">
+                  <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                    <span class="flex items-center gap-1.5 font-medium ${isFreeship ? 'text-accent-700' : 'text-ink'}">
+                      <i data-lucide="truck" class="h-4 w-4 ${isFreeship ? 'text-accent-700' : 'text-primary-600'}"></i>
+                      ${isFreeship
+                        ? 'Đã đạt Miễn phí giao hàng cho đơn từ 200.000₫'
+                        : `Thêm <strong class="font-mono text-primary-600">${window.formatCurrency(freeshipRemaining)}</strong> để được Miễn phí giao hàng`}
+                    </span>
+                    <span class="font-mono text-[11px] font-bold tabular-nums ${isFreeship ? 'text-accent-700' : 'text-ink-muted'}">${freeshipPct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-paper border border-ink/20 rounded-[1px] overflow-hidden">
+                    <div class="mne-freeship-bar-fill h-full ${isFreeship ? 'bg-accent-700' : 'bg-primary-600'}" style="width: ${freeshipPct}%"></div>
+                  </div>
+                </div>
 
                 <div class="space-y-3 text-sm">
                   <div class="flex justify-between">
@@ -418,7 +451,9 @@
                   </div>
                   <div class="flex justify-between">
                     <span class="text-ink-muted">Phí giao hàng tiêu chuẩn</span>
-                    <span class="font-mono font-medium tabular-nums">${window.formatCurrency(DELIVERY_FEE)}</span>
+                    ${shippingFee === 0
+                      ? '<span class="font-mono font-semibold text-accent-700 tabular-nums">Miễn phí</span>'
+                      : `<span class="font-mono font-medium tabular-nums">${window.formatCurrency(shippingFee)}</span>`}
                   </div>
                   <div id="discount-container"></div>
                 </div>
@@ -437,11 +472,11 @@
                     Mã khuyến mãi
                   </h3>
                   <div class="flex gap-2">
-                    <div class="relative flex-1">
+                    <div class="relative flex-1 min-w-0">
                       <label for="promo-code" class="sr-only">Nhập mã giảm giá</label>
                       <input type="text" id="promo-code" aria-label="Nhập mã giảm giá" placeholder="VD: 12A4, GIAM10" class="w-full px-3.5 py-2.5 bg-paper-card border border-ink/25 rounded-[2px] text-sm font-mono uppercase focus:outline-none focus:border-ink">
                     </div>
-                    <button type="button" id="apply-promo" class="editorial-btn-ink px-4 py-2.5 font-mono text-xs uppercase font-semibold">Áp dụng</button>
+                    <button type="button" id="apply-promo" class="editorial-btn-ink px-4 py-2.5 font-mono text-xs uppercase font-semibold shrink-0">Áp dụng</button>
                   </div>
                   <p id="promo-message" class="text-xs mt-2 hidden"></p>
                 </div>
@@ -523,6 +558,11 @@
           });
         }
       }
+
+      window.addEventListener('mne:cart-updated', () => {
+        cart = readAndNormalizeCart();
+        renderCart();
+      });
 
       renderCart();
     });

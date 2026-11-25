@@ -425,6 +425,7 @@
   <!-- Core Scripts -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
+  <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
   <script src="init-lucide.js"></script>
 
@@ -530,13 +531,22 @@
       }
 
       function getShippingFee() {
-        return getSelectedDeliveryMethod() === 'delivery' ? 15000 : 0;
+        const deliveryMethod = getSelectedDeliveryMethod();
+        return window.getDeliveryFee
+          ? window.getDeliveryFee(subtotal, deliveryMethod)
+          : (deliveryMethod === 'delivery' && subtotal < 200000 ? 15000 : 0);
       }
 
       function renderTotals() {
         const deliveryMethod = getSelectedDeliveryMethod();
         const shippingFee = getShippingFee();
-        summaryDelivery.textContent = formatCurrency(shippingFee);
+        if (deliveryMethod === 'delivery' && shippingFee === 0) {
+          summaryDelivery.textContent = 'Miễn phí';
+          summaryDelivery.className = 'font-mono font-semibold text-accent-700 tabular-nums';
+        } else {
+          summaryDelivery.textContent = formatCurrency(shippingFee);
+          summaryDelivery.className = 'font-mono font-medium text-ink tabular-nums';
+        }
         summarySubtotalEl.textContent = formatCurrency(subtotal);
 
         if (activeVoucherCode && window.calculateVoucherDiscount) {

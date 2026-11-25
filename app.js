@@ -9,6 +9,25 @@
 
   const FALLBACK_IMAGE = "images/ui/fallback-food.svg";
 
+  window.MNE_FREE_SHIPPING_THRESHOLD = 200000;
+  window.MNE_DELIVERY_FEE = 15000;
+
+  window.escapeHtml = function (value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+
+  window.getDeliveryFee = function (subtotal, deliveryMethod = "delivery") {
+    if (deliveryMethod !== "delivery") return 0;
+    return Number(subtotal) >= window.MNE_FREE_SHIPPING_THRESHOLD
+      ? 0
+      : window.MNE_DELIVERY_FEE;
+  };
+
   window.MNE_VOUCHERS = {
     WELCOME10: { name: "Chào mừng (-10%)", discount: 0.1, type: "percent" },
     FREESHIP: { name: "Miễn phí giao hàng", discount: 15000, type: "freeship" },
@@ -35,7 +54,7 @@
     if (promoInfo.type === "percent") {
       discountAmount = Math.round(subtotal * promoInfo.discount);
     } else if (promoInfo.type === "freeship") {
-      discountAmount = deliveryMethod === "delivery" ? promoInfo.discount : 0;
+      discountAmount = window.getDeliveryFee(subtotal, deliveryMethod);
     } else {
       discountAmount = promoInfo.discount;
     }
@@ -69,24 +88,181 @@
     return categories[categoryCode] || categoryCode || "Món ăn";
   };
 
+  let prevCartTotalCount = null;
   window.updateCartCount = function () {
-    const cartCount = document.getElementById("cart-count");
-    if (!cartCount) return;
-
     let cart = [];
     try {
       cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (!Array.isArray(cart)) cart = [];
     } catch {
       cart = [];
     }
-    const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const totalItems = cart.reduce(
+      (sum, item) => sum + Math.max(1, Number(item && item.quantity) || 1),
+      0
+    );
 
-    cartCount.textContent = totalItems;
-    if (totalItems === 0) {
-      cartCount.classList.add("hidden");
-    } else {
-      cartCount.classList.remove("hidden");
-    }
+    const badges = new Set([
+      document.getElementById("cart-count"),
+      ...document.querySelectorAll("[data-cart-badge]"),
+    ]);
+
+    const shouldPop =
+      prevCartTotalCount !== null && totalItems > prevCartTotalCount;
+    prevCartTotalCount = totalItems;
+
+    badges.forEach((badge) => {
+      if (!badge) return;
+      badge.textContent = totalItems;
+      if (totalItems === 0) {
+        badge.classList.add("hidden");
+      } else {
+        badge.classList.remove("hidden");
+        if (shouldPop) {
+          badge.classList.remove("mne-badge-pop");
+          void badge.offsetWidth;
+          badge.classList.add("mne-badge-pop");
+          setTimeout(() => badge.classList.remove("mne-badge-pop"), 280);
+        }
+      }
+    });
+
+    window.dispatchEvent(
+      new CustomEvent("mne:cart-synced", { detail: { totalItems } })
+    );
+  };
+
+  function getExtrasKey(extras) {
+    if (!Array.isArray(extras) || extras.length === 0) return "";
+    return extras
+      .map((e) =>
+        typeof e === "object" && e !== null ? e.name || "" : String(e || "")
+      )
+      .filter(Boolean)
+      .sort()
+      .join("|");
+  }
+
+  window.MNE_CART = {
+    get() {
+      let cart = [];
+      try {
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (!Array.isArray(cart)) cart = [];
+      } catch {
+        cart = [];
+      }
+      const catalog = {
+        ...(window.products || {}),
+        ...(window.shopProducts || {}),
+      };
+      return cart.map((raw) => {
+        const matched = catalog[raw.id];
+        const qty = Math.max(1, Number(raw.quantity) || 1);
+        const unitPrice =
+          Number(raw.price) || (matched ? Number(matched.price) || 0 : 0);
+        return {
+          ...raw,
+          image: raw.image || (matched && matched.image) || FALLBACK_IMAGE,
+          category: raw.category || (matched && matched.category) || "",
+          size: raw.size || "Thường",
+          extras: Array.isArray(raw.extras) ? raw.extras : [],
+          notes: String(raw.notes || "").trim(),
+          quantity: qty,
+          price: unitPrice,
+          basePrice:
+            Number(raw.basePrice) ||
+            (matched ? Number(matched.price) || unitPrice : unitPrice),
+          totalPrice: unitPrice * qty,
+        };
+      });
+    },
+    save(cart) {
+      const normalized = Array.isArray(cart)
+        ? cart.map((item) => {
+            const qty = Math.max(1, Number(item.quantity) || 1);
+            const price = Number(item.price) || 0;
+            return {
+              ...item,
+              quantity: qty,
+              price,
+              totalPrice: price * qty,
+            };
+          })
+        : [];
+      localStorage.setItem("cart", JSON.stringify(normalized));
+      window.updateCartCount();
+      window.dispatchEvent(
+        new CustomEvent("mne:cart-updated", { detail: { cart: normalized } })
+      );
+      return normalized;
+    },
+    add(entry) {
+      if (!entry || !entry.id) return this.get();
+      const cart = this.get();
+      const size = String(entry.size || "Thường").trim() || "Thường";
+      const extras = Array.isArray(entry.extras) ? entry.extras : [];
+      const extrasKey = getExtrasKey(extras);
+      const notes = String(entry.notes || "").trim();
+      const qty = Math.max(1, parseInt(entry.quantity, 10) || 1);
+      const unitPrice = Number(entry.price) || 0;
+
+      const idx = cart.findIndex(
+        (item) =>
+          item.id === entry.id &&
+          String(item.size || "Thường").trim() === size &&
+          getExtrasKey(item.extras) === extrasKey &&
+          String(item.notes || "").trim() === notes
+      );
+
+      if (idx !== -1) {
+        cart[idx].quantity += qty;
+        cart[idx].totalPrice = cart[idx].price * cart[idx].quantity;
+      } else {
+        cart.push({
+          id: String(entry.id),
+          name: String(entry.name || entry.id),
+          price: unitPrice,
+          basePrice: Number(entry.basePrice) || unitPrice,
+          image: entry.image || FALLBACK_IMAGE,
+          category: entry.category || "",
+          size,
+          extras,
+          notes,
+          quantity: qty,
+          totalPrice: unitPrice * qty,
+        });
+      }
+      return this.save(cart);
+    },
+    updateQty(index, delta) {
+      const cart = this.get();
+      if (index < 0 || index >= cart.length) return cart;
+      const nextQty = (Number(cart[index].quantity) || 1) + Number(delta || 0);
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].quantity = nextQty;
+        cart[index].totalPrice = cart[index].price * nextQty;
+      }
+      return this.save(cart);
+    },
+    remove(index) {
+      const cart = this.get();
+      if (index >= 0 && index < cart.length) {
+        cart.splice(index, 1);
+      }
+      return this.save(cart);
+    },
+    subtotal(cart) {
+      const list = Array.isArray(cart) ? cart : this.get();
+      return list.reduce(
+        (sum, item) =>
+          sum +
+          (Number(item.price) || 0) * Math.max(1, Number(item.quantity) || 1),
+        0
+      );
+    },
   };
 
   let activeToastTimer = null;
