@@ -22,6 +22,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind-config.js"></script>
 
+  <!-- Leaflet Interactive Map (loaded after Tailwind CDN to protect window.L) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>if (window.L && typeof window.L.map === 'function') window.MNE_LEAFLET = window.L;</script>
+
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
@@ -175,6 +180,74 @@
               <p class="editorial-kicker text-primary-600 mb-1">Bước 02</p>
               <h2 class="font-display font-bold text-2xl mb-4 text-ink">Địa chỉ giao hàng</h2>
               <div id="saved-address-picker" class="hidden mb-5 p-3.5 bg-paper-alt border border-ink/15 rounded-[2px]"></div>
+
+              <!-- GrabFood-style Pin-Drop Delivery Map -->
+              <div class="mb-6 bg-paper border border-ink/25 rounded-[2px] overflow-hidden">
+                <div class="px-4 py-3 bg-paper-alt border-b border-ink/15 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="editorial-kicker text-[10px] text-primary-600">Bản đồ điểm giao</span>
+                    <p class="text-xs font-semibold text-ink">Kéo ghim đỏ trên bản đồ hoặc chọn điểm quen thuộc</p>
+                  </div>
+                  <button type="button" id="btn-use-gps" class="px-3 py-1.5 bg-ink text-paper hover:bg-primary-600 rounded-[2px] font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="locate-fixed" class="h-3.5 w-3.5"></i>
+                    Vị trí của tôi
+                  </button>
+                </div>
+
+                <!-- Saigon Landmark Preset Chips -->
+                <div class="px-4 py-2.5 bg-paper-card border-b border-ink/10 flex flex-wrap gap-1.5" role="group" aria-label="Chọn nhanh điểm giao hàng TP.HCM">
+                  <button type="button" data-landmark-id="nguyen-hue" class="landmark-chip px-2.5 py-1 border border-primary-600 bg-primary-50 text-primary-600 rounded-[2px] text-[11px] font-mono font-semibold">Phố đi bộ Nguyễn Huệ</button>
+                  <button type="button" data-landmark-id="ben-thanh" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Chợ Bến Thành</button>
+                  <button type="button" data-landmark-id="landmark-81" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Landmark 81</button>
+                  <button type="button" data-landmark-id="bach-khoa" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">ĐH Bách Khoa Q.10</button>
+                  <button type="button" data-landmark-id="crescent-mall" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Crescent Mall Q.7</button>
+                </div>
+
+                <div id="checkout-map" data-lenis-prevent role="region" aria-label="Bản đồ chọn điểm giao hàng" class="w-full h-[240px] bg-paper-alt"></div>
+
+                <div class="px-4 py-2.5 bg-paper-alt border-t border-ink/15 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span class="text-ink-soft">Bếp điều phối: <strong id="checkout-kitchen-name" class="text-accent-700">Bếp Trung tâm Quận 1</strong></span>
+                  <div class="flex items-center gap-3 tabular-nums">
+                    <span>Quãng đường: <strong id="checkout-distance-km" class="text-ink">0.6 km</strong></span>
+                    <span class="text-ink-muted">·</span>
+                    <span>Dự kiến: <strong id="checkout-eta-min" class="text-primary-600">12 phút</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Priority & Driver Tip -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                <div class="p-3.5 bg-paper border border-ink/20 rounded-[2px]">
+                  <p class="editorial-kicker text-[10px] text-ink-muted mb-2.5">Tốc độ giao hàng</p>
+                  <div class="space-y-2">
+                    <label class="flex items-center justify-between gap-2 p-2.5 border border-ink/15 rounded-[2px] cursor-pointer has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50/60">
+                      <span class="flex items-center gap-2 text-xs font-semibold text-ink">
+                        <input type="radio" name="delivery-priority" value="standard" aria-label="Giao tiêu chuẩn" checked class="accent-primary-600">
+                        Tiêu chuẩn
+                      </span>
+                      <span class="font-mono text-[11px] text-ink-muted">0₫ phụ thu</span>
+                    </label>
+                    <label class="flex items-center justify-between gap-2 p-2.5 border border-ink/15 rounded-[2px] cursor-pointer has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50/60">
+                      <span class="flex items-center gap-2 text-xs font-semibold text-ink">
+                        <input type="radio" name="delivery-priority" value="express" aria-label="Giao hỏa tốc ưu tiên" class="accent-primary-600">
+                        Hỏa tốc · Ưu tiên
+                      </span>
+                      <span class="font-mono text-[11px] text-primary-600 font-bold">+10.000₫</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="p-3.5 bg-paper border border-ink/20 rounded-[2px]">
+                  <p class="editorial-kicker text-[10px] text-ink-muted mb-2.5">Thưởng thêm cho tài xế</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-tip-amount="0" class="checkout-tip-btn py-2 border border-ink bg-ink text-paper rounded-[2px] font-mono text-xs font-semibold">0₫</button>
+                    <button type="button" data-tip-amount="10000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+10.000₫</button>
+                    <button type="button" data-tip-amount="20000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+20.000₫</button>
+                    <button type="button" data-tip-amount="50000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+50.000₫</button>
+                  </div>
+                </div>
+              </div>
+
               <div class="grid gap-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -291,6 +364,11 @@
               <div class="flex justify-between">
                 <span class="text-ink-muted">Phí giao hàng</span>
                 <span id="summary-delivery" class="font-mono font-medium tabular-nums">15.000₫</span>
+              </div>
+
+              <div id="tip-row" class="flex justify-between hidden">
+                <span class="text-ink-muted">Thưởng tài xế</span>
+                <span id="summary-tip" class="font-mono font-medium tabular-nums">0₫</span>
               </div>
 
               <div id="discount-row" class="flex justify-between text-accent-700 font-medium hidden">
@@ -432,6 +510,7 @@
   <!-- Core Scripts -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
+  <script src="mne-delivery.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
   <script src="init-lucide.js"></script>
@@ -469,7 +548,7 @@
           const cityEl = document.getElementById('city');
           const districtEl = document.getElementById('district');
           const phoneEl = document.getElementById('phone');
-          if (addrEl && !addrEl.value && defaultAddr.street) addrEl.value = defaultAddr.street;
+          if (addrEl && !addrEl.value && (defaultAddr.street || defaultAddr.detail)) addrEl.value = defaultAddr.street || defaultAddr.detail;
           if (cityEl && !cityEl.value && defaultAddr.city) cityEl.value = defaultAddr.city;
           if (districtEl && !districtEl.value && defaultAddr.district) districtEl.value = defaultAddr.district;
           if (phoneEl && !phoneEl.value && defaultAddr.phone) phoneEl.value = defaultAddr.phone;
@@ -519,10 +598,34 @@
       let appliedDiscount = 0;
       let activeVoucherCode = '';
 
+      const deliveryApi = window.MNE_DELIVERY;
+      const defaultPreset = deliveryApi ? deliveryApi.PRESETS[0] : {
+        id: 'nguyen-hue',
+        label: 'Phố đi bộ Nguyễn Huệ',
+        address: '68 Nguyễn Huệ, P. Bến Nghé, Quận 1, TP.HCM',
+        coords: [10.7745, 106.7038]
+      };
+      let selectedCoords = defaultPreset.coords.slice();
+      let selectedLabel = defaultPreset.label;
+      let selectedKitchen = deliveryApi ? deliveryApi.findNearestKitchen(selectedCoords[0], selectedCoords[1]).kitchen : {
+        id: 'hcm-q1',
+        name: 'Bếp Trung tâm Quận 1',
+        shortName: 'Bếp Q.1',
+        address: '118 Lê Lợi, P. Bến Thành, Quận 1, TP.HCM',
+        coords: [10.7728, 106.6989],
+        prepMinutes: 7
+      };
+      let selectedDistanceKm = deliveryApi ? deliveryApi.findNearestKitchen(selectedCoords[0], selectedCoords[1]).distanceKm : 0.6;
+      let selectedPriority = 'standard';
+      let selectedDriverTip = 0;
+      let selectedEtaMinutes = deliveryApi ? deliveryApi.estimateEtaMinutes(selectedDistanceKm, selectedPriority, selectedKitchen.prepMinutes) : 12;
+
       const deliveryMethodRadios = document.querySelectorAll('input[name="delivery-method"]');
       const deliveryAddressSection = document.getElementById('delivery-address-section');
       const requiredDeliveryInputs = deliveryAddressSection.querySelectorAll('#firstName, #lastName, #address, #city, #district, #phone');
       const summaryDelivery = document.getElementById('summary-delivery');
+      const tipRow = document.getElementById('tip-row');
+      const summaryTipEl = document.getElementById('summary-tip');
       const summarySubtotalEl = document.getElementById('summary-subtotal');
       const summaryTotalEl = document.getElementById('summary-total');
       const voucherInput = document.getElementById('voucher-input');
@@ -531,6 +634,9 @@
       const discountRow = document.getElementById('discount-row');
       const summaryDiscount = document.getElementById('summary-discount');
       const discountCodeDisplay = document.getElementById('discount-code-display');
+      const checkoutKitchenEl = document.getElementById('checkout-kitchen-name');
+      const checkoutDistanceEl = document.getElementById('checkout-distance-km');
+      const checkoutEtaEl = document.getElementById('checkout-eta-min');
 
       function getSelectedDeliveryMethod() {
         const checked = document.querySelector('input[name="delivery-method"]:checked');
@@ -539,14 +645,19 @@
 
       function getShippingFee() {
         const deliveryMethod = getSelectedDeliveryMethod();
-        return window.getDeliveryFee
-          ? window.getDeliveryFee(subtotal, deliveryMethod)
-          : (deliveryMethod === 'delivery' && subtotal < 200000 ? 15000 : 0);
+        if (deliveryApi) {
+          return deliveryApi.calculateDistanceDeliveryFee(selectedDistanceKm, subtotal, deliveryMethod, selectedPriority);
+        }
+        if (deliveryMethod === 'pickup') return 0;
+        const base = subtotal < (window.MNE_FREE_SHIPPING_THRESHOLD || 200000) ? 15000 : 0;
+        return base + (selectedPriority === 'express' ? 10000 : 0);
       }
 
       function renderTotals() {
         const deliveryMethod = getSelectedDeliveryMethod();
         const shippingFee = getShippingFee();
+        const tipAmount = deliveryMethod === 'delivery' ? selectedDriverTip : 0;
+
         if (deliveryMethod === 'delivery' && shippingFee === 0) {
           summaryDelivery.textContent = 'Miễn phí';
           summaryDelivery.className = 'font-mono font-semibold text-accent-700 tabular-nums';
@@ -554,6 +665,17 @@
           summaryDelivery.textContent = formatCurrency(shippingFee);
           summaryDelivery.className = 'font-mono font-medium text-ink tabular-nums';
         }
+
+        if (tipRow && summaryTipEl) {
+          if (tipAmount > 0) {
+            tipRow.classList.remove('hidden');
+            summaryTipEl.textContent = formatCurrency(tipAmount);
+          } else {
+            tipRow.classList.add('hidden');
+            summaryTipEl.textContent = '0₫';
+          }
+        }
+
         summarySubtotalEl.textContent = formatCurrency(subtotal);
 
         if (activeVoucherCode && window.calculateVoucherDiscount) {
@@ -573,9 +695,180 @@
           discountRow.classList.add('hidden');
         }
 
-        const total = Math.max(0, subtotal + shippingFee - appliedDiscount);
+        const total = Math.max(0, subtotal + shippingFee + tipAmount - appliedDiscount);
         summaryTotalEl.textContent = formatCurrency(total);
       }
+
+      function syncGeoTelemetry() {
+        if (deliveryApi) {
+          const nearest = deliveryApi.findNearestKitchen(selectedCoords[0], selectedCoords[1]);
+          selectedKitchen = nearest.kitchen;
+          selectedDistanceKm = nearest.distanceKm;
+          selectedEtaMinutes = deliveryApi.estimateEtaMinutes(selectedDistanceKm, selectedPriority, selectedKitchen.prepMinutes);
+        }
+        if (checkoutKitchenEl) checkoutKitchenEl.textContent = selectedKitchen.name;
+        if (checkoutDistanceEl) checkoutDistanceEl.textContent = selectedDistanceKm.toFixed(1) + ' km';
+        if (checkoutEtaEl) checkoutEtaEl.textContent = selectedEtaMinutes + ' phút';
+        renderTotals();
+      }
+
+      // Initialize Leaflet Pin-Drop Map on Checkout
+      let checkoutMap = null;
+      let checkoutTileLayer = null;
+      let dropMarker = null;
+      let kitchenPinMarker = null;
+      let routePreviewLine = null;
+
+      function getLeaflet() {
+        return window.MNE_LEAFLET || (typeof window.L !== 'undefined' && typeof window.L.map === 'function' ? window.L : null);
+      }
+
+      function updateCheckoutMapVisuals(recenter) {
+        const L = getLeaflet();
+        if (!checkoutMap || !L || !deliveryApi) return;
+        if (dropMarker) dropMarker.setLatLng(selectedCoords);
+        if (kitchenPinMarker) {
+          kitchenPinMarker.setLatLng(selectedKitchen.coords);
+          kitchenPinMarker.setIcon(deliveryApi.createMarkerIcon(L, 'kitchen', selectedKitchen.shortName));
+        }
+        if (routePreviewLine) {
+          routePreviewLine.setLatLngs([selectedKitchen.coords, selectedCoords]);
+        }
+        if (recenter) {
+          checkoutMap.fitBounds(L.latLngBounds([selectedKitchen.coords, selectedCoords]).pad(0.28));
+        }
+      }
+
+      const LeafletLib = getLeaflet();
+      if (LeafletLib && deliveryApi && document.getElementById('checkout-map')) {
+        const L = LeafletLib;
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        checkoutMap = L.map('checkout-map', { center: selectedCoords, zoom: 14, zoomControl: true });
+        checkoutTileLayer = deliveryApi.createTileLayer(L, isDark).addTo(checkoutMap);
+
+        kitchenPinMarker = L.marker(selectedKitchen.coords, {
+          icon: deliveryApi.createMarkerIcon(L, 'kitchen', selectedKitchen.shortName)
+        }).addTo(checkoutMap);
+
+        dropMarker = L.marker(selectedCoords, {
+          icon: deliveryApi.createMarkerIcon(L, 'dropoff', 'Điểm nhận'),
+          draggable: true
+        }).addTo(checkoutMap);
+
+        routePreviewLine = L.polyline([selectedKitchen.coords, selectedCoords], {
+          color: '#C8232C',
+          weight: 3.5,
+          opacity: 0.85,
+          dashArray: '6 5'
+        }).addTo(checkoutMap);
+
+        dropMarker.on('dragend', function (ev) {
+          const pos = ev.target.getLatLng();
+          selectedCoords = [Number(pos.lat.toFixed(6)), Number(pos.lng.toFixed(6))];
+          selectedLabel = 'Ghim bản đồ (' + selectedCoords[0].toFixed(3) + ', ' + selectedCoords[1].toFixed(3) + ')';
+          syncGeoTelemetry();
+          updateCheckoutMapVisuals(false);
+        });
+
+        checkoutMap.on('click', function (ev) {
+          selectedCoords = [Number(ev.latlng.lat.toFixed(6)), Number(ev.latlng.lng.toFixed(6))];
+          selectedLabel = 'Điểm chọn trên bản đồ';
+          syncGeoTelemetry();
+          updateCheckoutMapVisuals(false);
+        });
+
+        new MutationObserver(function () {
+          const LTheme = getLeaflet();
+          if (!checkoutMap || !deliveryApi || !LTheme) return;
+          if (checkoutTileLayer) checkoutMap.removeLayer(checkoutTileLayer);
+          checkoutTileLayer = deliveryApi.createTileLayer(LTheme, document.documentElement.dataset.theme === 'dark').addTo(checkoutMap);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+        updateCheckoutMapVisuals(true);
+      }
+
+      // Landmark chip clicks
+      const landmarkChips = document.querySelectorAll('[data-landmark-id]');
+      function selectPresetById(id, fillInputs) {
+        if (!deliveryApi) return;
+        const preset = deliveryApi.PRESETS.find((p) => p.id === id);
+        if (!preset) return;
+        selectedCoords = preset.coords.slice();
+        selectedLabel = preset.label;
+        if (fillInputs) {
+          const addrEl = document.getElementById('address');
+          const cityEl = document.getElementById('city');
+          const distEl = document.getElementById('district');
+          if (addrEl) addrEl.value = preset.address;
+          if (cityEl && !cityEl.value) cityEl.value = 'TP. Hồ Chí Minh';
+          if (distEl) distEl.value = preset.label;
+        }
+        landmarkChips.forEach((chip) => {
+          const active = chip.getAttribute('data-landmark-id') === id;
+          chip.className = active
+            ? 'landmark-chip px-2.5 py-1 border border-primary-600 bg-primary-50 text-primary-600 rounded-[2px] text-[11px] font-mono font-semibold'
+            : 'landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono';
+        });
+        syncGeoTelemetry();
+        updateCheckoutMapVisuals(true);
+      }
+
+      landmarkChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          selectPresetById(chip.getAttribute('data-landmark-id'), true);
+        });
+      });
+
+      const useGpsBtn = document.getElementById('btn-use-gps');
+      if (useGpsBtn) {
+        useGpsBtn.addEventListener('click', () => {
+          if (!navigator.geolocation) {
+            selectPresetById('nguyen-hue', true);
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              selectedCoords = [pos.coords.latitude, pos.coords.longitude];
+              selectedLabel = 'Vị trí GPS của bạn';
+              syncGeoTelemetry();
+              updateCheckoutMapVisuals(true);
+              if (window.showToast) {
+                window.showToast('Đã định vị', 'Ghim bản đồ đã cập nhật theo vị trí GPS hiện tại.', 'map-pin', 'success');
+              }
+            },
+            () => {
+              selectPresetById('nguyen-hue', true);
+              if (window.showToast) {
+                window.showToast('Dùng vị trí gợi ý', 'Đã ghim tại Phố đi bộ Nguyễn Huệ Q.1.', 'info');
+              }
+            },
+            { timeout: 3500 }
+          );
+        });
+      }
+
+      // Priority toggle
+      document.querySelectorAll('input[name="delivery-priority"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          selectedPriority = radio.value === 'express' ? 'express' : 'standard';
+          syncGeoTelemetry();
+        });
+      });
+
+      // Driver tip chips
+      const tipBtns = document.querySelectorAll('[data-tip-amount]');
+      tipBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDriverTip = Number(btn.getAttribute('data-tip-amount')) || 0;
+          tipBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'checkout-tip-btn py-2 border border-ink bg-ink text-paper rounded-[2px] font-mono text-xs font-semibold'
+              : 'checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold';
+          });
+          renderTotals();
+        });
+      });
 
       const orderSummaryItems = document.getElementById('order-summary-items');
       orderSummaryItems.innerHTML = '';
@@ -597,6 +890,9 @@
           if (getSelectedDeliveryMethod() === 'delivery') {
             deliveryAddressSection.classList.remove('hidden');
             requiredDeliveryInputs.forEach((input) => input.setAttribute('required', ''));
+            setTimeout(() => {
+              if (checkoutMap) checkoutMap.invalidateSize();
+            }, 80);
           } else {
             deliveryAddressSection.classList.add('hidden');
             requiredDeliveryInputs.forEach((input) => input.removeAttribute('required'));
@@ -681,8 +977,14 @@
             if (!chosen) return;
             const addrEl = document.getElementById('address');
             const phoneEl = document.getElementById('phone');
-            if (addrEl) addrEl.value = chosen.detail || '';
+            if (addrEl) addrEl.value = chosen.detail || chosen.street || '';
             if (phoneEl) phoneEl.value = chosen.phone || '';
+            if (deliveryApi && Array.isArray(chosen.coords) && chosen.coords.length === 2) {
+              selectedCoords = chosen.coords.slice();
+              selectedLabel = chosen.label || 'Địa chỉ đã lưu';
+              syncGeoTelemetry();
+              updateCheckoutMapVisuals(true);
+            }
             if (window.showToast) {
               window.showToast('Đã điền địa chỉ', `Đã chọn địa chỉ "${chosen.label}".`, 'map-pin', 'success');
             }
@@ -691,6 +993,7 @@
       }
 
       const savedVoucher = localStorage.getItem('appliedVoucher');
+      syncGeoTelemetry();
       if (savedVoucher) {
         voucherInput.value = savedVoucher;
         applyVoucher(true);
@@ -713,14 +1016,28 @@
         buttonLoading.classList.remove('hidden');
         placeOrderButton.disabled = true;
 
-        const orderNumber = Math.floor(100000 + Math.random() * 900000);
+        const orderNumber = 'MNE-' + Math.floor(100000 + Math.random() * 900000);
         const deliveryMethod = getSelectedDeliveryMethod();
         const shippingFee = getShippingFee();
-        const totalAmount = Math.max(0, subtotal + shippingFee - appliedDiscount);
+        const tipAmount = deliveryMethod === 'delivery' ? selectedDriverTip : 0;
+        const totalAmount = Math.max(0, subtotal + shippingFee + tipAmount - appliedDiscount);
         const paymentMethod = document.querySelector('.payment-tab[data-tab="card"]').classList.contains('border-primary-600') ? 'banking' : 'cod';
+        const fullAddress = (document.getElementById('address').value || '').trim() || defaultPreset.address;
+        const customerName = ((document.getElementById('firstName').value || '') + ' ' + (document.getElementById('lastName').value || '')).trim();
 
-        const orderInfo = {
+        const rawOrder = {
           id: orderNumber,
+          customerName: customerName,
+          phone: (document.getElementById('phone').value || '').trim(),
+          address: fullAddress,
+          dropoffLabel: selectedLabel,
+          dropoffCoords: selectedCoords.slice(),
+          kitchenId: selectedKitchen.id,
+          kitchen: selectedKitchen,
+          distanceKm: selectedDistanceKm,
+          etaMinutes: selectedEtaMinutes,
+          priority: selectedPriority,
+          driverTip: tipAmount,
           subtotal: subtotal,
           shippingFee: shippingFee,
           deliveryMethod: deliveryMethod,
@@ -730,16 +1047,21 @@
           discount: appliedDiscount,
           voucher: activeVoucherCode,
           date: new Date().toISOString(),
-          status: 'Đang chuẩn bị'
+          stageIndex: 1,
+          status: 'Bếp đang chế biến'
         };
 
-        localStorage.setItem('lastOrder', JSON.stringify(orderInfo));
-        try {
-          const history = JSON.parse(localStorage.getItem('orderHistory') || '[]');
-          history.unshift(orderInfo);
-          localStorage.setItem('orderHistory', JSON.stringify(history.slice(0, 20)));
-        } catch (err) {
-          console.warn('Could not save orderHistory:', err);
+        if (deliveryApi) {
+          deliveryApi.upsertOrder(rawOrder);
+        } else {
+          localStorage.setItem('lastOrder', JSON.stringify(rawOrder));
+          try {
+            const history = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+            history.unshift(rawOrder);
+            localStorage.setItem('orderHistory', JSON.stringify(history.slice(0, 20)));
+          } catch (err) {
+            console.warn('Could not save orderHistory:', err);
+          }
         }
         localStorage.removeItem('appliedVoucher');
 

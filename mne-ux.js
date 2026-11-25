@@ -1425,6 +1425,16 @@
         </span>
         <span class="editorial-kicker text-[10px] text-ink-subtle">UI</span>
       `;
+      if (!document.getElementById("mne-mobile-tracking-link") && !mobileDrawerNav.querySelector('a[href="tracking.html"]')) {
+        const trackLink = document.createElement("a");
+        trackLink.id = "mne-mobile-tracking-link";
+        trackLink.href = "tracking.html";
+        trackLink.className =
+          "px-3 py-3 border-b border-ink/10 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors";
+        trackLink.innerHTML =
+          '<span>Theo dõi đơn hàng</span><span class="editorial-kicker text-[10px] text-primary-600">Radar</span>';
+        mobileDrawerNav.appendChild(trackLink);
+      }
       mobileDrawerNav.appendChild(mBtn);
     }
   }
@@ -1953,6 +1963,71 @@
     }
   });
 
+  function getLatestActiveTrackingOrder() {
+    let list = [];
+    try {
+      const hist = JSON.parse(localStorage.getItem("orderHistory") || "[]");
+      if (Array.isArray(hist)) list = hist.slice();
+    } catch (_) {}
+    try {
+      const last = JSON.parse(localStorage.getItem("lastOrder") || "null");
+      if (last && last.id && !list.some((o) => o && o.id === last.id)) {
+        list.unshift(last);
+      }
+    } catch (_) {}
+    return (
+      list.find((o) => {
+        if (!o || o.deliveryMethod === "pickup") return false;
+        const stIdx = typeof o.stageIndex === "number" ? o.stageIndex : null;
+        if (stIdx !== null) return stIdx >= 0 && stIdx < 4;
+        const s = String(o.status || "").toLowerCase();
+        return !s.includes("hủy") && !s.includes("hoàn tất") && !s.includes("thành công");
+      }) || null
+    );
+  }
+
+  function renderLiveOrderPill() {
+    const excluded = new Set(["tracking.html", "checkout.html", "login.html", "register.html"]);
+    const existing = document.getElementById("mne-live-order-pill");
+    if (excluded.has(CURRENT_FILE)) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const active = getLatestActiveTrackingOrder();
+    if (!active) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    let pill = existing;
+    if (!pill) {
+      pill = document.createElement("a");
+      pill.id = "mne-live-order-pill";
+      pill.className =
+        "fixed left-4 sm:left-6 z-40 inline-flex items-center gap-2.5 px-3.5 py-2.5 bg-ink text-paper border-2 border-primary-600 rounded-[2px] shadow-ink-offset-sm hover:bg-primary-600 transition-colors max-w-[calc(100vw-2rem)]";
+      document.body.appendChild(pill);
+    }
+
+    const etaText = active.etaMinutes ? `${active.etaMinutes}p` : "Đang giao";
+    pill.href = `tracking.html?id=${encodeURIComponent(active.id)}`;
+    pill.innerHTML = `
+      <span class="w-2.5 h-2.5 rounded-full bg-accent-400 animate-pulse shrink-0"></span>
+      <span class="font-mono text-[11px] uppercase tracking-wider font-bold truncate">
+        #${esc(active.id)} · ${esc(active.status || "Đang xử lý")} (${esc(etaText)})
+      </span>
+      <i data-lucide="navigation" class="h-3.5 w-3.5 shrink-0"></i>
+    `;
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  window.addEventListener("mne:order-updated", renderLiveOrderPill);
+  window.addEventListener("storage", (e) => {
+    if (!e || e.key === "orderHistory" || e.key === "lastOrder") {
+      renderLiveOrderPill();
+    }
+  });
+
   window.MNE_UX = {
     openCartDrawer,
     closeCartDrawer,
@@ -1963,12 +2038,14 @@
     openVoucherWallet,
     closeVoucherWallet,
     ensureCatalog,
+    renderLiveOrderPill,
   };
 
   window.MNE_KIT = {
     confirm: openConfirmModal,
     openVoucherWallet,
     closeVoucherWallet,
+    renderLiveOrderPill,
   };
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -1980,6 +2057,7 @@
       if (pid) window.MNE_RECENT.add(pid);
     }
     renderRecentlyViewedStrip();
+    renderLiveOrderPill();
     if (window.updateCartCount) window.updateCartCount();
     if (window.lucide) window.lucide.createIcons();
   });

@@ -755,6 +755,99 @@ html[data-theme="dark"] .mne-search-item[aria-selected="true"] {
   }
 }
 
+/* ==========================================================================
+   Leaflet Editorial Map, Delivery Radar & Floating Live Order Pill
+   ========================================================================== */
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: #ebe2d3;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .leaflet-container {
+  background-color: #161311;
+}
+
+html[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(180deg) brightness(95%) contrast(90%) saturate(75%);
+}
+
+html[data-theme="dark"] #stage-stepper li[data-stage-state="active"] {
+  background-color: rgba(200, 35, 44, 0.18) !important;
+  border-color: #e04850 !important;
+}
+
+html[data-theme="dark"] #stage-stepper li[data-stage-state="done"] {
+  background-color: rgba(30, 77, 59, 0.24) !important;
+  border-color: rgba(76, 166, 124, 0.5) !important;
+}
+
+html[data-theme="dark"] #tracking-cancelled-banner {
+  background-color: rgba(200, 35, 44, 0.18) !important;
+}
+
+.leaflet-control-zoom a,
+.leaflet-bar a {
+  background-color: rgb(var(--color-paper-card)) !important;
+  color: rgb(var(--color-ink)) !important;
+  border-color: rgb(var(--color-ink) / 0.2) !important;
+  border-radius: 2px !important;
+}
+
+.leaflet-control-zoom a:hover,
+.leaflet-bar a:hover {
+  background-color: rgb(var(--color-paper-alt)) !important;
+  color: rgb(var(--color-primary-600)) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgb(var(--color-paper) / 0.85) !important;
+  color: rgb(var(--color-ink-muted)) !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgb(var(--color-primary-600)) !important;
+}
+
+.mne-map-marker {
+  background: transparent;
+  border: 0;
+}
+
+.mne-shipper-marker {
+  transition: transform 0.14s linear;
+}
+
+.mne-radar-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: rgba(200, 35, 44, 0.35);
+  animation: mneRadarPing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes mneRadarPing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  75%, 100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+#mne-live-order-pill {
+  bottom: 1.25rem;
+}
+
+@media (max-width: 767px) {
+  #mne-live-order-pill {
+    bottom: 4.9rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -769,7 +862,8 @@ html[data-theme="dark"] .mne-search-item[aria-selected="true"] {
     animation: none !important;
   }
 
-  .mne-badge-pop {
+  .mne-badge-pop,
+  .mne-radar-ping {
     animation: none !important;
   }
 

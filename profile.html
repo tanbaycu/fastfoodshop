@@ -289,7 +289,10 @@
             <p class="text-sm text-ink-soft line-clamp-2 mb-3">${itemsSummary || 'Đơn hàng Món Ngon Express'}</p>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-ink/10 text-xs font-mono">
               <span class="text-ink-muted">${order.deliveryMethod === 'pickup' ? 'Tự đến lấy' : 'Giao tận nơi'}</span>
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2.5">
+                <a href="tracking.html?id=${encodeURIComponent(order.id)}" class="px-2.5 py-1.5 border border-accent-700/40 bg-accent-50 hover:bg-accent-700 hover:text-paper text-accent-800 rounded-[2px] text-[11px] uppercase tracking-wider font-semibold transition-colors">
+                  Theo dõi map
+                </a>
                 <button type="button" data-reorder-idx="${idx}" class="px-2.5 py-1.5 border border-ink/25 hover:border-primary-600 hover:bg-primary-600 hover:text-paper text-ink rounded-[2px] text-[11px] uppercase tracking-wider font-semibold transition-colors">
                   Đặt lại
                 </button>

@@ -88,6 +88,10 @@
           <span>Phí giao hàng</span>
           <span id="receipt-shipping">0₫</span>
         </div>
+        <div class="flex justify-between text-ink-muted hidden" id="receipt-tip-row">
+          <span>Thưởng tài xế</span>
+          <span id="receipt-tip">0₫</span>
+        </div>
         <div class="flex justify-between text-accent-700 hidden" id="receipt-discount-row">
           <span>Giảm giá <span id="receipt-voucher-code" class="text-xs border border-accent-700 px-1.5 rounded-[2px]"></span></span>
           <span id="receipt-discount">-0₫</span>
@@ -139,6 +143,12 @@
             <p class="text-xs text-paper/70 mt-0.5" id="delivery-step-desc">Dự kiến giao trong 30 phút</p>
           </div>
         </div>
+
+        <!-- Live Map Tracking CTA -->
+        <a id="track-order-cta" href="tracking.html" class="mb-5 w-full editorial-btn-primary py-3.5 px-5 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="navigation" class="h-4 w-4"></i>
+          Theo dõi tài xế trên bản đồ trực tiếp →
+        </a>
 
         <!-- Dessert Upsell Card -->
         <div id="dessert-suggestion" class="bg-paper text-ink border border-paper rounded-[2px] p-4 flex items-center gap-4">
@@ -279,6 +289,7 @@
         const subtotal = lastOrder.subtotal ?? (lastOrder.items || []).reduce((sum, item) => sum + (item.totalPrice || 0), 0);
         const discount = lastOrder.discount || 0;
         const shippingFee = lastOrder.shippingFee ?? (lastOrder.deliveryMethod === 'pickup' ? 0 : 15000);
+        const driverTip = Number(lastOrder.driverTip) || 0;
 
         document.getElementById('receipt-subtotal').textContent = window.formatCurrency(subtotal);
         const shipEl = document.getElementById('receipt-shipping');
@@ -289,9 +300,24 @@
           shipEl.textContent = window.formatCurrency(shippingFee);
         }
 
+        const tipRow = document.getElementById('receipt-tip-row');
+        const tipEl = document.getElementById('receipt-tip');
+        if (tipRow && tipEl && driverTip > 0) {
+          tipRow.classList.remove('hidden');
+          tipEl.textContent = window.formatCurrency(driverTip);
+        }
+
+        const trackCta = document.getElementById('track-order-cta');
+        if (trackCta && lastOrder.id) {
+          trackCta.href = 'tracking.html?id=' + encodeURIComponent(lastOrder.id);
+        }
+
         if (lastOrder.deliveryMethod === 'pickup') {
           document.getElementById('delivery-step-title').textContent = 'Sẵn sàng nhận tại quán';
           document.getElementById('delivery-step-desc').textContent = 'Dự kiến hoàn thành trong 15-20 phút';
+          if (trackCta) trackCta.classList.add('hidden');
+        } else if (lastOrder.etaMinutes) {
+          document.getElementById('delivery-step-desc').textContent = 'Dự kiến giao tận nơi trong ' + lastOrder.etaMinutes + ' phút';
         }
 
         if (discount > 0) {
