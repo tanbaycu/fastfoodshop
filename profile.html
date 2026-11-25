@@ -4,158 +4,505 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Hồ sơ của tôi - Món Ngon Express</title>
+  <meta name="description" content="Quản lý thông tin tài khoản, lịch sử đơn hàng và sổ địa chỉ giao hàng của bạn tại Món Ngon Express.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hồ sơ của tôi - Món Ngon Express">
+  <meta property="og:description" content="Xem và cập nhật thông tin cá nhân, lịch sử đơn hàng và sổ địa chỉ giao hàng tại Món Ngon Express.">
+  <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] },
-          colors: {
-            primary: { 500: '#ff5252', 600: '#ff3838', 700: '#ff1f1f' }
-          }
-        }
-      }
-    }
-  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
-  
-  <!-- Header (Simplified) -->
-  <header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 font-bold text-xl">
-        <i data-lucide="arrow-left" class="h-5 w-5 text-gray-500"></i>
+<body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Editorial Compact Header -->
+  <header class="bg-paper/95 backdrop-blur-sm border-b border-ink/15 sticky top-0 z-50">
+    <div class="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="editorial-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-soft hover:text-primary-600 transition-colors">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
         <span>Trang chủ</span>
       </a>
-      <h1 class="text-lg font-bold">Hồ sơ của tôi</h1>
-      <div class="w-8"></div>
+      <h1 class="font-display font-bold text-xl text-ink">Hồ sơ của tôi</h1>
+      <div class="flex items-center gap-3">
+        <a href="cart.html" class="relative p-2 rounded-[2px] border border-ink/20 bg-paper-card hover:bg-ink hover:text-paper text-ink transition-colors" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+          <span id="cart-count" class="hidden absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-mono font-bold text-paper bg-primary-600 rounded-[2px]">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 container mx-auto px-4 py-8">
-    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-      
-      <!-- Sidebar -->
-      <div class="bg-white rounded-2xl shadow-sm p-6 h-fit md:sticky md:top-24">
-        <div class="text-center mb-6">
-          <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden border-4 border-primary-500/20">
-            <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" class="w-full h-full object-cover">
-          </div>
-          <h2 class="font-bold text-xl">Nguyễn Văn A</h2>
-          <p class="text-gray-500 text-sm">Thành viên Bạc</p>
+  <main id="main-content" class="flex-1 container mx-auto px-4 lg:px-8 py-10 lg:py-12">
+    <!-- Guest Banner -->
+    <div id="guest-banner" class="hidden max-w-5xl mx-auto mb-8 bg-secondary-50 border border-secondary-600/30 rounded-[2px] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="p-2.5 bg-secondary-600 text-paper rounded-[2px] shrink-0">
+          <i data-lucide="user-check" class="h-5 w-5"></i>
         </div>
-        
-        <nav class="space-y-1">
-          <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-primary-50 text-primary-600 font-medium">
-            <i data-lucide="user" class="h-5 w-5"></i>
+        <div>
+          <h2 class="font-display font-bold text-lg text-ink">Bạn đang xem với tư cách khách</h2>
+          <p class="text-xs sm:text-sm text-ink-muted">Đăng nhập để đồng bộ thông tin cá nhân, sổ địa chỉ và toàn bộ lịch sử đơn hàng.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="login.html" class="editorial-btn-primary px-4 py-2 font-mono text-xs uppercase font-semibold">Đăng nhập</a>
+        <a href="register.html" class="editorial-btn-outline bg-paper-card px-4 py-2 font-mono text-xs uppercase font-semibold">Đăng ký</a>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Member Pass Sidebar (4 Cols) -->
+      <aside class="lg:col-span-4 bg-paper-card border border-ink shadow-ink-offset p-6 h-fit lg:sticky lg:top-24 rounded-[2px]">
+        <div class="text-center pb-6 mb-6 border-b border-ink/15">
+          <div class="w-24 h-24 bg-paper-alt rounded-[2px] mx-auto mb-4 overflow-hidden border border-ink p-1">
+            <img id="sidebar-avatar" src="https://ui-avatars.com/api/?name=Khach&background=C8232C&color=fff" alt="Ảnh đại diện người dùng" class="w-full h-full object-cover">
+          </div>
+          <h2 id="sidebar-name" class="font-display font-bold text-2xl text-ink">Khách vãng lai</h2>
+          <p id="sidebar-tier" class="editorial-kicker text-[10px] text-primary-600 mt-1">Chưa đăng nhập</p>
+        </div>
+
+        <nav class="space-y-1.5" aria-label="Menu hồ sơ">
+          <button type="button" data-profile-tab="account" class="profile-tab-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-[2px] border border-ink bg-ink text-paper font-medium text-sm transition-colors">
+            <i data-lucide="user" class="h-4 w-4"></i>
             Thông tin tài khoản
-          </a>
-          <a href="cart.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
-            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+          </button>
+          <button type="button" data-profile-tab="orders" class="profile-tab-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-[2px] border border-transparent hover:bg-paper-alt text-ink-soft font-medium text-sm transition-colors">
+            <i data-lucide="shopping-bag" class="h-4 w-4"></i>
             Đơn hàng của tôi
-          </a>
-          <a href="wishlist.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
-            <i data-lucide="heart" class="h-5 w-5"></i>
+          </button>
+          <a href="wishlist.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-[2px] border border-transparent hover:bg-paper-alt text-ink-soft font-medium text-sm transition-colors">
+            <i data-lucide="heart" class="h-4 w-4"></i>
             Sản phẩm yêu thích
           </a>
-          <a href="address.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition-colors">
-            <i data-lucide="map-pin" class="h-5 w-5"></i>
+          <button type="button" data-profile-tab="address" class="profile-tab-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-[2px] border border-transparent hover:bg-paper-alt text-ink-soft font-medium text-sm transition-colors">
+            <i data-lucide="map-pin" class="h-4 w-4"></i>
             Sổ địa chỉ
-          </a>
-          <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 text-red-600 font-medium transition-colors mt-4 border-t border-gray-100">
-            <i data-lucide="log-out" class="h-5 w-5"></i>
+          </button>
+          <button type="button" id="logout-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[2px] hover:bg-primary-50 text-primary-600 font-semibold text-sm transition-colors mt-4 pt-3 border-t border-ink/15">
+            <i data-lucide="log-out" class="h-4 w-4"></i>
             Đăng xuất
           </button>
         </nav>
-      </div>
+      </aside>
 
-      <!-- Content -->
-      <div class="md:col-span-2 space-y-6">
-        <!-- Personal Info -->
-        <div class="bg-white rounded-2xl shadow-sm p-6">
-          <div class="flex items-center justify-between mb-6">
-            <h3 class="font-bold text-lg">Thông tin cá nhân</h3>
-            <button class="text-primary-600 text-sm font-medium hover:underline">Chỉnh sửa</button>
-          </div>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm text-gray-500 mb-1">Họ và tên</label>
-              <p class="font-medium">Nguyễn Văn A</p>
+      <!-- Main Tab Panels (8 Cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Tab 1: Account Info -->
+        <section id="tab-account" class="profile-tab-panel space-y-6">
+          <div class="bg-paper-card border border-ink/20 rounded-[2px] p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-ink/15">
+              <h3 class="font-display font-bold text-2xl text-ink">Thông tin cá nhân</h3>
+              <button type="button" id="edit-profile-btn" class="editorial-link font-mono text-xs uppercase text-primary-600 flex items-center gap-1.5 font-semibold">
+                <i data-lucide="edit-3" class="h-3.5 w-3.5"></i>
+                Chỉnh sửa
+              </button>
             </div>
-            <div>
-              <label class="block text-sm text-gray-500 mb-1">Số điện thoại</label>
-              <p class="font-medium">0901234567</p>
-            </div>
-            <div>
-              <label class="block text-sm text-gray-500 mb-1">Email</label>
-              <p class="font-medium">nguyenvana@gmail.com</p>
-            </div>
-            <div>
-              <label class="block text-sm text-gray-500 mb-1">Ngày sinh</label>
-              <p class="font-medium">01/01/1990</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Recent Orders Preview -->
-        <div class="bg-white rounded-2xl shadow-sm p-6">
-          <div class="flex items-center justify-between mb-6">
-            <h3 class="font-bold text-lg">Đơn hàng gần đây</h3>
-            <a href="cart.html" class="text-primary-600 text-sm font-medium hover:underline">Xem tất cả</a>
+            <div id="profile-view" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <p class="editorial-kicker text-[10px] text-ink-muted mb-1">Họ và tên</p>
+                <p id="profile-display-name" class="font-semibold text-ink">Chưa đăng nhập</p>
+              </div>
+              <div>
+                <p class="editorial-kicker text-[10px] text-ink-muted mb-1">Số điện thoại</p>
+                <p id="profile-display-phone" class="font-mono font-medium text-ink">Chưa cập nhật</p>
+              </div>
+              <div>
+                <p class="editorial-kicker text-[10px] text-ink-muted mb-1">Email</p>
+                <p id="profile-display-email" class="font-medium text-ink">Chưa cập nhật</p>
+              </div>
+              <div>
+                <p class="editorial-kicker text-[10px] text-ink-muted mb-1">Ngày sinh</p>
+                <p id="profile-display-dob" class="font-mono font-medium text-ink">Chưa cập nhật</p>
+              </div>
+            </div>
+
+            <form id="profile-edit-form" class="hidden space-y-4 mt-2">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="edit-name" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Họ và tên</label>
+                  <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                </div>
+                <div>
+                  <label for="edit-phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Số điện thoại</label>
+                  <input type="tel" id="edit-phone" placeholder="0901234567" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                </div>
+                <div>
+                  <label for="edit-email" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Email</label>
+                  <input type="email" id="edit-email" disabled class="w-full px-3.5 py-2.5 border border-ink/15 bg-paper-alt text-ink-muted rounded-[2px] text-sm cursor-not-allowed">
+                </div>
+                <div>
+                  <label for="edit-dob" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Ngày sinh</label>
+                  <input type="date" id="edit-dob" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                </div>
+              </div>
+              <div class="flex items-center gap-3 pt-2">
+                <button type="submit" class="editorial-btn-primary px-5 py-2.5 font-mono text-xs uppercase font-semibold">Lưu thay đổi</button>
+                <button type="button" id="cancel-edit-btn" class="editorial-btn-outline px-5 py-2.5 font-mono text-xs uppercase font-semibold">Hủy</button>
+              </div>
+            </form>
           </div>
-          
-          <div class="text-center py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
-            <i data-lucide="shopping-basket" class="h-12 w-12 text-gray-300 mx-auto mb-3"></i>
-            <p class="text-gray-500">Chưa có đơn hàng nào</p>
-            <a href="menu.html" class="inline-block mt-3 text-primary-600 font-medium hover:underline">Đặt món ngay</a>
+
+          <div class="bg-paper-card border border-ink/20 rounded-[2px] p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-ink/15">
+              <h3 class="font-display font-bold text-xl text-ink">Đơn hàng gần đây</h3>
+              <button type="button" id="view-all-orders-btn" class="editorial-link font-mono text-xs uppercase text-primary-600 font-semibold">Xem tất cả</button>
+            </div>
+            <div id="recent-orders-preview"></div>
           </div>
-        </div>
+        </section>
+
+        <!-- Tab 2: Full Order History -->
+        <section id="tab-orders" class="profile-tab-panel hidden bg-paper-card border border-ink/20 rounded-[2px] p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-ink/15">
+            <h3 class="font-display font-bold text-2xl text-ink">Lịch sử đơn hàng</h3>
+            <a href="menu.html" class="editorial-link font-mono text-xs uppercase text-primary-600 font-semibold">Đặt món mới</a>
+          </div>
+          <div id="all-orders-list" class="space-y-4"></div>
+        </section>
+
+        <!-- Tab 3: Address Book -->
+        <section id="tab-address" class="profile-tab-panel hidden bg-paper-card border border-ink/20 rounded-[2px] p-6 sm:p-7 space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-ink/15">
+            <h3 class="font-display font-bold text-2xl text-ink">Sổ địa chỉ giao hàng</h3>
+            <button type="button" id="toggle-add-address-btn" class="editorial-btn-primary px-4 py-2 font-mono text-xs uppercase font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+              Thêm địa chỉ
+            </button>
+          </div>
+
+          <form id="add-address-form" class="hidden bg-paper-alt border border-ink/20 rounded-[2px] p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="addr-label" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Nhãn địa chỉ</label>
+                <input type="text" id="addr-label" placeholder="Nhà riêng, Văn phòng..." required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
+              </div>
+              <div>
+                <label for="addr-phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Số điện thoại</label>
+                <input type="tel" id="addr-phone" placeholder="0901234567" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
+              </div>
+            </div>
+            <div>
+              <label for="addr-detail" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Địa chỉ chi tiết</label>
+              <input type="text" id="addr-detail" placeholder="Số nhà, đường, phường/xã, quận/huyện, thành phố" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-ink-soft cursor-pointer">
+                <input type="checkbox" id="addr-default" class="w-4 h-4 accent-[#C8232C] rounded-[2px]">
+                <span>Đặt làm địa chỉ mặc định</span>
+              </label>
+              <div class="flex gap-2">
+                <button type="button" id="cancel-address-btn" class="editorial-btn-outline px-4 py-2 font-mono text-xs uppercase">Hủy</button>
+                <button type="submit" class="editorial-btn-primary px-4 py-2 font-mono text-xs uppercase font-semibold">Lưu địa chỉ</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="address-list" class="space-y-3"></div>
+        </section>
       </div>
     </div>
   </main>
 
-  <!-- Footer (Copied from index.html) -->
-  <footer class="bg-gray-950 text-white border-t-4 border-primary-600 relative mt-auto">
-    <div class="container mx-auto px-4 py-8 relative z-10">
-      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
-        <p class="text-gray-500">
-          © 2026 Món Ngon Express. Made by <span class="text-white font-medium">MNE Teams</span>.
-        </p>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
+    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
+      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</h4>
+      <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
+    </div>
+    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
+
+  <!-- Broadsheet Ink Footer -->
+  <footer class="bg-ink text-paper border-t-2 border-primary-600 mt-auto">
+    <div class="container mx-auto px-4 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
+        <p>© 2026 Món Ngon Express. Thiết kế bởi <span class="text-paper font-semibold">tanbaycu</span>.</p>
+        <div class="flex items-center gap-4">
+          <img src="images/ui/visa.svg" class="h-4 opacity-75" alt="Visa">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-75" alt="Mastercard">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-75" alt="PayPal">
+        </div>
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
   <script src="auth.js"></script>
   <script>
-    lucide.createIcons();
-
     document.addEventListener('DOMContentLoaded', () => {
-      const user = Auth.getCurrentUser();
-      
-      if (user) {
-        // Sidebar
-        const avatarSidebar = document.querySelector('.w-24.h-24 img');
-        if(avatarSidebar) avatarSidebar.src = user.avatar;
-        
-        const nameSidebar = document.querySelector('.bg-white.rounded-2xl.shadow-sm.p-6.h-fit .text-center h2');
-        if(nameSidebar) nameSidebar.textContent = user.name;
-        
-        // Main Content
-        const infoItems = document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.gap-6 div p.font-medium');
-        if (infoItems.length >= 4) {
-          infoItems[0].textContent = user.name; // Name
-          infoItems[1].textContent = user.phone || 'Chưa cập nhật'; // Phone
-          infoItems[2].textContent = user.email; // Email
-          infoItems[3].textContent = user.dob || 'Chưa cập nhật'; // DOB
+      const ADDRESS_KEY = 'mne_addresses';
+
+      function getOrders() {
+        let history = [];
+        try {
+          history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+        } catch {
+          history = [];
         }
-      } else {
-        // Redirect to login if not logged in (optional, but good UX)
-        // window.location.href = 'login.html';
+        if (history.length === 0) {
+          try {
+            const last = JSON.parse(localStorage.getItem('lastOrder'));
+            if (last) history = [last];
+          } catch {}
+        }
+        return history;
       }
+
+      function renderOrderCard(order) {
+        const dateStr = order.date
+          ? new Date(order.date).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })
+          : 'Vừa đặt';
+        const itemsSummary = (order.items || [])
+          .map(i => `${i.quantity || 1}x ${i.name}`)
+          .join(', ');
+
+        return `
+          <div class="border border-ink/20 hover:border-ink bg-paper rounded-[2px] p-4 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono font-bold text-ink">#${order.id}</span>
+                <span class="editorial-kicker text-[9px] px-2 py-0.5 bg-accent-100 text-accent-800 border border-accent-700/20 rounded-[2px]">Đang chuẩn bị</span>
+              </div>
+              <span class="font-mono text-xs text-ink-muted">${dateStr}</span>
+            </div>
+            <p class="text-sm text-ink-soft line-clamp-2 mb-3">${itemsSummary || 'Đơn hàng Món Ngon Express'}</p>
+            <div class="flex items-center justify-between pt-2.5 border-t border-ink/10 text-xs font-mono">
+              <span class="text-ink-muted">${order.deliveryMethod === 'pickup' ? 'Tự đến lấy' : 'Giao tận nơi'}</span>
+              <span class="font-bold text-base text-primary-600 tabular-nums">${window.formatCurrency(order.total || 0)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderOrders() {
+        const orders = getOrders();
+        const previewEl = document.getElementById('recent-orders-preview');
+        const allListEl = document.getElementById('all-orders-list');
+
+        const emptyHtml = `
+          <div class="text-center py-8 bg-paper rounded-[2px] border border-dashed border-ink/25">
+            <i data-lucide="shopping-basket" class="h-10 w-10 text-ink-subtle mx-auto mb-2"></i>
+            <p class="text-sm text-ink-muted">Chưa có đơn hàng nào</p>
+            <a href="menu.html" class="editorial-link inline-block mt-2 font-mono text-xs uppercase text-primary-600 font-semibold">Đặt món ngay →</a>
+          </div>
+        `;
+
+        if (orders.length === 0) {
+          previewEl.innerHTML = emptyHtml;
+          allListEl.innerHTML = emptyHtml;
+        } else {
+          previewEl.innerHTML = `<div class="space-y-3">${orders.slice(0, 2).map(renderOrderCard).join('')}</div>`;
+          allListEl.innerHTML = orders.map(renderOrderCard).join('');
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function loadAddresses() {
+        try {
+          return JSON.parse(localStorage.getItem(ADDRESS_KEY)) || [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveAddresses(list) {
+        localStorage.setItem(ADDRESS_KEY, JSON.stringify(list));
+      }
+
+      function renderAddresses() {
+        const listEl = document.getElementById('address-list');
+        const addresses = loadAddresses();
+
+        if (addresses.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-8 bg-paper rounded-[2px] border border-dashed border-ink/25">
+              <i data-lucide="map-pin" class="h-9 w-9 text-ink-subtle mx-auto mb-2"></i>
+              <p class="text-ink-muted text-sm">Bạn chưa lưu địa chỉ nào. Hãy thêm địa chỉ để đặt món nhanh hơn.</p>
+            </div>
+          `;
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        listEl.innerHTML = addresses.map((addr, idx) => `
+          <div class="border ${addr.isDefault ? 'border-primary-600 bg-primary-50/40' : 'border-ink/20 bg-paper'} rounded-[2px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-display font-bold text-ink">${addr.label}</span>
+                ${addr.isDefault ? '<span class="editorial-kicker text-[9px] bg-primary-600 text-paper px-2 py-0.5 rounded-[2px]">Mặc định</span>' : ''}
+              </div>
+              <p class="text-sm text-ink-soft">${addr.detail}</p>
+              <p class="font-mono text-xs text-ink-muted mt-1">SĐT: ${addr.phone}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 font-mono text-xs">
+              ${!addr.isDefault ? `<button type="button" data-default-idx="${idx}" class="text-primary-600 hover:underline px-2 py-1 font-semibold">Đặt mặc định</button>` : ''}
+              <button type="button" data-delete-idx="${idx}" class="text-primary-700 hover:bg-primary-100 px-2.5 py-1.5 rounded-[2px] transition-colors">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-default-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-default-idx'));
+            const next = loadAddresses().map((a, i) => ({ ...a, isDefault: i === idx }));
+            saveAddresses(next);
+            renderAddresses();
+            window.showToast('Đã cập nhật', 'Đã đổi địa chỉ giao hàng mặc định.', 'check', 'success');
+          });
+        });
+
+        listEl.querySelectorAll('[data-delete-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-delete-idx'));
+            const next = loadAddresses().filter((_, i) => i !== idx);
+            saveAddresses(next);
+            renderAddresses();
+            window.showToast('Đã xóa địa chỉ', 'Địa chỉ đã được xóa khỏi sổ địa chỉ.', 'trash-2', 'info');
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function switchProfileTab(tabName) {
+        document.querySelectorAll('.profile-tab-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById(`tab-${tabName}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+          const isActive = btn.getAttribute('data-profile-tab') === tabName;
+          btn.classList.toggle('bg-ink', isActive);
+          btn.classList.toggle('border-ink', isActive);
+          btn.classList.toggle('text-paper', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-ink-soft', !isActive);
+          btn.classList.toggle('hover:bg-paper-alt', !isActive);
+        });
+      }
+
+      document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchProfileTab(btn.getAttribute('data-profile-tab')));
+      });
+
+      document.getElementById('view-all-orders-btn').addEventListener('click', () => switchProfileTab('orders'));
+
+      function populateUser() {
+        const user = Auth.getCurrentUser();
+        const guestBanner = document.getElementById('guest-banner');
+        const logoutBtn = document.getElementById('logout-btn');
+        const editBtn = document.getElementById('edit-profile-btn');
+
+        if (user) {
+          guestBanner.classList.add('hidden');
+          logoutBtn.classList.remove('hidden');
+          editBtn.classList.remove('hidden');
+
+          document.getElementById('sidebar-avatar').src = user.avatar;
+          document.getElementById('sidebar-name').textContent = user.name;
+          document.getElementById('sidebar-tier').textContent = 'Thành viên Món Ngon Express';
+
+          document.getElementById('profile-display-name').textContent = user.name;
+          document.getElementById('profile-display-phone').textContent = user.phone || 'Chưa cập nhật';
+          document.getElementById('profile-display-email').textContent = user.email;
+          document.getElementById('profile-display-dob').textContent = user.dob || 'Chưa cập nhật';
+
+          document.getElementById('edit-name').value = user.name || '';
+          document.getElementById('edit-phone').value = user.phone || '';
+          document.getElementById('edit-email').value = user.email || '';
+          document.getElementById('edit-dob').value = user.dob || '';
+        } else {
+          guestBanner.classList.remove('hidden');
+          logoutBtn.classList.add('hidden');
+          editBtn.classList.add('hidden');
+
+          document.getElementById('sidebar-name').textContent = 'Khách vãng lai';
+          document.getElementById('sidebar-tier').textContent = 'Chưa đăng nhập';
+          document.getElementById('profile-display-name').textContent = 'Chưa đăng nhập';
+          document.getElementById('profile-display-phone').textContent = 'Chưa cập nhật';
+          document.getElementById('profile-display-email').textContent = 'Chưa cập nhật';
+          document.getElementById('profile-display-dob').textContent = 'Chưa cập nhật';
+        }
+      }
+
+      document.getElementById('edit-profile-btn').addEventListener('click', () => {
+        document.getElementById('profile-view').classList.add('hidden');
+        document.getElementById('profile-edit-form').classList.remove('hidden');
+      });
+
+      document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+        document.getElementById('profile-edit-form').classList.add('hidden');
+        document.getElementById('profile-view').classList.remove('hidden');
+      });
+
+      document.getElementById('profile-edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = Auth.updateProfile({
+          name: document.getElementById('edit-name').value,
+          phone: document.getElementById('edit-phone').value,
+          dob: document.getElementById('edit-dob').value,
+        });
+
+        if (res.success) {
+          populateUser();
+          document.getElementById('profile-edit-form').classList.add('hidden');
+          document.getElementById('profile-view').classList.remove('hidden');
+          window.showToast('Đã lưu hồ sơ', res.message, 'check', 'success');
+        } else {
+          window.showToast('Không thể lưu', res.message, 'alert-circle', 'error');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => Auth.logout());
+
+      const addAddrForm = document.getElementById('add-address-form');
+      document.getElementById('toggle-add-address-btn').addEventListener('click', () => addAddrForm.classList.toggle('hidden'));
+      document.getElementById('cancel-address-btn').addEventListener('click', () => {
+        addAddrForm.classList.add('hidden');
+        addAddrForm.reset();
+      });
+      addAddrForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const label = document.getElementById('addr-label').value.trim();
+        const phone = document.getElementById('addr-phone').value.trim();
+        const detail = document.getElementById('addr-detail').value.trim();
+        const isDefault = document.getElementById('addr-default').checked;
+
+        let list = loadAddresses();
+        if (isDefault || list.length === 0) {
+          list = list.map(a => ({ ...a, isDefault: false }));
+        }
+        list.push({ label, phone, detail, isDefault: isDefault || list.length === 0 });
+        saveAddresses(list);
+
+        addAddrForm.reset();
+        addAddrForm.classList.add('hidden');
+        renderAddresses();
+        window.showToast('Đã thêm địa chỉ', 'Địa chỉ mới đã được lưu vào sổ địa chỉ.', 'map-pin', 'success');
+      });
+
+      populateUser();
+      renderOrders();
+      renderAddresses();
+      window.initSafeImages(document);
     });
   </script>
 </body>

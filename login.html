@@ -4,156 +4,154 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Đăng nhập - Món Ngon Express</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Đăng nhập tài khoản Món Ngon Express để đặt món nhanh, theo dõi đơn hàng và nhận nhiều ưu đãi hấp dẫn.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Đăng nhập - Món Ngon Express">
+  <meta property="og:description" content="Đăng nhập tài khoản Món Ngon Express để đặt món nhanh và quản lý đơn hàng của bạn.">
+  <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <meta property="og:locale" content="vi_VN">
 
-  <!-- Lucide Icons -->
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Config similar to index.html -->
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              50: '#fff0f0', 100: '#ffe1e1', 200: '#ffc7c7', 300: '#ffa0a0', 400: '#ff7878',
-              500: '#ff5252', 600: '#ff3838', 700: '#ff1f1f', 800: '#e60000', 900: '#c00000', 950: '#7a0000',
-            },
-          },
-          boxShadow: {
-            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-          },
-          animation: {
-            'fade-in': 'fadeIn 0.5s ease-in-out',
-            'slide-up': 'slideUp 0.5s ease-in-out',
-          },
-          keyframes: {
-            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
-            slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
-  
-  <!-- Decorative background elements -->
-  <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-    <div class="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] bg-primary-100 rounded-full blur-3xl opacity-40"></div>
-    <div class="absolute -bottom-[20%] -left-[10%] w-[600px] h-[600px] bg-blue-100 rounded-full blur-3xl opacity-40"></div>
-  </div>
+<body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex flex-col justify-between p-4 py-8 sm:p-8 overflow-x-hidden overflow-y-auto">
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-soft p-8 md:p-10 animate-slide-up relative z-10">
-    <div class="text-center mb-8">
-      <a href="index.html" class="inline-flex items-center gap-2 font-bold text-2xl group mb-6">
-        <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
-          <i data-lucide="utensils" class="h-5 w-5"></i>
+  <!-- Asymmetric Editorial Split Gate (42/58 Cols Desktop, Scrollable Stacked Mobile) -->
+  <main id="main-content" class="w-full max-w-5xl mx-auto my-auto border border-ink bg-paper-card shadow-ink-offset grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+    <!-- Left 5 Cols: Dark Ink Photographic Folio -->
+    <div class="lg:col-span-5 bg-ink text-paper p-7 sm:p-9 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-ink">
+      <div class="space-y-6">
+        <a href="index.html" class="inline-flex items-center gap-2.5 group">
+          <span class="w-9 h-9 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+          </span>
+          <span class="font-display font-bold text-xl text-paper">Món <span class="italic text-primary-400">Ngon</span> Express</span>
+        </a>
+
+        <div class="border border-paper/25 p-1.5 bg-paper/5">
+          <img src="images/banners/hero-banner.jpg" alt="Ẩm thực Món Ngon Express" class="w-full h-40 lg:h-52 object-cover">
         </div>
-        <span class="text-primary-600">Món</span>
-        <span class="text-gray-800">Ngon</span>
-      </a>
-      <h1 class="text-2xl font-bold text-gray-900 mb-2">Chào mừng trở lại!</h1>
-      <p class="text-gray-500 text-sm">Vui lòng đăng nhập để tiếp tục</p>
+
+        <blockquote class="font-display italic text-lg sm:text-xl text-paper/90 leading-snug">
+          “Đăng nhập để lưu khẩu vị riêng, áp mã ưu đãi thành viên và đặt lại món quen chỉ với một chạm.”
+        </blockquote>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-paper/15 font-mono text-[11px] text-paper/65 flex items-center justify-between">
+        <span>MÓN NGON PRESS</span>
+        <span>HỖ TRỢ 1900 123 456</span>
+      </div>
     </div>
 
-    <form id="login-form" class="space-y-6">
-      <div id="error-message" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg flex items-center gap-2">
-        <i data-lucide="alert-circle" class="w-4 h-4"></i>
-        <span></span>
+    <!-- Right 7 Cols: Sharp Rice-Paper Login Form -->
+    <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 bg-paper-card flex flex-col justify-center">
+      <div class="mb-7 pb-5 border-b border-ink/15">
+        <p class="editorial-kicker text-primary-600 mb-1.5">Thành viên · Đăng nhập</p>
+        <h1 class="font-display font-bold text-3xl text-ink mb-1">Chào mừng trở lại!</h1>
+        <p class="text-sm text-ink-muted">Nhập email và mật khẩu để tiếp tục đặt món.</p>
       </div>
 
-      <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <i data-lucide="mail" class="h-5 w-5 text-gray-400"></i>
+      <form id="login-form" class="space-y-5">
+        <div id="error-message" class="hidden bg-primary-50 border border-primary-600/30 text-primary-700 text-xs font-medium p-3 rounded-[2px] flex items-center gap-2" role="alert">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span></span>
+        </div>
+
+        <div id="info-message" class="hidden bg-secondary-50 border border-secondary-600/30 text-secondary-900 text-xs p-3 rounded-[2px] flex items-start gap-2" role="status">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-secondary-700"></i>
+          <span></span>
+        </div>
+
+        <div>
+          <label for="email" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Email</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="mail" class="h-4 w-4 text-ink-subtle"></i>
+            </div>
+            <input type="email" id="email" name="email" required
+              class="block w-full pl-10 pr-3.5 py-3 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
+              placeholder="nhaptenban@example.com">
           </div>
-          <input type="email" id="email" name="email" required 
-            class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors text-sm" 
-            placeholder="nhaptenban@example.com">
         </div>
-      </div>
 
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <label for="password" class="block text-sm font-medium text-gray-700">Mật khẩu</label>
-          <a href="#" class="text-xs font-medium text-primary-600 hover:text-primary-500">Quên mật khẩu?</a>
-        </div>
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <i data-lucide="lock" class="h-5 w-5 text-gray-400"></i>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="password" class="block editorial-kicker text-[10px] text-ink-muted">Mật khẩu</label>
+            <button type="button" id="forgot-password-btn" class="font-mono text-[11px] font-medium text-primary-600 hover:underline">
+              Quên mật khẩu?
+            </button>
           </div>
-          <input type="password" id="password" name="password" required 
-            class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors text-sm" 
-            placeholder="••••••••">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="lock" class="h-4 w-4 text-ink-subtle"></i>
+            </div>
+            <input type="password" id="password" name="password" required
+              class="block w-full pl-10 pr-3.5 py-3 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
+              placeholder="••••••••">
+          </div>
         </div>
+
+        <button type="submit" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold">
+          Đăng nhập
+        </button>
+      </form>
+
+      <div class="mt-7 pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <p class="text-ink-muted">
+          Chưa có tài khoản?
+          <a href="register.html" class="editorial-link font-semibold text-primary-600 ml-1">Đăng ký ngay</a>
+        </p>
+        <a href="index.html" class="editorial-link font-mono text-xs uppercase text-ink-muted hover:text-ink">← Trang chủ</a>
       </div>
-
-      <button type="submit" 
-        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0">
-        Đăng nhập
-      </button>
-    </form>
-
-    <div class="mt-8 text-center">
-      <p class="text-sm text-gray-600">
-        Bạn chưa có tài khoản? 
-        <a href="register.html" class="font-medium text-primary-600 hover:text-primary-500 transition-colors">Đăng ký ngay</a>
-      </p>
     </div>
-  </div>
+  </main>
 
-  <div class="mt-8 text-center text-xs text-gray-500 animate-fade-in" style="animation-delay: 0.2s;">
-    © 2026 Món Ngon Express by tanbaycu
-  </div>
+  <footer class="mt-6 text-center font-mono text-xs text-ink-muted">
+    © 2026 Món Ngon Express. Thiết kế bởi <span class="font-semibold text-ink">tanbaycu</span>.
+  </footer>
 
-  <!-- Scripts -->
   <script src="auth.js"></script>
   <script>
-    // Initialize Icons
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 
-    // Handle Login
-    document.getElementById('login-form').addEventListener('submit', function(e) {
+    if (Auth.isLoggedIn()) {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('forgot-password-btn').addEventListener('click', function () {
+      const infoDiv = document.getElementById('info-message');
+      const errorDiv = document.getElementById('error-message');
+      errorDiv.classList.add('hidden');
+      infoDiv.querySelector('span').textContent =
+        'Dữ liệu tài khoản demo được lưu trên trình duyệt của bạn. Nếu quên mật khẩu, bạn có thể đăng ký tài khoản mới hoặc liên hệ hotline 1900 123 456.';
+      infoDiv.classList.remove('hidden');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
       const errorDiv = document.getElementById('error-message');
-      
+      const infoDiv = document.getElementById('info-message');
+      infoDiv.classList.add('hidden');
+
       const result = Auth.login(email, password);
-      
       if (result.success) {
-        // Show success animation or redirect immediately
         window.location.href = 'index.html';
       } else {
         errorDiv.querySelector('span').textContent = result.message;
         errorDiv.classList.remove('hidden');
-        errorDiv.classList.add('animate-bounce-in'); // simple shake effect could be added
       }
     });
-
-    // Check if already logged in
-    if (Auth.isLoggedIn()) {
-      window.location.href = 'index.html';
-    }
   </script>
 </body>
 </html>
-

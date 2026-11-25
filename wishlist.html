@@ -2,302 +2,330 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>Món yêu thích - Món Ngon Express</title>
-  
-  <link rel="stylesheet" href="skeleton.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <meta name="description" content="Danh sách các món ăn và sản phẩm yêu thích bạn đã lưu tại Món Ngon Express.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Món yêu thích - Món Ngon Express">
+  <meta property="og:description" content="Xem lại các món ăn ngon bạn đã lưu và đặt hàng nhanh chóng.">
+  <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <meta property="og:locale" content="vi_VN">
 
-  <!-- Reusing Header (Simplified) -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
-    <div class="container mx-auto px-4 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 font-bold text-2xl">
-        <div class="w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full">
-           <i data-lucide="utensils" class="h-5 w-5"></i>
-        </div>
-        <span class="text-primary-600">Món</span><span>Ngon</span>
-      </a>
-      <div class="flex items-center gap-4">
-        <!-- Gift Button -->
-        <button id="gift-toggle" class="relative group p-2 bg-red-50 rounded-full hover:bg-red-100 transition-colors" onclick="toggleGiftModal()">
-             <i data-lucide="gift" class="h-6 w-6 text-red-500"></i>
-             <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
-             <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="skeleton.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+</head>
+<body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Top Dateline Bar -->
+  <div class="bg-ink text-paper text-[11px] font-mono tracking-[0.14em] uppercase border-b border-ink-soft">
+    <div class="container mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 truncate">
+        <span class="inline-block w-1.5 h-1.5 bg-primary-600 shrink-0"></span>
+        <span>BỘ SƯU TẬP YÊU THÍCH · MÓN ĐÃ LƯU</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 text-paper/80 shrink-0">
+        <span>Chạm để xem chi tiết &amp; đặt nhanh</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead Header -->
+  <header class="sticky top-0 z-50 w-full bg-paper/95 backdrop-blur-sm border-b border-ink/15 transition-colors duration-300">
+    <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-[2px] border border-ink/20 hover:border-ink hover:bg-paper-alt transition-colors" aria-label="Mở menu">
+          <i data-lucide="menu" class="h-5 w-5 text-ink"></i>
+          <span class="sr-only">Mở menu</span>
         </button>
 
-        <a href="menu.html" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors">
-            <i data-lucide="arrow-left" class="h-5 w-5"></i>
-            <span>Tiếp tục xem món</span>
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 flex items-center justify-center bg-ink text-paper rounded-[2px] border border-ink group-hover:bg-primary-600 group-hover:border-primary-600 transition-colors">
+            <i data-lucide="utensils" class="h-5 w-5"></i>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-2xl tracking-tight text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
+            <span class="editorial-kicker text-[9px] text-ink-muted mt-0.5">Saved Dishes</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
+        <a href="index.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Trang chủ</a>
+        <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Thực đơn</a>
+        <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Cửa hàng</a>
+        <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Giới thiệu</a>
+        <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Liên hệ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" id="gift-toggle" class="relative p-2.5 rounded-[2px] border border-primary-600/30 bg-primary-50 hover:bg-primary-600 text-primary-600 hover:text-white transition-colors" aria-label="Xem mã ưu đãi">
+          <i data-lucide="gift" class="h-5 w-5"></i>
+          <span class="absolute -top-1 -right-1 h-2.5 w-2.5 bg-primary-600 border border-paper rounded-[1px]"></span>
+        </button>
+
+        <a href="cart.html" class="relative p-2.5 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink hover:bg-ink hover:text-paper text-ink transition-colors" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+          <span id="cart-count" class="hidden absolute -top-2 -right-2 min-w-[20px] h-5 px-1 flex items-center justify-center text-[11px] font-mono font-bold text-paper bg-primary-600 border border-paper rounded-[2px]">0</span>
+        </a>
+
+        <a href="menu.html" class="hidden sm:inline-flex items-center gap-2 editorial-btn-outline px-4 py-2 font-mono text-xs uppercase tracking-wider font-medium">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          Thực đơn
         </a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold mb-8 flex items-center gap-3">
-      <i data-lucide="heart" class="h-8 w-8 text-primary-500 fill-primary-500"></i>
-      Món yêu thích của bạn
-    </h1>
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs hidden" aria-hidden="true">
+    <div class="fixed inset-y-0 left-0 w-[300px] bg-paper border-r border-ink shadow-editorial-lg transform transition-transform duration-300 -translate-x-full flex flex-col" id="mobile-menu-container">
+      <div class="flex justify-between items-center p-5 border-b border-ink/15 shrink-0">
+        <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl">
+          <span class="w-8 h-8 flex items-center justify-center bg-ink text-paper rounded-[2px]"><i data-lucide="utensils" class="h-4 w-4"></i></span>
+          <span class="text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
+        </a>
+        <button type="button" id="close-mobile-menu" class="p-2 rounded-[2px] border border-ink/15 hover:bg-paper-alt transition-colors" aria-label="Đóng menu">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto" data-lenis-prevent>
+        <nav class="flex flex-col p-4 divide-y divide-ink/10">
+          <a href="index.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="home" class="h-4 w-4"></i> Trang chủ</a>
+          <a href="menu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="utensils" class="h-4 w-4"></i> Thực đơn</a>
+          <a href="shop.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="store" class="h-4 w-4"></i> Cửa hàng</a>
+          <a href="gioithieu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="info" class="h-4 w-4"></i> Giới thiệu</a>
+          <a href="lienhe.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4"></i> Liên hệ</a>
+        </nav>
+      </div>
+    </div>
+  </div>
 
-    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Wishlist items will be rendered here -->
+  <main id="main-content" class="flex-1 container mx-auto px-4 lg:px-8 py-10 lg:py-14">
+    <div class="pb-6 mb-10 border-b border-ink/20">
+      <p class="editorial-kicker text-primary-600 mb-2">Bộ sưu tập riêng</p>
+      <h1 class="font-display font-bold type-h1 text-ink flex items-center gap-3">
+        Món yêu thích của bạn
+      </h1>
     </div>
 
-    <div id="empty-wishlist" class="hidden flex flex-col items-center justify-center py-20 text-center">
-      <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 text-gray-400">
-        <i data-lucide="heart-off" class="h-12 w-12"></i>
+    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+    <div id="empty-wishlist" class="hidden flex flex-col items-center justify-center py-20 px-6 text-center bg-paper-card border border-ink/20 rounded-[2px] max-w-xl mx-auto">
+      <div class="w-20 h-20 bg-paper-alt border border-ink/20 rounded-[2px] flex items-center justify-center mb-6 text-ink-muted">
+        <i data-lucide="heart-off" class="h-10 w-10"></i>
       </div>
-      <h2 class="text-xl font-bold text-gray-800 mb-2">Chưa có món yêu thích nào</h2>
-      <p class="text-gray-500 mb-6 max-w-sm">Hãy thả tim các món ăn bạn thích để lưu lại vào đây nhé!</p>
-      <a href="menu.html" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+      <h2 class="font-display font-bold text-2xl text-ink mb-2">Chưa có món yêu thích nào</h2>
+      <p class="text-ink-muted text-sm mb-6 max-w-sm leading-relaxed">Hãy thả tim các món ăn bạn thích từ thực đơn để lưu lại đặt nhanh cho những lần sau.</p>
+      <a href="menu.html" class="editorial-btn-primary px-6 py-3 font-mono text-xs uppercase tracking-wider font-semibold">
         Khám phá thực đơn
       </a>
     </div>
   </main>
 
-  <script src="auth.js"></script>
-  <script src="products.js"></script>
-  <script src="init-lucide.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-       const wishlistGrid = document.getElementById('wishlist-grid');
-       const emptyWishlist = document.getElementById('empty-wishlist');
-       
-       // Get wishlist IDs
-       const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-       
-       if(wishlist.length === 0) {
-         wishlistGrid.classList.add('hidden');
-         emptyWishlist.classList.remove('hidden');
-         return;
-       }
-       
-       // Filter products
-       // products object is flat with ID keys { 'id': { ... } }
-       // but wait, the id is the key. The product object inside might not have 'id' property if it wasn't added explicitly.
-       // Let's ensure product object gets the id.
-       const favoriteProducts = wishlist.map(id => {
-           const p = products[id];
-           if(p) return { id, ...p }; // Add ID to object
-           return null;
-       }).filter(p => p !== null);
-       
-       if(favoriteProducts.length === 0) {
-          // IDs exist but products not found (maybe renamed)
-          localStorage.removeItem('wishlist'); // clean up
-          wishlistGrid.classList.add('hidden');
-          emptyWishlist.classList.remove('hidden');
-          return;
-       }
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
+    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
+      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</h4>
+      <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
+    </div>
+    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
 
-       // Render
-       favoriteProducts.forEach(product => {
-          const card = document.createElement('div');
-          card.className = 'bg-white rounded-2xl shadow-soft overflow-hidden group hover:shadow-hover transition-all duration-300 transform hover:-translate-y-1';
-          card.innerHTML = `
-              <div class="relative h-48 overflow-hidden skeleton image-wrapper">
-                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 img-loading" onload="this.classList.replace('img-loading', 'img-loaded'); this.parentElement.classList.remove('skeleton');">
-                <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-sm text-primary-500 hover:scale-110 transition-all duration-200 remove-btn" data-id="${product.id}" title="Bỏ thích">
-                  <i data-lucide="x" class="h-4 w-4"></i>
-                </button>
-              </div>
-              <div class="p-5">
-                <div class="flex justify-between items-start mb-2">
-                   <h3 class="font-bold text-gray-800 text-lg line-clamp-1 group-hover:text-primary-600 transition-colors">
-                     <a href="product.html?id=${product.id}">${product.name}</a>
-                   </h3>
-                </div>
-                <div class="flex justify-between items-center mt-4">
-                   <span class="text-primary-600 font-bold text-lg">${product.price.toLocaleString()}₫</span>
-                   <button class="w-10 h-10 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all add-cart-btn" data-id="${product.id}">
-                     <i data-lucide="shopping-bag" class="h-5 w-5"></i>
-                   </button>
-                </div>
-              </div>
-          `;
-          wishlistGrid.appendChild(card);
-       });
-       
-       lucide.createIcons();
-
-       // Handle Remove
-       document.querySelectorAll('.remove-btn').forEach(btn => {
-           btn.addEventListener('click', (e) => {
-               const id = btn.getAttribute('data-id');
-               const newWishlist = wishlist.filter(itemId => itemId !== id);
-               localStorage.setItem('wishlist', JSON.stringify(newWishlist));
-               window.location.reload(); // Simple reload to update view
-           });
-       });
-       
-       // Handle Quick Add (Simplified)
-       document.querySelectorAll('.add-cart-btn').forEach(btn => {
-           btn.addEventListener('click', () => {
-               // Redirect to product page for now as we need options
-               const id = btn.getAttribute('data-id');
-               window.location.href = `product.html?id=${id}`;
-           });
-       });
-
-    });
-  </script>
-  <!-- Ultimate Gift Modal (Premium Landscape) -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 transition-all duration-500">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500" onclick="toggleGiftModal()"></div>
-    
-    <!-- Modal Content -->
-    <div class="relative w-[95vw] max-w-3xl bg-white rounded-3xl shadow-2xl transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row border border-white/20">
-      
-      <!-- Close Button -->
-      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-30 p-2 bg-white/50 hover:bg-white rounded-full transition-all backdrop-blur-sm" onclick="toggleGiftModal()">
-        <i data-lucide="x" class="h-6 w-6"></i>
-      </button>
-      
-      <!-- Left: Image & Atmosphere -->
-      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden group">
-        <!-- Main Image -->
-        <img src="https://i.pinimg.com/736x/bc/7a/c1/bc7ac1958ab65fe4059a3fcc2c2e9493.jpg" alt="Special Gift" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        
-        <!-- Bottom Text -->
-        <div class="absolute bottom-6 left-6 text-white z-10">
-          <p class="text-sm font-medium opacity-90 tracking-wide uppercase mb-1">Dành riêng cho bạn</p>
-          <p class="text-2xl font-bold leading-tight">Món ngon<br>Mỗi ngày</p>
+  <!-- Broadsheet Ink Footer -->
+  <footer class="bg-ink text-paper border-t-2 border-primary-600 mt-auto">
+    <div class="container mx-auto px-4 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-8 border-b border-paper/15 mb-8">
+        <div class="space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
+              <i data-lucide="utensils" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <span class="font-display text-xl font-bold text-paper">Món <span class="italic text-primary-400">Ngon</span></span>
+              <span class="block editorial-kicker text-[9px] text-paper/60">Express Food</span>
+            </div>
+          </a>
+          <p class="text-paper/70 text-sm leading-relaxed">Trải nghiệm ẩm thực Việt Nam nóng hổi giao nhanh tận nhà.</p>
+        </div>
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-4">Thực đơn</h3>
+          <ul class="space-y-2.5 text-sm text-paper/75">
+            <li><a href="menu.html?category=com" class="hover:text-paper">Cơm &amp; Cơm tấm</a></li>
+            <li><a href="menu.html?category=pho" class="hover:text-paper">Phở &amp; Bún</a></li>
+            <li><a href="menu.html?category=banh-mi" class="hover:text-paper">Bánh mì</a></li>
+            <li><a href="menu.html?category=do-uong" class="hover:text-paper">Đồ uống</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-4">Khám phá</h3>
+          <ul class="space-y-2.5 text-sm text-paper/75">
+            <li><a href="gioithieu.html" class="hover:text-paper">Về chúng tôi</a></li>
+            <li><a href="shop.html" class="hover:text-paper">Cửa hàng</a></li>
+            <li><a href="lienhe.html" class="hover:text-paper">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-4">Kết nối</h3>
+          <form class="relative js-newsletter-form" novalidate>
+            <input type="email" aria-label="Email đăng ký nhận tin" placeholder="Email của bạn..." required class="w-full px-3.5 py-2.5 bg-paper/5 border border-paper/20 rounded-[2px] text-paper placeholder-paper/45 text-sm">
+            <button type="submit" class="absolute right-1 top-1 bottom-1 bg-primary-600 text-paper px-3.5 rounded-[2px] font-mono text-xs uppercase font-semibold">Gửi</button>
+          </form>
         </div>
       </div>
 
-      <!-- Right: Content -->
-      <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col justify-center text-left relative bg-white">
-        <!-- Decorative Floating Marks -->
-        <div class="absolute -top-6 -right-6 text-red-500/10 text-8xl font-black rotate-12 select-none pointer-events-none">!</div>
-        <div class="absolute bottom-4 left-4 text-orange-400/10 text-8xl font-black -rotate-12 select-none pointer-events-none">?</div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
+        <p>© 2026 Món Ngon Express. Thiết kế bởi <span class="text-paper font-semibold">tanbaycu</span>.</p>
+        <div class="flex items-center gap-4">
+          <img src="images/ui/visa.svg" class="h-4 opacity-75" alt="Visa">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-75" alt="Mastercard">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-75" alt="PayPal">
+        </div>
+      </div>
+    </div>
+  </footer>
 
-        <div class="mb-8 relative z-10">
-           <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-wider mb-4 border border-red-100 uppercase">
-             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-             Ưu đãi độc quyền
-           </span>
-           <h4 class="font-bold text-gray-900 text-3xl mb-3 leading-tight">Quà gặp mặt xịn xò!</h4>
-           <p class="text-gray-500 font-medium leading-relaxed">Nhận ngay ưu đãi <span class="text-red-600 font-bold">giảm 43%</span> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
+  <!-- Editorial Gift Modal -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
+    <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
+    <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
+      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
+        <img src="images/banners/hero-banner.jpg" alt="Quà tặng đặc biệt" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 text-paper z-10">
+          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Dành riêng cho bạn</p>
+          <p class="font-display font-bold text-2xl leading-tight">Món ngon<br>Mỗi ngày</p>
         </div>
-        
-        <!-- Coupon Box -->
-        <div id="coupon-box" class="relative flex items-stretch border-2 border-dashed border-red-200 rounded-xl overflow-hidden bg-red-50/30 mb-8 group/coupon hover:border-red-500 transition-all duration-300 cursor-pointer" onclick="copyCode('12A4')">
-           <div class="flex-1 p-4 flex flex-col justify-center transition-colors">
-              <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mã giảm giá</span>
-              <span class="text-3xl font-black text-red-600 font-mono tracking-wide group-hover/coupon:scale-105 transition-transform origin-left">12A4</span>
-           </div>
-           <div class="bg-white border-l-2 border-dashed border-red-200 flex flex-col items-center justify-center px-6 transition-colors group-hover/coupon:bg-red-50 group-hover/coupon:border-red-500">
-              <i data-lucide="copy" class="h-6 w-6 text-gray-400 group-hover/coupon:text-red-500 transition-all duration-300"></i>
-              <span class="text-[10px] text-gray-400 font-bold mt-1 group-hover/coupon:text-red-500 uppercase transition-colors">Copy</span>
-           </div>
-           
-           <!-- Success Overlay (Slide Up) -->
-           <div id="copy-success" class="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white transform translate-y-full transition-transform duration-300 z-20">
-              <div class="flex items-center gap-2">
-                <div class="bg-white/20 p-1 rounded-full"><i data-lucide="check" class="h-6 w-6"></i></div>
-                <span class="font-bold text-lg">Đã lưu mã!</span>
-              </div>
-           </div>
+      </div>
+      <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
+        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng đầu tiên.</p>
+        <div id="coupon-box" role="button" tabindex="0" aria-label="Sao chép mã giảm giá 12A4" class="relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 cursor-pointer">
+          <div class="flex-1 p-4 flex flex-col justify-center">
+            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">Mã giảm giá</span>
+            <span class="text-3xl font-black text-primary-600 font-mono tracking-wider">12A4</span>
+          </div>
+          <div class="bg-paper-card border-l-2 border-dashed border-ink/25 flex flex-col items-center justify-center px-6">
+            <i data-lucide="copy" class="h-5 w-5"></i>
+            <span class="font-mono text-[10px] font-bold mt-1 uppercase">Copy</span>
+          </div>
+          <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20">
+            <span class="font-mono font-bold text-sm uppercase tracking-wider">Đã lưu mã!</span>
+          </div>
         </div>
-        
-        <a href="menu.html" class="relative overflow-hidden w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 text-lg group/btn" onclick="toggleGiftModal()">
-          <span class="relative z-10">Dùng ngay kẻo lỡ</span>
-          <i data-lucide="arrow-right" class="relative z-10 h-5 w-5 group-hover/btn:translate-x-1 transition-transform"></i>
-          <!-- Button Glow Effect -->
-          <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-red-600 to-red-700 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+        <a href="menu.html" class="js-gift-close editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
+          <span>Dùng ngay kẻo lỡ</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
       </div>
     </div>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="products.js"></script>
+  <script src="shop-products.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
   <script>
-    // Initialize Lenis Smooth Scroll
-    const lenis = new Lenis({
-       duration: 1.2,
-       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-       direction: 'vertical',
-       gestureDirection: 'vertical',
-       smooth: true,
-       mouseMultiplier: 1,
-       smoothTouch: false,
-       touchMultiplier: 2,
-    });
+    document.addEventListener('DOMContentLoaded', () => {
+      const wishlistGrid = document.getElementById('wishlist-grid');
+      const emptyWishlist = document.getElementById('empty-wishlist');
+      const allCatalog = { ...(window.products || {}), ...(window.shopProducts || {}) };
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Initialize Lucide icons
-    lucide.createIcons();
-    
-    // Modal Functions
-    function toggleGiftModal() {
-        const modal = document.getElementById('gift-tooltip');
-        if(!modal) return;
-        
-        if (modal.classList.contains('invisible')) {
-            // Open
-            modal.classList.remove('invisible', 'opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-95');
-            modal.querySelector('.transform').classList.add('scale-100');
-        } else {
-            // Close
-            modal.classList.add('opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-100');
-            modal.querySelector('.transform').classList.add('scale-95');
-            setTimeout(() => {
-            modal.classList.add('invisible');
-            }, 300);
-        }
-    }
-
-    function copyCode(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(() => showCopySuccess(text), (err) => fallbackCopy(text));
-        } else {
-            fallbackCopy(text);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        document.body.appendChild(textArea);
-        textArea.select();
+      function renderWishlist() {
+        let wishlist = [];
         try {
-            document.execCommand('copy');
-            showCopySuccess(text);
-        } catch (err) {
-            console.error('Fallback: Oops, unable to copy', err);
+          wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        } catch {
+          wishlist = [];
         }
-        document.body.removeChild(textArea);
-    }
 
-    function showCopySuccess(text) {
-        const successOverlay = document.getElementById('copy-success');
-        
-        if(successOverlay) {
-            successOverlay.style.transform = 'translateY(0)';
-            setTimeout(() => {
-                successOverlay.style.transform = 'translateY(100%)';
-            }, 2000);
+        const favoriteProducts = wishlist
+          .map(id => (allCatalog[id] ? { id, ...allCatalog[id] } : null))
+          .filter(Boolean);
+
+        if (favoriteProducts.length === 0) {
+          wishlistGrid.innerHTML = '';
+          wishlistGrid.classList.add('hidden');
+          emptyWishlist.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+          return;
         }
-    }
+
+        wishlistGrid.classList.remove('hidden');
+        emptyWishlist.classList.add('hidden');
+        wishlistGrid.innerHTML = '';
+
+        favoriteProducts.forEach(product => {
+          const card = document.createElement('article');
+          card.className = 'bg-paper-card border border-ink/20 hover:border-ink rounded-[2px] overflow-hidden group hover:shadow-ink-offset-sm transition-all duration-300 flex flex-col';
+          card.innerHTML = `
+            <div class="relative h-48 overflow-hidden skeleton image-wrapper border-b border-ink/10">
+              <a href="product.html?id=${product.id}" class="block w-full h-full">
+                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 img-loading">
+              </a>
+              <button type="button" class="absolute top-3 right-3 w-8 h-8 bg-paper-card border border-ink/25 rounded-[2px] text-ink hover:text-primary-600 hover:border-ink flex items-center justify-center transition-colors remove-btn" data-id="${product.id}" title="Bỏ thích" aria-label="Xóa ${product.name} khỏi yêu thích">
+                <i data-lucide="x" class="h-4 w-4"></i>
+              </button>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <h3 class="font-display font-bold text-lg text-ink line-clamp-1 group-hover:text-primary-600 transition-colors">
+                <a href="product.html?id=${product.id}">${product.name}</a>
+              </h3>
+              <div class="flex justify-between items-center mt-4 pt-3 border-t border-ink/10">
+                <span class="font-mono font-bold text-primary-600 tabular-nums">${window.formatCurrency(product.price)}</span>
+                <button type="button" class="editorial-btn-ink p-2 add-cart-btn" data-id="${product.id}" aria-label="Xem và đặt ${product.name}">
+                  <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          wishlistGrid.appendChild(card);
+        });
+
+        window.initSafeImages(wishlistGrid);
+        if (window.lucide) lucide.createIcons();
+
+        wishlistGrid.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const updated = wishlist.filter(itemId => itemId !== id);
+            localStorage.setItem('wishlist', JSON.stringify(updated));
+            renderWishlist();
+            window.showToast('Đã xóa khỏi yêu thích', 'Món ăn đã được gỡ khỏi danh sách yêu thích.', 'heart-off', 'info');
+          });
+        });
+
+        wishlistGrid.querySelectorAll('.add-cart-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            window.location.href = `product.html?id=${id}`;
+          });
+        });
+      }
+
+      renderWishlist();
+    });
   </script>
 </body>
 </html>
-

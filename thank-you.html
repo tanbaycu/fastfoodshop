@@ -2,502 +2,342 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Cảm ơn & Hóa đơn - Món Ngon Express</title>
+  <title>Cảm ơn &amp; Hóa đơn - Món Ngon Express</title>
+  <meta name="description" content="Xem hóa đơn điện tử và trạng thái chuẩn bị đơn hàng của bạn tại Món Ngon Express.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Đặt hàng thành công - Món Ngon Express">
+  <meta property="og:description" content="Hóa đơn điện tử và theo dõi trạng thái đơn hàng Món Ngon Express.">
+  <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+
   <style>
-    body {
-      background-image: url('https://i.postimg.cc/sX6xnD0T/image.png');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
     .receipt-paper {
-      background: white;
+      background: #FFFDFA;
       position: relative;
-      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+      border: 1px solid #181412;
+      box-shadow: 6px 6px 0 0 #181412;
     }
     .receipt-paper::after {
       content: "";
       position: absolute;
-      bottom: -10px;
+      bottom: -9px;
       left: 0;
       width: 100%;
-      height: 20px;
-      background: radial-gradient(circle, transparent 70%, white 70%);
-      background-size: 20px 20px;
-      background-position: 0 -10px;
-    }
-    .receipt-font {
-      font-family: 'Space Mono', monospace;
+      height: 16px;
+      background: radial-gradient(circle, transparent 62%, #FFFDFA 64%);
+      background-size: 16px 16px;
+      background-position: 0 -8px;
     }
     .barcode {
-      background-image: linear-gradient(to right, black 0%, black 5%, transparent 5%, transparent 10%, black 10%, black 20%, transparent 20%, transparent 22%, black 22%, black 30%, transparent 30%, transparent 32%, black 32%, black 40%, transparent 40%, transparent 45%, black 45%, black 50%, transparent 50%, transparent 55%, black 55%, black 65%, transparent 65%, transparent 68%, black 68%, black 80%, transparent 80%, transparent 85%, black 85%, black 90%, transparent 90%, transparent 95%, black 95%, black 100%);
-      height: 40px;
+      background-image: linear-gradient(to right, #181412 0%, #181412 5%, transparent 5%, transparent 10%, #181412 10%, #181412 20%, transparent 20%, transparent 22%, #181412 22%, #181412 30%, transparent 30%, transparent 32%, #181412 32%, #181412 40%, transparent 40%, transparent 45%, #181412 45%, #181412 50%, transparent 50%, transparent 55%, #181412 55%, #181412 65%, transparent 65%, transparent 68%, #181412 68%, #181412 80%, transparent 80%, transparent 85%, #181412 85%, #181412 90%, transparent 90%, transparent 95%, #181412 95%, #181412 100%);
+      height: 36px;
       width: 100%;
     }
     @keyframes print-slide {
-      0% { transform: translateY(-100%); opacity: 0; }
+      0% { transform: translateY(-28px); opacity: 0; }
       100% { transform: translateY(0); opacity: 1; }
     }
     .animate-print {
-      animation: print-slide 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .step-active .step-circle {
-      background-color: #ff5252;
-      border-color: #ff5252;
-      color: white;
-    }
-    .step-completed .step-circle {
-      background-color: #10b981;
-      border-color: #10b981;
-      color: white;
-    }
-    .step-completed .step-line {
-      background-color: #10b981;
+      animation: print-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex items-center justify-center p-4 py-12 overflow-x-hidden">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-0"></div>
-
-  <div class="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-    
-    <!-- Left: Receipt Section -->
-    <div class="receipt-paper p-6 md:p-8 rounded-t-xl animate-print transform origin-top">
-      <!-- Receipt Header -->
-      <div class="text-center border-b-2 border-dashed border-gray-300 pb-6 mb-6">
-        <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
-          <i data-lucide="utensils" class="h-8 w-8"></i>
+  <main id="main-content" class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <!-- Left 6 Cols: Crisp Culinary Paper Receipt -->
+    <div class="lg:col-span-6 receipt-paper p-6 sm:p-8 animate-print">
+      <div class="text-center border-b-2 border-dashed border-ink/25 pb-6 mb-6">
+        <div class="w-12 h-12 bg-primary-600 text-paper rounded-[2px] flex items-center justify-center mx-auto mb-3 border border-ink">
+          <i data-lucide="utensils" class="h-6 w-6"></i>
         </div>
-        <h2 class="text-2xl font-bold uppercase tracking-widest text-gray-800">Món Ngon Express</h2>
-        <p class="text-gray-500 text-sm mt-1">Hóa đơn thanh toán điện tử</p>
-        <div class="mt-4 text-sm text-gray-600 receipt-font flex justify-between">
+        <h2 class="font-display font-bold text-2xl tracking-wide text-ink">Món Ngon Express</h2>
+        <p class="editorial-kicker text-[10px] text-ink-muted mt-1">Hóa đơn thanh toán điện tử</p>
+        <div class="mt-4 text-xs font-mono text-ink-muted flex justify-between">
           <span id="receipt-date">--/--/----</span>
           <span id="receipt-time">--:--</span>
         </div>
       </div>
 
-      <!-- Order Details -->
-      <div class="receipt-font text-sm space-y-3 mb-6" id="receipt-items">
-        <!-- Items will be injected here -->
-      </div>
+      <div class="font-mono text-sm space-y-3 mb-6" id="receipt-items"></div>
 
-      <!-- Totals -->
-      <div class="border-t-2 border-dashed border-gray-300 pt-4 space-y-2 receipt-font">
-        <div class="flex justify-between text-gray-600">
+      <div class="border-t-2 border-dashed border-ink/25 pt-4 space-y-2 font-mono text-sm">
+        <div class="flex justify-between text-ink-muted">
           <span>Tạm tính</span>
           <span id="receipt-subtotal">0₫</span>
         </div>
-        <div class="flex justify-between text-gray-600">
+        <div class="flex justify-between text-ink-muted">
           <span>Phí giao hàng</span>
           <span id="receipt-shipping">0₫</span>
         </div>
-        <div class="flex justify-between text-green-600 hidden" id="receipt-discount-row">
-          <span>Giảm giá <span id="receipt-voucher-code" class="text-xs border border-green-500 rounded px-1"></span></span>
+        <div class="flex justify-between text-accent-700 hidden" id="receipt-discount-row">
+          <span>Giảm giá <span id="receipt-voucher-code" class="text-xs border border-accent-700 px-1.5 rounded-[2px]"></span></span>
           <span id="receipt-discount">-0₫</span>
         </div>
-        <div class="flex justify-between text-xl font-bold text-gray-900 pt-2 border-t border-gray-200 mt-2">
+        <div class="flex justify-between text-xl font-bold text-ink pt-3 border-t border-ink/20 mt-2">
           <span>TỔNG CỘNG</span>
-          <span id="receipt-total">0₫</span>
+          <span id="receipt-total" class="text-primary-600">0₫</span>
         </div>
       </div>
 
-      <!-- Footer -->
-      <div class="mt-8 text-center space-y-4">
-        <div class="barcode opacity-60"></div>
-        <p class="text-xs text-gray-400 font-mono" id="order-id-display">ID: #DH-------</p>
-        <p class="text-sm font-medium text-gray-500 italic">"Cảm ơn quý khách đã ủng hộ!"</p>
+      <div class="mt-8 text-center space-y-3">
+        <div class="barcode opacity-75"></div>
+        <p class="text-xs text-ink-muted font-mono" id="order-id-display">ID: #DH-------</p>
+        <p class="font-display italic text-sm text-ink-soft">“Cảm ơn quý khách đã thưởng thức cùng Món Ngon Express!”</p>
       </div>
     </div>
 
-    <!-- Right: Status & Actions -->
-    <div class="space-y-6 animate-fade-in" style="animation-delay: 0.5s;">
-      
-      <!-- Status Card -->
-      <div class="bg-white rounded-2xl shadow-xl p-6 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 via-yellow-400 to-primary-500 animate-shimmer"></div>
-        
-        <div class="flex items-center gap-4 mb-6">
-          <div class="p-3 bg-green-100 rounded-full text-green-600">
-            <i data-lucide="check-circle-2" class="h-8 w-8"></i>
+    <!-- Right 6 Cols: Live Kitchen Dispatch Card + Actions -->
+    <div class="lg:col-span-6 space-y-6">
+      <div class="bg-ink text-paper border border-ink shadow-crimson-offset p-6 sm:p-8">
+        <div class="flex items-center gap-4 pb-6 border-b border-paper/15 mb-6">
+          <div class="w-12 h-12 bg-accent-700 text-paper rounded-[2px] flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="h-6 w-6"></i>
           </div>
           <div>
-            <h1 class="text-2xl font-bold text-gray-800">Đặt hàng thành công!</h1>
-            <p class="text-gray-500">Đơn hàng <span class="font-bold text-gray-900" id="status-order-id">#---</span> đang được xử lý.</p>
+            <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Xác nhận thành công</p>
+            <h1 class="font-display font-bold text-3xl text-paper">Đặt hàng thành công!</h1>
+            <p class="text-sm text-paper/75 mt-1">Đơn hàng <span class="font-mono font-bold text-paper" id="status-order-id">#---</span> đang được chế biến.</p>
           </div>
         </div>
 
-        <!-- Progress Tracker -->
-        <div class="relative pl-4 border-l-2 border-gray-100 space-y-8 my-8">
-          <!-- Step 1 -->
-          <div class="relative pl-6 step-completed">
-            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white step-circle bg-green-500 shadow-sm flex items-center justify-center">
-              <i data-lucide="check" class="w-3 h-3 text-white"></i>
-            </div>
-            <h4 class="font-bold text-gray-800">Đã đặt hàng</h4>
-            <span class="text-xs text-gray-400" id="time-placed">--:--</span>
-          </div>
-          
-          <!-- Step 2 -->
-          <div class="relative pl-6 step-active">
-            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white step-circle bg-primary-500 shadow-sm ring-4 ring-primary-100"></div>
-            <h4 class="font-bold text-primary-600">Nhà hàng đang chuẩn bị</h4>
-            <p class="text-sm text-gray-500">Bếp trưởng đang nấu món ăn của bạn...</p>
+        <div class="relative pl-5 border-l border-paper/20 space-y-7 my-6">
+          <div class="relative">
+            <span class="w-3.5 h-3.5 bg-accent-500 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
+            <h4 class="font-semibold text-sm text-paper">Đã tiếp nhận đơn hàng</h4>
+            <span class="font-mono text-xs text-paper/60" id="time-placed">--:--</span>
           </div>
 
-          <!-- Step 3 -->
-          <div class="relative pl-6 opacity-60">
-            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 border-2 border-white"></div>
-            <h4 class="font-bold text-gray-500">Đang giao hàng</h4>
-            <p class="text-sm text-gray-400">Dự kiến giao trong 30 phút</p>
+          <div class="relative">
+            <span class="w-3.5 h-3.5 bg-primary-500 border-2 border-paper rounded-[1px] absolute -left-[27px] top-1"></span>
+            <h4 class="font-semibold text-sm text-secondary-300">Gian bếp đang chế biến</h4>
+            <p class="text-xs text-paper/70 mt-0.5">Đầu bếp đang chuẩn bị phần ăn nóng hổi cho bạn.</p>
+          </div>
+
+          <div class="relative opacity-65">
+            <span class="w-3.5 h-3.5 bg-paper/30 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
+            <h4 class="font-semibold text-sm text-paper" id="delivery-step-title">Đang giao hàng</h4>
+            <p class="text-xs text-paper/70 mt-0.5" id="delivery-step-desc">Dự kiến giao trong 30 phút</p>
           </div>
         </div>
 
-        <!-- Suggestion -->
-        <div class="bg-primary-50 rounded-xl p-4 flex items-center gap-4 border border-primary-100">
-           <img src="https://i.imgur.com/GBLCoF4.png" alt="Dessert" class="w-12 h-12 object-cover rounded-full">
-           <div>
-             <h4 class="font-bold text-gray-800 text-sm">Thêm tráng miệng?</h4>
-             <p class="text-xs text-gray-600">Giảm 10% cho bánh flan khi đặt ngay.</p>
-           </div>
-           <button class="ml-auto bg-primary-600 text-white p-2 rounded-lg hover:bg-primary-700">
-             <i data-lucide="plus" class="h-4 w-4"></i>
-           </button>
+        <!-- Dessert Upsell Card -->
+        <div id="dessert-suggestion" class="bg-paper text-ink border border-paper rounded-[2px] p-4 flex items-center gap-4">
+          <img src="images/desserts/banh-flan-1.jpg" alt="Bánh Flan Caramen" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
+          <div>
+            <h4 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h4>
+            <p class="text-xs text-ink-muted">Bánh Flan Caramen – Ngọt thanh tan nhẹ.</p>
+          </div>
+          <a href="menu.html?highlight=banh-flan" class="ml-auto editorial-btn-primary p-2" aria-label="Xem món tráng miệng">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+          </a>
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="grid grid-cols-2 gap-4">
-        <a href="index.html" class="col-span-1 bg-white hover:bg-gray-50 text-gray-700 font-medium py-4 rounded-xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
-          <i data-lucide="home" class="h-6 w-6 text-gray-400"></i>
+        <a href="index.html" class="editorial-btn-outline bg-paper-card py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="home" class="h-4 w-4"></i>
           Trang chủ
         </a>
-        <a href="menu.html" class="col-span-1 bg-primary-600 hover:bg-primary-700 text-white font-medium py-4 rounded-xl shadow-lg shadow-primary-500/30 transition-transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
-          <i data-lucide="shopping-bag" class="h-6 w-6"></i>
+        <a href="menu.html" class="editorial-btn-primary py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="shopping-bag" class="h-4 w-4"></i>
           Tiếp tục đặt
         </a>
       </div>
 
+      <p class="text-center font-mono text-ink-muted text-xs pt-2">
+        © 2026 Món Ngon Express. Thiết kế bởi <span class="font-semibold text-ink">tanbaycu</span>.
+      </p>
     </div>
-  </div>
+  </main>
 
-  <script src="auth.js"></script>
-  <script src="init-lucide.js"></script>
-  <script>
-    // Format Currency
-    function formatCurrency(amount) {
-      return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
-    }
-
-    // Load Order Data
-    const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
-    
-    if (lastOrder) {
-      // 1. Fill Receipt Info
-      const date = new Date(lastOrder.date);
-      document.getElementById('receipt-date').textContent = date.toLocaleDateString('vi-VN');
-      document.getElementById('receipt-time').textContent = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('order-id-display').textContent = 'ID: #' + lastOrder.id;
-      document.getElementById('status-order-id').textContent = '#' + lastOrder.id;
-      document.getElementById('time-placed').textContent = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-
-      // 2. Render Items
-      const itemsContainer = document.getElementById('receipt-items');
-      itemsContainer.innerHTML = '';
-      
-      lastOrder.items.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'flex justify-between items-start';
-        div.innerHTML = `
-          <div class="flex-1 pr-2">
-            <span class="font-bold">${item.quantity}x</span> 
-            <span>${item.name}</span>
-            ${item.extras && item.extras.length > 0 ? `<div class="text-xs text-gray-500 pl-4">+ ${item.extras.map(e => typeof e === 'object' ? e.name : e).join(', ')}</div>` : ''}
-          </div>
-          <span class="font-mono">${formatCurrency(item.totalPrice)}</span>
-        `;
-        itemsContainer.appendChild(div);
-      });
-
-      // 3. Calc Totals
-      // Re-calculate subtotal for display just to be sure, or use logic from order if saved
-      // Assuming lastOrder.items has price info correct
-      const subtotal = lastOrder.items.reduce((sum, item) => sum + item.totalPrice, 0);
-      const discount = lastOrder.discount || 0;
-      const delivery = (lastOrder.total - subtotal + discount) > 1000 ? 15000 : 0; // Reverse engineer delivery fee or save it in object
-      
-      // Let's use simple logic: Subtotal is sum of items. Shipping is Total - (Subtotal - Discount).
-      // Wait, let's just use what we have in lastOrder if we stored it properly. 
-      // In checkout logic earlier, we stored total, discount. We can deduce shipping.
-      
-      document.getElementById('receipt-subtotal').textContent = formatCurrency(subtotal);
-      
-      const shippingFee = (lastOrder.method === 'pickup') ? 0 : 15000;
-      document.getElementById('receipt-shipping').textContent = formatCurrency(shippingFee);
-
-      if(discount > 0) {
-        document.getElementById('receipt-discount-row').classList.remove('hidden');
-        document.getElementById('receipt-discount').textContent = '-' + formatCurrency(discount);
-        document.getElementById('receipt-voucher-code').textContent = lastOrder.voucher || 'VOUCHER';
-      }
-
-      document.getElementById('receipt-total').textContent = formatCurrency(lastOrder.total);
-
-    } else {
-        // Redirect if no order matches
-        // window.location.href = 'index.html'; 
-        // For demo purposes, we will mock data if missing
-        document.getElementById('receipt-items').innerHTML = '<div class="text-center text-gray-400 italic">Dữ liệu demo</div>';
-    }
-
-    // Dynamic Dessert Suggestion
-    const dessertIds = ['banh-flan', 'che-khuc-bach']; // Requires products.js to be loaded and have these keys
-    // Since we don't have direct access to 'products' variable from products.js inside this block unless we ensure products.js is loaded.
-    // Let's assume products.js is loaded (it is included in menu.html, but checking thank-you.html headers...)
-    // thank-you.html DOES NOT include products.js in the head currently based on previous view.
-    // I will stick to hardcoded nice suggestions or simple logic if products not available.
-    // BUT! I can inject the suggestion logic using the data I just added.
-    
-    // Actually, let's just create a quick lookup here for the suggestion to be fast and fail-safe
-    const desserts = [
-        {
-            id: 'banh-flan',
-            name: 'Bánh Flan Caramen',
-            price: 18000,
-            image: 'https://i.pinimg.com/736x/24/1d/18/241d18408c0ef965c792415174092bba.jpg',
-            desc: 'Giảm 10% khi đặt ngay.'
-        },
-        {
-            id: 'che-khuc-bach',
-            name: 'Chè Khúc Bạch',
-            price: 35000,
-            image: 'https://i.pinimg.com/736x/87/b9/e2/87b9e28945892576269145890731057e.jpg',
-            desc: 'Mát lạnh giải nhiệt ngày hè.'
-        }
-    ];
-    
-    const randomDessert = desserts[Math.floor(Math.random() * desserts.length)];
-    
-    const suggestionBox = document.querySelector('.bg-primary-50.rounded-xl.p-4.flex');
-    if (suggestionBox) {
-        suggestionBox.innerHTML = `
-           <img src="${randomDessert.image}" alt="${randomDessert.name}" class="w-12 h-12 object-cover rounded-full border border-white shadow-sm">
-           <div>
-             <h4 class="font-bold text-gray-800 text-sm">Tráng miệng không?</h4>
-             <p class="text-xs text-gray-600">${randomDessert.name} - ${randomDessert.desc}</p>
-           </div>
-           <button onclick="window.location.href='menu.html?highlight=${randomDessert.id}'" class="ml-auto bg-primary-600 text-white p-2 rounded-lg hover:bg-primary-700 shadow-lg shadow-primary-500/30 transition-transform active:scale-95">
-             <i data-lucide="plus" class="h-4 w-4"></i>
-           </button>
-        `;
-        lucide.createIcons(); // Re-init icons for the new button
-    }
-
-    // Fire Confetti
-    window.addEventListener('load', () => {
-      lucide.createIcons();
-      
-      // Cannon from left
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { x: 0.1, y: 0.8 },
-        colors: ['#ff5252', '#ffd700', '#22c55e']
-      });
-
-      // Cannon from right
-      setTimeout(() => {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { x: 0.9, y: 0.8 },
-          colors: ['#3b82f6', '#a855f7', '#ec4899']
-        });
-      }, 200);
-
-      // Rain from top
-      setTimeout(() => {
-        confetti({
-          particleCount: 200,
-          spread: 100,
-          origin: { y: 0 },
-          gravity: 1.2,
-          scalar: 0.8
-        });
-      }, 1000);
-    });
-  </script>
   <!-- Fixed Floating Gift Button -->
   <div class="fixed bottom-6 left-6 z-50">
-    <button id="gift-toggle" class="relative group p-3 bg-white rounded-full shadow-lg shadow-red-200 border border-red-50 hover:scale-110 transition-transform duration-300 animate-bounce-slow" onclick="toggleGiftModal()">
-      <div class="absolute inset-0 bg-red-500 rounded-full opacity-0 group-hover:opacity-10 transition-opacity"></div>
-      <i data-lucide="gift" class="h-6 w-6 text-red-500 relative z-10"></i>
-      <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
-      <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
+    <button type="button" id="gift-toggle" class="p-3 bg-paper-card border border-ink rounded-[2px] shadow-ink-offset-sm hover:bg-primary-600 hover:text-paper text-primary-600 transition-colors animate-bounce-slow" aria-label="Mở hộp quà ưu đãi">
+      <i data-lucide="gift" class="h-5 w-5"></i>
     </button>
   </div>
 
-  <!-- Ultimate Gift Modal (Premium Landscape) -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 transition-all duration-500">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500" onclick="toggleGiftModal()"></div>
-    
-    <!-- Modal Content -->
-    <div class="relative w-[95vw] max-w-3xl bg-white rounded-3xl shadow-2xl transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row border border-white/20">
-      
-      <!-- Close Button -->
-      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-30 p-2 bg-white/50 hover:bg-white rounded-full transition-all backdrop-blur-sm" onclick="toggleGiftModal()">
-        <i data-lucide="x" class="h-6 w-6"></i>
+  <!-- Editorial Gift Modal -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
+    <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
+    <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
+      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà ưu đãi">
+        <i data-lucide="x" class="h-5 w-5"></i>
       </button>
-      
-      <!-- Left: Image & Atmosphere -->
-      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden group">
-        <!-- Main Image -->
-        <img src="https://i.pinimg.com/736x/bc/7a/c1/bc7ac1958ab65fe4059a3fcc2c2e9493.jpg" alt="Special Gift" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        
-        <!-- Bottom Text -->
-        <div class="absolute bottom-6 left-6 text-white z-10">
-          <p class="text-sm font-medium opacity-90 tracking-wide uppercase mb-1">Dành riêng cho bạn</p>
-          <p class="text-2xl font-bold leading-tight">Món ngon<br>Mỗi ngày</p>
+      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
+        <img src="images/banners/hero-banner.jpg" alt="Quà tặng đặc biệt" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 text-paper z-10">
+          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Dành riêng cho bạn</p>
+          <p class="font-display font-bold text-2xl leading-tight">Món ngon<br>Mỗi ngày</p>
         </div>
       </div>
-
-      <!-- Right: Content -->
-      <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col justify-center text-left relative bg-white">
-        <!-- Decorative Floating Marks -->
-        <div class="absolute -top-6 -right-6 text-red-500/10 text-8xl font-black rotate-12 select-none pointer-events-none">!</div>
-        <div class="absolute bottom-4 left-4 text-orange-400/10 text-8xl font-black -rotate-12 select-none pointer-events-none">?</div>
-
-        <div class="mb-8 relative z-10">
-           <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-wider mb-4 border border-red-100 uppercase">
-             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-             Ưu đãi độc quyền
-           </span>
-           <h4 class="font-bold text-gray-900 text-3xl mb-3 leading-tight">Quà gặp mặt xịn xò!</h4>
-           <p class="text-gray-500 font-medium leading-relaxed">Nhận ngay ưu đãi <span class="text-red-600 font-bold">giảm 43%</span> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
-        </div>
-        
-        <!-- Coupon Box -->
-        <div id="coupon-box" class="relative flex items-stretch border-2 border-dashed border-red-200 rounded-xl overflow-hidden bg-red-50/30 mb-8 group/coupon hover:border-red-500 transition-all duration-300 cursor-pointer" onclick="copyCode('12A4')">
-           <div class="flex-1 p-4 flex flex-col justify-center transition-colors">
-              <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mã giảm giá</span>
-              <span class="text-3xl font-black text-red-600 font-mono tracking-wide group-hover/coupon:scale-105 transition-transform origin-left">12A4</span>
-           </div>
-           <div class="bg-white border-l-2 border-dashed border-red-200 flex flex-col items-center justify-center px-6 transition-colors group-hover/coupon:bg-red-50 group-hover/coupon:border-red-500">
-              <i data-lucide="copy" class="h-6 w-6 text-gray-400 group-hover/coupon:text-red-500 transition-all duration-300"></i>
-              <span class="text-[10px] text-gray-400 font-bold mt-1 group-hover/coupon:text-red-500 uppercase transition-colors">Copy</span>
-           </div>
-           
-           <!-- Success Overlay (Slide Up) -->
-           <div id="copy-success" class="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white transform translate-y-full transition-transform duration-300 z-20">
-              <div class="flex items-center gap-2">
-                <div class="bg-white/20 p-1 rounded-full"><i data-lucide="check" class="h-6 w-6"></i></div>
-                <span class="font-bold text-lg">Đã lưu mã!</span>
-              </div>
-           </div>
-        </div>
-        
-        <a href="menu.html" class="relative overflow-hidden w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 text-lg group/btn" onclick="toggleGiftModal()">
-          <span class="relative z-10">Dùng ngay kẻo lỡ</span>
-          <i data-lucide="arrow-right" class="relative z-10 h-5 w-5 group-hover/btn:translate-x-1 transition-transform"></i>
-          <!-- Button Glow Effect -->
-          <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-red-600 to-red-700 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+      <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
+        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng tiếp theo.</p>
+        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
+          <div class="flex-1 p-4 flex flex-col justify-center">
+            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">Mã giảm giá</span>
+            <span class="text-3xl font-black text-primary-600 font-mono tracking-wider">12A4</span>
+          </div>
+          <div class="bg-paper-card border-l-2 border-dashed border-ink/25 flex flex-col items-center justify-center px-6">
+            <i data-lucide="copy" class="h-5 w-5"></i>
+            <span class="font-mono text-[10px] font-bold mt-1 uppercase">Copy</span>
+          </div>
+          <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20">
+            <span class="font-mono font-bold text-sm uppercase tracking-wider">Đã lưu mã!</span>
+          </div>
+        </button>
+        <a href="menu.html" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
+          <span>Dùng ngay kẻo lỡ</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
       </div>
     </div>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
+    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
+      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</h4>
+      <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
+    </div>
+    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="products.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
   <script>
-    // Initialize Lenis Smooth Scroll
-    const lenis = new Lenis({
-       duration: 1.2,
-       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-       direction: 'vertical',
-       gestureDirection: 'vertical',
-       smooth: true,
-       mouseMultiplier: 1,
-       smoothTouch: false,
-       touchMultiplier: 2,
+    document.addEventListener('DOMContentLoaded', () => {
+      let lastOrder = null;
+      try {
+        lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+      } catch {}
+
+      if (lastOrder) {
+        const date = new Date(lastOrder.date || Date.now());
+        document.getElementById('receipt-date').textContent = date.toLocaleDateString('vi-VN');
+        document.getElementById('receipt-time').textContent = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('order-id-display').textContent = 'ID: #' + lastOrder.id;
+        document.getElementById('status-order-id').textContent = '#' + lastOrder.id;
+        document.getElementById('time-placed').textContent = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+        const itemsContainer = document.getElementById('receipt-items');
+        itemsContainer.innerHTML = '';
+
+        (lastOrder.items || []).forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'flex justify-between items-start';
+          div.innerHTML = `
+            <div class="flex-1 pr-2">
+              <span class="font-bold">${item.quantity}x</span>
+              <span>${item.name}</span>
+              ${item.extras && item.extras.length > 0 ? `<div class="text-xs text-ink-muted pl-4">+ ${item.extras.map(e => typeof e === 'object' ? e.name : e).join(', ')}</div>` : ''}
+            </div>
+            <span class="font-mono tabular-nums">${window.formatCurrency(item.totalPrice)}</span>
+          `;
+          itemsContainer.appendChild(div);
+        });
+
+        const subtotal = lastOrder.subtotal ?? (lastOrder.items || []).reduce((sum, item) => sum + (item.totalPrice || 0), 0);
+        const discount = lastOrder.discount || 0;
+        const shippingFee = lastOrder.shippingFee ?? (lastOrder.deliveryMethod === 'pickup' ? 0 : 15000);
+
+        document.getElementById('receipt-subtotal').textContent = window.formatCurrency(subtotal);
+        document.getElementById('receipt-shipping').textContent = window.formatCurrency(shippingFee);
+
+        if (lastOrder.deliveryMethod === 'pickup') {
+          document.getElementById('delivery-step-title').textContent = 'Sẵn sàng nhận tại quán';
+          document.getElementById('delivery-step-desc').textContent = 'Dự kiến hoàn thành trong 15-20 phút';
+        }
+
+        if (discount > 0) {
+          document.getElementById('receipt-discount-row').classList.remove('hidden');
+          document.getElementById('receipt-discount').textContent = '-' + window.formatCurrency(discount);
+          document.getElementById('receipt-voucher-code').textContent = lastOrder.voucher || 'VOUCHER';
+        }
+
+        document.getElementById('receipt-total').textContent = window.formatCurrency(lastOrder.total);
+      } else {
+        document.getElementById('receipt-items').innerHTML = '<div class="text-center text-ink-muted italic">Chưa có dữ liệu đơn hàng gần nhất</div>';
+      }
+
+      const desserts = [
+        {
+          id: 'banh-flan',
+          name: 'Bánh Flan Caramen',
+          image: 'images/desserts/banh-flan-1.jpg',
+          desc: 'Giảm 10% khi đặt ngay.'
+        },
+        {
+          id: 'che-khuc-bach',
+          name: 'Chè Khúc Bạch Hạnh Nhân',
+          image: 'images/desserts/che-khuc-bach-1.jpg',
+          desc: 'Mát lạnh giải nhiệt ngày hè.'
+        }
+      ];
+
+      const randomDessert = desserts[Math.floor(Math.random() * desserts.length)];
+      const suggestionBox = document.getElementById('dessert-suggestion');
+      if (suggestionBox) {
+        suggestionBox.innerHTML = `
+          <img src="${randomDessert.image}" alt="${randomDessert.name}" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
+          <div>
+            <h4 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h4>
+            <p class="text-xs text-ink-muted">${randomDessert.name} - ${randomDessert.desc}</p>
+          </div>
+          <a href="menu.html?highlight=${randomDessert.id}" class="ml-auto editorial-btn-primary p-2" aria-label="Xem ${randomDessert.name}">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+          </a>
+        `;
+        window.initSafeImages(suggestionBox);
+        if (window.lucide) lucide.createIcons();
+      }
     });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Initialize Lucide icons
-    lucide.createIcons();
-    
-    // Modal Functions
-    function toggleGiftModal() {
-        const modal = document.getElementById('gift-tooltip');
-        if(!modal) return;
-        
-        if (modal.classList.contains('invisible')) {
-            // Open
-            modal.classList.remove('invisible', 'opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-95');
-            modal.querySelector('.transform').classList.add('scale-100');
-        } else {
-            // Close
-            modal.classList.add('opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-100');
-            modal.querySelector('.transform').classList.add('scale-95');
-            setTimeout(() => {
-            modal.classList.add('invisible');
-            }, 300);
-        }
-    }
-
-    function copyCode(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(() => showCopySuccess(text), (err) => fallbackCopy(text));
-        } else {
-            fallbackCopy(text);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showCopySuccess(text);
-        } catch (err) {
-            console.error('Fallback: Oops, unable to copy', err);
-        }
-        document.body.removeChild(textArea);
-    }
-
-    function showCopySuccess(text) {
-        const successOverlay = document.getElementById('copy-success');
-        
-        if(successOverlay) {
-            successOverlay.style.transform = 'translateY(0)';
-            setTimeout(() => {
-                successOverlay.style.transform = 'translateY(100%)';
-            }, 2000);
-        }
-    }
+    window.addEventListener('load', () => {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 90,
+        spread: 70,
+        origin: { x: 0.15, y: 0.8 },
+        colors: ['#C8232C', '#B7791F', '#1E4D3B', '#181412']
+      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { x: 0.85, y: 0.8 },
+          colors: ['#C8232C', '#DFAA3A', '#1E4D3B']
+        });
+      }, 220);
+    });
   </script>
 </body>
 </html>
-

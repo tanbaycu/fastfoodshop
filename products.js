@@ -67,7 +67,7 @@ const products = {
     images: [
       "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop",
       "https://cdn.tgdd.vn/2021/04/CookProduct/1200-1200x676-3.jpg",
-      "https://monngonmoingay.com/wp-content/uploads/2015/08/ComGaXoiMo-600x362.jpg",
+      "images/com/com-ga-2.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Cơm gà xối mỡ</strong> - Một kiệt tác của nghệ thuật chiên giòn.</p>
@@ -104,8 +104,7 @@ const products = {
   "com-chien-hai-san": {
     name: "Cơm chiên hải sản",
     price: 65000,
-    image:
-      "https://i.pinimg.com/736x/8a/34/09/8a3409ae2165f1228225574041697274.jpg",
+    image: "images/com/com-chien-hai-san-1.jpg",
     category: "com",
     description: "Cơm chiên giòn hạt với tôm, mực, chả lụa và rau củ hạt lựu.",
     rating: 4.6,
@@ -113,9 +112,9 @@ const products = {
     tags: ["new"],
     dietary: ["seafood"],
     images: [
-      "https://i.pinimg.com/736x/8a/34/09/8a3409ae2165f1228225574041697274.jpg",
-      "https://example.com/placeholder1.jpg", // Placeholder for gallery
-      "https://example.com/placeholder2.jpg",
+      "images/com/com-chien-hai-san-1.jpg",
+      "images/com/com-chien-hai-san-2.jpg",
+      "images/com/com-chien-hai-san-3.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Cơm chiên hải sản</strong> - Mang hương vị tươi mát của đại dương vào trong từng bữa ăn.</p>
@@ -203,8 +202,7 @@ const products = {
   "hu-tieu-nam-vang": {
     name: "Hủ tiếu Nam Vang",
     price: 55000,
-    image:
-      "https://i.pinimg.com/736x/a0/0b/40/a00b4070a257850553755252815123d4.jpg",
+    image: "images/pho/hu-tieu-nam-vang-1.jpg",
     category: "pho",
     description:
       "Hủ tiếu dai dai, nước dùng ngọt xương, tôm tươi, thịt bằm, trứng cút và gan heo.",
@@ -231,9 +229,9 @@ const products = {
       "Cần tây, Hẹ, Chanh, Ớt",
     ],
     images: [
-      "https://i.pinimg.com/736x/a0/0b/40/a00b4070a257850553755252815123d4.jpg",
-      "https://example.com/placeholder3.jpg",
-      "https://example.com/placeholder4.jpg",
+      "images/pho/hu-tieu-nam-vang-1.jpg",
+      "images/pho/hu-tieu-nam-vang-2.jpg",
+      "images/pho/hu-tieu-nam-vang-3.jpg",
     ],
     options: {
       sizes: [
@@ -384,6 +382,7 @@ const products = {
     images: [
       "images/banh-mi/banh-mi-cha-ca-1.jpg",
       "images/banh-mi/banh-mi-cha-ca-2.jpg",
+      "images/banh-mi/banh-mi-cha-ca-3.jpg",
     ],
     options: {
       sizes: [
@@ -472,7 +471,11 @@ const products = {
       "Sốt Mayonnaise",
       "Tương cà",
     ],
-    images: ["https://i.postimg.cc/N0sXJ7TQ/image.png"],
+    images: [
+      "https://i.postimg.cc/N0sXJ7TQ/image.png",
+      "images/fastfood/burger-ga-2.jpg",
+      "images/fastfood/burger-ga-3.jpg",
+    ],
     options: {
       sizes: [
         { name: "Thường", price: 0 },
@@ -515,7 +518,11 @@ const products = {
       "Sốt cà chua Ý",
       "Ớt chuông, Hành tây",
     ],
-    images: ["https://i.postimg.cc/tgBxLZtW/image.png"],
+    images: [
+      "https://i.postimg.cc/tgBxLZtW/image.png",
+      "images/fastfood/pizza-hai-san-2.jpg",
+      "images/fastfood/pizza-hai-san-3.jpg",
+    ],
     options: {
       sizes: [
         { name: "Nhỏ (20cm)", price: 0 },
@@ -537,8 +544,7 @@ const products = {
   "ga-ran-sot-cay": {
     name: "Gà Rán Sốt Cay",
     price: 48000,
-    image:
-      "https://i.pinimg.com/736x/d6/3d/09/d63d09a73c0919177651817c76899477.jpg",
+    image: "images/fastfood/ga-ran-sot-cay-1.jpg",
     category: "mon-an-nhanh",
     description: "Gà rán giòn rụm phủ sốt cay nồng phong cách Hàn Quốc.",
     rating: 4.9,
@@ -561,7 +567,9 @@ const products = {
       "Mật ong",
     ],
     images: [
-      "https://i.pinimg.com/736x/d6/3d/09/d63d09a73c0919177651817c76899477.jpg",
+      "images/fastfood/ga-ran-sot-cay-1.jpg",
+      "images/fastfood/ga-ran-sot-cay-2.jpg",
+      "images/fastfood/ga-ran-sot-cay-3.jpg",
     ],
     options: {
       sizes: [
@@ -604,7 +612,11 @@ const products = {
       "Đường đen Hàn Quốc",
       "Trân châu Tapioca",
     ],
-    images: ["https://i.postimg.cc/6Qbcx5d2/image.png"],
+    images: [
+      "https://i.postimg.cc/6Qbcx5d2/image.png",
+      "images/drinks/tra-sua-2.jpg",
+      "images/drinks/tra-sua-3.jpg",
+    ],
     options: {
       sizes: [
         { name: "Size M", price: 0 },
@@ -653,7 +665,11 @@ const products = {
     reviewCount: 98,
     tags: ["bestseller", "traditional"],
     ingredients: ["Cà phê rang mộc", "Sữa đặc béo", "Đá viên tinh khiết"],
-    images: ["https://i.postimg.cc/63N33CVD/image.png"],
+    images: [
+      "https://i.postimg.cc/63N33CVD/image.png",
+      "images/drinks/ca-phe-sua-da-2.jpg",
+      "images/drinks/ca-phe-sua-da-3.jpg",
+    ],
     options: {
       sizes: [
         { name: "Size M", price: 0 },
@@ -680,8 +696,7 @@ const products = {
   "sinh-to-bo": {
     name: "Sinh tố bơ 034",
     price: 45000,
-    image:
-      "https://i.pinimg.com/736x/44/1a/05/441a0521cc54c9bad06680a65654d246.jpg",
+    image: "images/drinks/sinh-to-bo-1.jpg",
     category: "do-uong",
     description: "Bơ sáp 034 dẻo quánh, xay cùng sữa đặc và sữa tươi.",
     rating: 5,
@@ -689,13 +704,14 @@ const products = {
     tags: ["seasonal"],
     dietary: ["vegetarian"],
     images: [
-      "https://i.pinimg.com/736x/44/1a/05/441a0521cc54c9bad06680a65654d246.jpg",
+      "images/drinks/sinh-to-bo-1.jpg",
+      "images/drinks/sinh-to-bo-2.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Sinh tố bơ 034</strong> - "Nữ hoàng" của các loại sinh tố.</p>
       <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
         <li><strong>Chất lượng bơ:</strong> Sử dụng giống bơ 034 Đắk Lắk, cơm vàng, hạt lép, độ dẻo và béo vượt trội so với bơ thường.</li>
-        <li><strong>Công thức:</strong> Xay cùng sữa đặc Ông Thọ và sữa tươi vinamilk theo tỷ lệ vàng, tạo độ ngọt béo vừa phải.</li>
+        <li><strong>Công thức:</strong> Xay cùng sữa đặc Ông Thọ và sữa tươi Vinamilk theo tỷ lệ vàng, tạo độ ngọt béo vừa phải.</li>
         <li><strong>Kết cấu:</strong> Dẻo mịn như kem, không bị dăm đá.</li>
       </ul>
     `,
@@ -722,8 +738,7 @@ const products = {
   "banh-flan": {
     name: "Bánh Flan Caramen",
     price: 18000,
-    image:
-      "https://i.pinimg.com/736x/24/1d/18/241d18408c0ef965c792415174092bba.jpg",
+    image: "images/desserts/banh-flan-1.jpg",
     category: "trang-mieng",
     description:
       "Bánh flan mềm mịn, béo ngậy vị trứng sữa, đẫm sốt caramen đắng nhẹ thơm lừng.",
@@ -732,7 +747,8 @@ const products = {
     tags: ["bestseller", "dessert"],
     dietary: ["vegetarian"],
     images: [
-      "https://i.pinimg.com/736x/24/1d/18/241d18408c0ef965c792415174092bba.jpg",
+      "images/desserts/banh-flan-1.jpg",
+      "images/desserts/banh-flan-2.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Bánh Flan Caramen</strong> - Món tráng miệng quốc dân vạn người mê.</p>
@@ -764,8 +780,7 @@ const products = {
   "che-khuc-bach": {
     name: "Chè Khúc Bạch Hạnh Nhân",
     price: 35000,
-    image:
-      "https://i.pinimg.com/736x/87/b9/e2/87b9e28945892576269145890731057e.jpg",
+    image: "images/desserts/che-khuc-bach-1.jpg",
     category: "trang-mieng",
     description:
       "Khúc bạch phô mai dai béo, nhãn lồng giòn ngọt và hạnh nhân nướng thơm phức.",
@@ -774,7 +789,8 @@ const products = {
     tags: ["new", "dessert", "cooling"],
     dietary: ["vegetarian"],
     images: [
-      "https://i.pinimg.com/736x/87/b9/e2/87b9e28945892576269145890731057e.jpg",
+      "images/desserts/che-khuc-bach-1.jpg",
+      "images/desserts/che-khuc-bach-2.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Chè Khúc Bạch</strong> - Khúc biến tấu thanh mát giải nhiệt mùa hè.</p>
@@ -804,3 +820,5 @@ const products = {
     },
   },
 };
+
+window.products = products;

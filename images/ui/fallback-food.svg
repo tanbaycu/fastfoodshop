@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" role="img" aria-label="Món Ngon Express">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5F5"/>
+      <stop offset="1" stop-color="#FFE4E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="136" r="64" fill="#FFFFFF" stroke="#FFC7C7" stroke-width="4"/>
+  <circle cx="200" cy="136" r="48" fill="#FFF0F0"/>
+  <path d="M184 112V132C184 136 187 139 191 139V162M178 112V126C178 129 180.5 132 184 132M190 112V126C190 129 187.5 132 184 132" stroke="#FF5252" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 112C219 112 222 119 222 128C222 134 219 138 214 139V162" stroke="#FF5252" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="232" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#E60000">Món Ngon Express</text>
+  <text x="200" y="254" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#9CA3AF">Hương vị Việt đích thực</text>
+</svg>

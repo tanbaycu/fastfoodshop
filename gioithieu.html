@@ -2,24 +2,32 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giới thiệu - Món Ngon Express</title>
-  <meta name="description" content="Tìm hiểu về câu chuyện, giá trị và sứ mệnh của Món Ngon Express">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Giới thiệu - Câu chuyện Món Ngon Express</title>
+  <meta name="description" content="Tìm hiểu về câu chuyện, giá trị cốt lõi, hành trình 2015–2025 và sứ mệnh ẩm thực Việt của Món Ngon Express.">
+  <meta property="og:title" content="Giới thiệu - Món Ngon Express">
+  <meta property="og:description" content="Hành trình mang hương vị Việt Nam truyền thống giao nóng đến mọi nhà.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/banners/hero-banner.jpg">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23C8232C'/><text x='50%' y='54%' dominant-baseline='central' text-anchor='middle' font-size='54' font-family='Georgia,serif' fill='%23FAF6F0'>M</text></svg>">
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS & Unified Config -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google Fonts -->
+  <!-- Editorial Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
 
   <!-- AOS Animation Library -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -29,561 +37,181 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              50: '#fff0f0',
-              100: '#ffe1e1',
-              200: '#ffc7c7',
-              300: '#ffa0a0',
-              400: '#ff7878',
-              500: '#ff5252',
-              600: '#ff3838',
-              700: '#ff1f1f',
-              800: '#e60000',
-              900: '#c00000',
-              950: '#7a0000',
-            },
-            secondary: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              200: '#bae6fd',
-              300: '#7dd3fc',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              800: '#075985',
-              900: '#0c4a6e',
-              950: '#082f49',
-            },
-            accent: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              200: '#bbf7d0',
-              300: '#86efac',
-              400: '#4ade80',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-              950: '#052e16',
-            },
-          },
-          animation: {
-            'fade-in': 'fadeIn 0.5s ease-in-out',
-            'slide-up': 'slideUp 0.5s ease-in-out',
-            'slide-down': 'slideDown 0.5s ease-in-out',
-            'scale-in': 'scaleIn 0.3s ease-in-out',
-            'bounce-in': 'bounceIn 0.5s ease-in-out',
-            'spin-slow': 'spin 3s linear infinite',
-            'float': 'float 3s ease-in-out infinite',
-            'pulse-slow': 'pulse 3s infinite',
-            'wiggle': 'wiggle 1s ease-in-out infinite',
-            'blob': 'blob 7s infinite',
-          },
-          keyframes: {
-            fadeIn: {
-              '0%': { opacity: '0' },
-              '100%': { opacity: '1' },
-            },
-            slideUp: {
-              '0%': { transform: 'translateY(20px)', opacity: '0' },
-              '100%': { transform: 'translateY(0)', opacity: '1' },
-            },
-            slideDown: {
-              '0%': { transform: 'translateY(-20px)', opacity: '0' },
-              '100%': { transform: 'translateY(0)', opacity: '1' },
-            },
-            scaleIn: {
-              '0%': { transform: 'scale(0.9)', opacity: '0' },
-              '100%': { transform: 'scale(1)', opacity: '1' },
-            },
-            bounceIn: {
-              '0%': { transform: 'scale(0.8)', opacity: '0' },
-              '70%': { transform: 'scale(1.05)', opacity: '0.8' },
-              '100%': { transform: 'scale(1)', opacity: '1' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-10px)' },
-            },
-            wiggle: {
-              '0%, 100%': { transform: 'rotate(-3deg)' },
-              '50%': { transform: 'rotate(3deg)' },
-            },
-            blob: {
-              '0%': {
-                transform: 'translate(0px, 0px) scale(1)'
-              },
-              '33%': {
-                transform: 'translate(30px, -50px) scale(1.1)'
-              },
-              '66%': {
-                transform: 'translate(-20px, 20px) scale(0.9)'
-              },
-              '100%': {
-                transform: 'translate(0px, 0px) scale(1)'
-              }
-            },
-          },
-          boxShadow: {
-            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-            'hover': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-            'card': '0 0 20px rgba(0, 0, 0, 0.05), 0 0px 30px rgba(0, 0, 0, 0.08)',
-            'card-hover': '0 0 25px rgba(0, 0, 0, 0.1), 0 0px 40px rgba(0, 0, 0, 0.12)',
-          },
-        }
-      }
-    }
-  </script>
   <style>
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #ff5252;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #ff3838;
-    }
-    
-    /* Smooth scrolling */
-    html {
-      scroll-behavior: smooth;
-    }
-    
-    /* Custom selection color */
-    ::selection {
-      background-color: #ff5252;
-      color: white;
-    }
-    
-    /* Improved focus styles */
-    button:focus, a:focus, input:focus, select:focus, textarea:focus {
-      outline: 2px solid #ff5252;
-      outline-offset: 2px;
-    }
-    
-    /* Disable outline for mouse users, keep for keyboard navigation */
-    button:focus:not(:focus-visible), a:focus:not(:focus-visible), 
-    input:focus:not(:focus-visible), select:focus:not(:focus-visible), 
-    textarea:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    /* Timeline styles */
+    /* Sharp Editorial Timeline Architecture */
     .timeline {
       position: relative;
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
     }
-    
+
     .timeline::after {
       content: '';
       position: absolute;
-      width: 6px;
-      background-color: #ff5252;
+      width: 2px;
+      background-color: #181412;
       top: 0;
       bottom: 0;
       left: 50%;
-      margin-left: -3px;
-      border-radius: 3px;
+      margin-left: -1px;
     }
-    
+
     .timeline-container {
-      padding: 10px 40px;
+      padding: 12px 42px;
       position: relative;
-      background-color: inherit;
       width: 50%;
     }
-    
+
     .timeline-container::after {
       content: '';
       position: absolute;
-      width: 24px;
-      height: 24px;
-      right: -12px;
-      background-color: white;
-      border: 4px solid #ff5252;
-      top: 20px;
-      border-radius: 50%;
-      z-index: 1;
+      width: 14px;
+      height: 14px;
+      right: -7px;
+      background-color: #C8232C;
+      border: 2px solid #FAF6F0;
+      outline: 2px solid #181412;
+      top: 26px;
+      border-radius: 2px;
+      z-index: 2;
     }
-    
+
     .timeline-left {
       left: 0;
     }
-    
+
     .timeline-right {
       left: 50%;
     }
-    
-    .timeline-left::before {
-      content: " ";
-      height: 0;
-      position: absolute;
-      top: 22px;
-      width: 0;
-      z-index: 1;
-      right: 30px;
-      border: medium solid #fff;
-      border-width: 10px 0 10px 10px;
-      border-color: transparent transparent transparent white;
-    }
-    
-    .timeline-right::before {
-      content: " ";
-      height: 0;
-      position: absolute;
-      top: 22px;
-      width: 0;
-      z-index: 1;
-      left: 30px;
-      border: medium solid #fff;
-      border-width: 10px 10px 10px 0;
-      border-color: transparent white transparent transparent;
-    }
-    
+
     .timeline-right::after {
-      left: -12px;
+      left: -7px;
     }
-    
+
     .timeline-content {
-      padding: 20px;
-      background-color: white;
-      position: relative;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      transition: all 0.3s ease;
+      padding: 24px;
+      background-color: #FFFDFA;
+      border: 1px solid rgba(24, 20, 18, 0.2);
+      border-radius: 2px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
     }
-    
+
     .timeline-content:hover {
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-      transform: translateY(-5px);
+      border-color: #181412;
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0 0 #181412;
     }
-    
+
     @media screen and (max-width: 768px) {
       .timeline::after {
-        left: 31px;
+        left: 20px;
       }
-      
+
       .timeline-container {
         width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
+        padding-left: 52px;
+        padding-right: 12px;
       }
-      
-      .timeline-container::before {
-        left: 60px;
-        border: medium solid white;
-        border-width: 10px 10px 10px 0;
-        border-color: transparent white transparent transparent;
+
+      .timeline-left::after,
+      .timeline-right::after {
+        left: 13px;
       }
-    
-      .timeline-left::after, .timeline-right::after {
-        left: 19px;
-      }
-    
+
       .timeline-right {
         left: 0%;
       }
     }
 
-    /* Blob animation */
-    .blob {
-      border-radius: 50%;
-      filter: blur(40px);
-      opacity: 0.7;
-      mix-blend-mode: multiply;
-      position: absolute;
-      z-index: 0;
-    }
-
-    /* Gradient text */
-    .gradient-text {
-      background: linear-gradient(90deg, #ff5252, #ff8a00);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-fill-color: transparent;
-    }
-
-    /* Card hover effect */
-    .card-hover {
-      transition: all 0.3s ease;
-    }
-    
-    .card-hover:hover {
-      transform: translateY(-10px);
-    }
-
-    /* Swiper custom styles */
+    /* Swiper Editorial Pagination */
     .swiper-pagination-bullet {
       width: 10px;
       height: 10px;
-      background: #ff5252;
-      opacity: 0.5;
+      border-radius: 1px;
+      background: #181412;
+      opacity: 0.25;
     }
-    
+
     .swiper-pagination-bullet-active {
       opacity: 1;
-      background: #ff5252;
-    }
-    
-    .swiper-button-next, .swiper-button-prev {
-      color: #ff5252 !important;
-    }
-
-    /* Glassmorphism effect */
-    .glass {
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* Animated underline */
-    .animated-underline {
-      position: relative;
-    }
-    
-    .animated-underline::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      transform: scaleX(0);
-      height: 2px;
-      bottom: -2px;
-      left: 0;
-      background-color: #ff5252;
-      transform-origin: bottom right;
-      transition: transform 0.3s ease-out;
-    }
-    
-    .animated-underline:hover::after {
-      transform: scaleX(1);
-      transform-origin: bottom left;
+      background: #C8232C;
+      width: 22px;
     }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-white/90 backdrop-blur-md shadow-soft">
-    <div class="container mx-auto px-4">
-      <div class="flex h-20 items-center justify-between">
-        <div class="flex items-center">
-          <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors">
-            <i data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+<body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Top Dateline Bar -->
+  <div class="bg-ink text-paper text-[11px] font-mono tracking-[0.14em] uppercase border-b border-ink-soft">
+    <div class="container mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 truncate">
+        <span class="inline-block w-1.5 h-1.5 bg-primary-600 shrink-0"></span>
+        <span>BIÊN NIÊN SỬ HƯƠNG VỊ · THÀNH LẬP TỪ NĂM 2015</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 text-paper/80 shrink-0">
+        <span>Hơn 15 chi nhánh toàn quốc</span>
+        <span class="text-paper/30">|</span>
+        <span>Hotline: <a href="tel:1900123456" class="text-secondary-300 hover:text-white transition-colors">1900 123 456</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead Header -->
+  <header class="sticky top-0 z-50 w-full bg-paper/95 backdrop-blur-sm border-b border-ink/15 transition-colors duration-300">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-[2px] border border-ink/20 hover:border-ink hover:bg-paper-alt transition-colors" aria-label="Mở menu">
+            <i data-lucide="menu" class="h-5 w-5 text-ink"></i>
             <span class="sr-only">Mở menu</span>
           </button>
-          
-          <a href="index.html" class="flex items-center gap-2 font-bold text-2xl ml-2 md:ml-0 group">
-            <div class="relative w-10 h-10 flex items-center justify-center bg-primary-500 text-white rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-300">
+
+          <a href="index.html" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 flex items-center justify-center bg-ink text-paper rounded-[2px] border border-ink group-hover:bg-primary-600 group-hover:border-primary-600 transition-colors">
               <i data-lucide="utensils" class="h-5 w-5"></i>
             </div>
-            <div>
-              <span class="text-primary-600">Món</span>
-              <span class="text-gray-800">Ngon</span>
+            <div class="flex flex-col leading-none">
+              <span class="font-display font-bold text-2xl tracking-tight text-ink">
+                Món <span class="italic text-primary-600">Ngon</span>
+              </span>
+              <span class="editorial-kicker text-[9px] text-ink-muted mt-0.5">Our Chronicle</span>
             </div>
           </a>
         </div>
-        
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="index.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 animated-underline">
-            Trang chủ
-          </a>
-          <a href="menu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 animated-underline">
-            Thực đơn
-          </a>
-          <a href="shop.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 animated-underline">
-            Cửa hàng
-          </a>
-          <a href="gioithieu.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-primary-600 animated-underline">
-            Giới thiệu
-          </a>
-          <a href="lienhe.html" class="text-sm font-medium transition-colors hover:text-primary-600 text-gray-600 animated-underline">
-            Liên hệ
-          </a>
+
+        <nav class="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
+          <a href="index.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Trang chủ</a>
+          <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Thực đơn</a>
+          <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Cửa hàng</a>
+          <a href="gioithieu.html" class="editorial-link text-sm font-semibold text-primary-600 border-b border-primary-600 pb-0.5">Giới thiệu</a>
+          <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Liên hệ</a>
         </nav>
-        
-        <div class="flex items-center gap-5">
-          <a href="menu.html" class="hidden md:flex bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0">
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="menu.html" class="hidden lg:inline-flex items-center gap-2 editorial-btn-primary px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] font-semibold">
             Đặt món ngay
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
           </a>
-          
-          <div class="relative group" id="gift-container">
-            <button id="gift-toggle" class="relative p-2 rounded-full hover:bg-red-50 transition-colors animate-bounce-slow" onclick="document.getElementById('gift-tooltip').classList.toggle('invisible'); document.getElementById('gift-tooltip').classList.toggle('opacity-0'); document.getElementById('gift-tooltip').classList.toggle('translate-y-2');">
-              <i data-lucide="gift" class="h-6 w-6 text-red-600 drop-shadow-sm"></i>
-              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
-              <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-white"></span>
+
+          <div class="relative" id="gift-container">
+            <button type="button" id="gift-toggle" class="relative p-2.5 rounded-[2px] border border-primary-600/30 bg-primary-50 hover:bg-primary-600 text-primary-600 hover:text-white transition-colors" aria-label="Xem ưu đãi độc quyền" aria-expanded="false" aria-controls="gift-tooltip">
+              <i data-lucide="gift" class="h-5 w-5"></i>
+              <span class="absolute -top-1 -right-1 h-2.5 w-2.5 bg-primary-600 border border-paper rounded-[1px]"></span>
             </button>
-            
-            <!-- Backdrop for Mobile -->
-            <div id="gift-backdrop" class="md:hidden fixed inset-0 bg-black/20 z-[55] invisible opacity-0 transition-all duration-300" onclick="document.getElementById('gift-toggle').click()"></div>
-
-            <script>
-              // Robust Copy Function
-              function copyCode(text) {
-                if (navigator.clipboard && window.isSecureContext) {
-                  navigator.clipboard.writeText(text).then(() => {
-                    alert('Đã sao chép mã: ' + text);
-                  }, (err) => {
-                    console.error('Async: Could not copy text: ', err);
-                    fallbackCopyTextToClipboard(text);
-                  });
-                } else {
-                  fallbackCopyTextToClipboard(text);
-                }
-              }
-
-              function fallbackCopyTextToClipboard(text) {
-                var textArea = document.createElement("textarea");
-                textArea.value = text;
-                textArea.style.top = "0";
-                textArea.style.left = "0";
-                textArea.style.position = "fixed";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                  var successful = document.execCommand('copy');
-                  if(successful) alert('Đã sao chép mã: ' + text);
-                  else alert('Không thể sao chép, vui lòng thử lại.');
-                } catch (err) {
-                  console.error('Fallback: Oops, unable to copy', err);
-                  alert('Lỗi sao chép: ' + err);
-                }
-                document.body.removeChild(textArea);
-              }
-
-                // Sync backdrop with tooltip (Simplified for new structure)
-                // The new structure handles backdrop visibility via parent container, so we just need to ensure the JS toggles the right classes.
-                // Re-write the toggle logic in the button onclick first.
-                
-                // Close on click outside (Removed old desktop logic, new logic handles backdrop click)
-                // document.addEventListener('click', ...); // Removed
-
-                 // Enhanced Toggle Logic for Modal
-                 const giftToggleBtn = document.getElementById('gift-toggle');
-                 const giftTooltip = document.getElementById('gift-tooltip');
-                 const giftModalContent = giftTooltip.querySelector('.relative.bg-white'); // The card itself
-
-                 // Update Button Onclick (We can't easily replace the inline onclick, so we'll add an event listener that overrides or works with it if possible, 
-                 // BUT simpler is to just replace the inline onclick in the HTML in a previous step. 
-                 // Since I didn't update the button's inline onclick, I should do that or ensure the IDs match what the inline code expects.)
-                 
-                 // The inline code is: 
-                 // document.getElementById('gift-tooltip').classList.toggle('invisible'); 
-                 // document.getElementById('gift-tooltip').classList.toggle('opacity-0'); 
-                 // document.getElementById('gift-tooltip').classList.toggle('translate-y-2'); <--- distinct change needed here
-                 
-                 // New Animation Logic:
-                 // We want to toggle 'invisible', 'opacity-0' on the container.
-                 // And toggle 'scale-90', 'scale-100' on the content for pop-in effect.
-                 
-                 // Let's replace the inline onclick in the button with a function call.
-                 
-                 giftToggleBtn.onclick = function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const isHidden = giftTooltip.classList.contains('invisible');
-                    
-                    if(isHidden) {
-                        // Open
-                        giftTooltip.classList.remove('invisible', 'opacity-0');
-                        // Small delay for scale animation
-                        setTimeout(() => {
-                            giftModalContent.classList.remove('scale-90');
-                            giftModalContent.classList.add('scale-100');
-                        }, 10);
-                    } else {
-                        // Close
-                        giftModalContent.classList.remove('scale-100');
-                        giftModalContent.classList.add('scale-90');
-                        
-                        setTimeout(() => {
-                            giftTooltip.classList.add('invisible', 'opacity-0');
-                        }, 300); // Wait for transition
-                    }
-                 };
-            </script>
           </div>
-                    <div class="relative group" id="user-menu-container">
-              <button class="relative p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleUserMenu(event)">
-                <i data-lucide="user" class="h-5 w-5 text-gray-700"></i>
-                <span class="sr-only">Tài khoản</span>
-              </button>
-              
-              <!-- Dropdown Menu -->
-              <div id="user-menu" class="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100 transform origin-top-right transition-all duration-200 opacity-0 invisible scale-95 z-50">
-                <div class="p-4 border-b border-gray-50 bg-gray-50/50 rounded-t-xl">
-                  <p class="font-bold text-gray-800 text-sm">tranminhtan</p>
-                  <p class="text-xs text-gray-500">tanbaycu@gmail.com</p>
-                </div>
-                <div class="py-1">
-                  <a href="profile.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors">
-                    <i data-lucide="user" class="h-4 w-4"></i>
-                    Hồ sơ của tôi
-                  </a>
-                  <a href="cart.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors bg-red-50/30">
-                    <i data-lucide="shopping-bag" class="h-4 w-4 text-red-500"></i>
-                    Đơn hàng của tôi
-                  </a>
-                  <a href="wishlist.html" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors">
-                    <i data-lucide="heart" class="h-4 w-4"></i>
-                    Món yêu thích
-                  </a>
-                </div>
-                <div class="border-t border-gray-50 py-1">
-                  <a href="login.html" class="flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors rounded-b-xl">
-                    <i data-lucide="log-out" class="h-4 w-4"></i>
-                    Đăng xuất
-                  </a>
-                </div>
-              </div>
-              <script>
-                function toggleUserMenu(e) {
-                  if(e) e.stopPropagation();
-                  const menu = document.getElementById('user-menu');
-                  if(menu.classList.contains('invisible')) {
-                    menu.classList.remove('invisible', 'opacity-0', 'scale-95');
-                    menu.classList.add('opacity-100', 'scale-100');
-                  } else {
-                    menu.classList.add('invisible', 'opacity-0', 'scale-95');
-                    menu.classList.remove('opacity-100', 'scale-100');
-                  }
-                }
-                // Close on click outside
-                document.addEventListener('click', function(e) {
-                  const menu = document.getElementById('user-menu');
-                  const container = document.getElementById('user-menu-container');
-                  if (menu && !menu.classList.contains('invisible') && !container.contains(e.target)) {
-                    menu.classList.add('invisible', 'opacity-0', 'scale-95');
-                    menu.classList.remove('opacity-100', 'scale-100');
-                  }
-                });
-              </script>
-            </div>
-          
-          <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-colors text-primary-600 group">
-            <i data-lucide="shopping-bag" class="h-5 w-5 group-hover:scale-110 transition-transform"></i>
-            <span id="cart-count" class="absolute -top-2 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs font-medium text-white bg-primary-600 rounded-full group-hover:scale-110 transition-transform">0</span>
+
+          <div class="relative" id="user-menu-container">
+            <a href="login.html" class="flex items-center gap-2 px-3 py-2 rounded-[2px] border border-ink/15 hover:border-ink hover:bg-paper-alt transition-colors text-ink" aria-label="Đăng nhập">
+              <i data-lucide="user" class="h-4 w-4"></i>
+              <span class="hidden sm:inline text-xs font-mono uppercase tracking-wider font-medium">Tài khoản</span>
+            </a>
+          </div>
+
+          <a href="cart.html" class="relative p-2.5 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink hover:bg-ink hover:text-paper text-ink transition-colors group" aria-label="Giỏ hàng">
+            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 flex items-center justify-center text-[11px] font-mono font-bold text-paper bg-primary-600 border border-paper rounded-[2px]">0</span>
             <span class="sr-only">Giỏ hàng</span>
           </a>
         </div>
@@ -591,73 +219,70 @@
     </div>
   </header>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden" aria-hidden="true">
-    <div class="fixed inset-y-0 left-0 w-[300px] bg-white shadow-xl transform transition-transform duration-300 -translate-x-full flex flex-col" id="mobile-menu-container">
-      <div class="flex justify-between items-center p-5 border-b shrink-0">
-        <a href="index.html" class="flex items-center gap-2 font-bold text-xl">
-          <div class="w-8 h-8 flex items-center justify-center bg-primary-500 text-white rounded-full">
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs hidden" aria-hidden="true">
+    <div class="fixed inset-y-0 left-0 w-[300px] bg-paper border-r border-ink shadow-editorial-lg transform transition-transform duration-300 -translate-x-full flex flex-col" id="mobile-menu-container">
+      <div class="flex justify-between items-center p-5 border-b border-ink/15 shrink-0">
+        <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl">
+          <span class="w-8 h-8 flex items-center justify-center bg-ink text-paper rounded-[2px]">
             <i data-lucide="utensils" class="h-4 w-4"></i>
-          </div>
-          <span class="text-primary-600">Món</span>
-          <span>Ngon</span>
+          </span>
+          <span class="text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
         </a>
-        <button id="close-mobile-menu" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
-          <i data-lucide="x" class="h-6 w-6"></i>
+        <button type="button" id="close-mobile-menu" class="p-2 rounded-[2px] border border-ink/15 hover:bg-paper-alt transition-colors" aria-label="Đóng menu">
+          <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
-      
-      <div class="flex-1 overflow-y-auto">
-        <nav class="flex flex-col gap-1 p-4">
-          <a href="index.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="home" class="h-5 w-5 text-primary-500"></i>
-            Trang chủ
+
+      <div class="flex-1 overflow-y-auto" data-lenis-prevent>
+        <nav class="flex flex-col p-4 divide-y divide-ink/10">
+          <a href="index.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-3"><i data-lucide="home" class="h-4 w-4"></i> Trang chủ</span>
+            <span class="editorial-kicker text-[10px] text-ink-subtle">01</span>
           </a>
-          <a href="menu.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="menu" class="h-5 w-5 text-primary-500"></i>
-            Thực đơn
+          <a href="menu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-3"><i data-lucide="utensils" class="h-4 w-4"></i> Thực đơn</span>
+            <span class="editorial-kicker text-[10px] text-ink-subtle">02</span>
           </a>
-          <a href="shop.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="map-pin" class="h-5 w-5 text-primary-500"></i>
-            Cửa hàng
+          <a href="shop.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-3"><i data-lucide="store" class="h-4 w-4"></i> Cửa hàng</span>
+            <span class="editorial-kicker text-[10px] text-ink-subtle">03</span>
           </a>
-          <a href="gioithieu.html" class="p-3 rounded-md text-primary-600 font-medium bg-gray-100 flex items-center gap-3">
-            <i data-lucide="info" class="h-5 w-5 text-primary-500"></i>
-            Giới thiệu
+          <a href="gioithieu.html" class="py-3.5 px-2 text-primary-600 font-semibold flex items-center justify-between">
+            <span class="flex items-center gap-3"><i data-lucide="info" class="h-4 w-4"></i> Giới thiệu</span>
+            <span class="editorial-kicker text-[10px]">04</span>
           </a>
-          <a href="lienhe.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="phone" class="h-5 w-5 text-primary-500"></i>
-            Liên hệ
+          <a href="lienhe.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4"></i> Liên hệ</span>
+            <span class="editorial-kicker text-[10px] text-ink-subtle">05</span>
           </a>
-          
-          <div class="border-t border-gray-200 my-3"></div>
-          
-          <a href="login.html" id="mobile-login-link" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="user" class="h-5 w-5 text-primary-500"></i>
+          <a href="login.html" id="mobile-login-link" class="py-3.5 px-2 text-ink font-medium hover:text-primary-600 transition-colors flex items-center gap-3">
+            <i data-lucide="user" class="h-4 w-4 text-primary-600"></i>
             Đăng nhập
           </a>
-          <a href="wishlist.html" class="p-3 rounded-md text-gray-700 font-medium hover:bg-gray-100 transition-colors flex items-center gap-3">
-            <i data-lucide="heart" class="h-5 w-5 text-primary-500"></i>
+          <a href="wishlist.html" class="py-3.5 px-2 text-ink font-medium hover:text-primary-600 transition-colors flex items-center gap-3">
+            <i data-lucide="heart" class="h-4 w-4 text-primary-600"></i>
             Yêu thích
           </a>
-          <a href="menu.html" class="mt-4 bg-primary-600 hover:bg-primary-700 text-white p-3 rounded-md font-medium text-center transition-colors flex items-center justify-center gap-2">
-            <i data-lucide="shopping-cart" class="h-5 w-5"></i>
-            Đặt món ngay
-          </a>
+          <div class="pt-4 border-t-0">
+            <a href="menu.html" class="editorial-btn-primary w-full py-3 text-sm font-mono uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+              Đặt món ngay
+            </a>
+          </div>
         </nav>
       </div>
-      
-      <!-- Hiring Note -->
-      <div class="p-4 border-t border-gray-100 bg-gray-50/50 shrink-0">
-        <div class="flex items-center gap-3 p-3 bg-blue-50/50 rounded-lg border border-blue-100">
-          <div class="p-2 bg-white rounded-full text-blue-500 shadow-sm">
-            <i data-lucide="bike" class="w-5 h-5"></i>
+
+      <div class="p-4 border-t border-ink/15 bg-paper-alt shrink-0">
+        <div class="flex items-center gap-3 p-3 bg-accent-50 border border-accent-700/25 rounded-[2px]">
+          <div class="p-2 bg-accent-700 text-paper rounded-[2px]">
+            <i data-lucide="bike" class="w-4 h-4"></i>
           </div>
           <div>
-            <p class="text-xs font-bold text-blue-700 uppercase tracking-wide">Tuyển dụng Shipper</p>
-            <p class="text-[11px] text-blue-600 mb-0.5">Thu nhập hấp dẫn. Gọi ngay!</p>
-            <a href="tel:19001234" class="text-xs font-bold text-red-600 hover:underline flex items-center gap-1">
-              <i data-lucide="phone-call" class="w-3 h-3"></i> 1900 1234
+            <p class="editorial-kicker text-[10px] text-accent-800">Tuyển dụng Shipper</p>
+            <p class="text-[11px] text-ink-muted mb-0.5">Thu nhập hấp dẫn. Gọi ngay!</p>
+            <a href="tel:19001234" class="text-xs font-mono font-bold text-primary-600 hover:underline flex items-center gap-1">
+              <i data-lucide="phone-call" class="w-3 h-3"></i> 1900 123 456
             </a>
           </div>
         </div>
@@ -665,180 +290,69 @@
     </div>
   </div>
 
-  <main class="flex-1">
-    <!-- Hero Section -->
-    <section class="relative py-20 md:py-32 overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-r from-primary-600 to-primary-400"></div>
-      <div class="absolute inset-0 opacity-10 bg-[url('https://i.postimg.cc/sX6xnD0T/image.png')] bg-cover bg-center bg-fixed"></div>
-      
-      <!-- Animated blobs -->
-      <div class="blob w-[300px] h-[300px] bg-primary-300 top-0 left-0 animate-blob"></div>
-      <div class="blob w-[350px] h-[350px] bg-primary-400 bottom-0 right-0 animate-blob animation-delay-2000"></div>
-      <div class="blob w-[200px] h-[200px] bg-primary-500 bottom-0 left-1/4 animate-blob animation-delay-4000"></div>
-      
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
-          <div class="md:w-1/2" data-aos="fade-right" data-aos-duration="1000">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
-              Câu Chuyện <span class="text-yellow-300">Hương Vị</span> Việt Nam
+  <main id="main-content" class="flex-1">
+    <!-- 1. Editorial Chronicle Cover Hero -->
+    <section class="bg-ink text-paper border-b border-ink overflow-hidden">
+      <div class="container mx-auto px-4 lg:px-8 py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 space-y-6" data-aos="fade-right">
+            <p class="editorial-kicker text-secondary-300">Tạp chí di sản ẩm thực · Từ 2015</p>
+            <h1 class="font-display font-bold type-hero text-paper">
+              Câu Chuyện <span class="italic text-primary-400">Hương Vị</span> Việt Nam
             </h1>
-            <p class="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-              Món Ngon Express ra đời với sứ mệnh mang hương vị Việt Nam truyền thống đến với mọi người một cách nhanh chóng và tiện lợi, nhưng vẫn giữ trọn vẹn tinh hoa ẩm thực dân tộc.
+            <p class="text-paper/80 text-base sm:text-lg leading-relaxed max-w-[54ch]">
+              Món Ngon Express ra đời với sứ mệnh mang hương vị Việt Nam truyền thống đến với mọi bàn ăn hiện đại nhanh chóng, nóng hổi nhưng vẫn giữ trọn vẹn tinh hoa bếp gia truyền.
             </p>
-            
-            <div class="flex flex-wrap gap-4">
-              <a href="#ve-chung-toi" class="bg-white text-primary-600 hover:bg-gray-100 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex items-center gap-2 group">
-                <i data-lucide="users" class="h-5 w-5 group-hover:animate-pulse"></i>
-                <span>Về chúng tôi</span>
+
+            <div class="flex flex-wrap gap-3.5 pt-2">
+              <a href="#ve-chung-toi" class="editorial-btn-primary px-6 py-3.5 font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2">
+                <i data-lucide="users" class="h-4 w-4"></i>
+                Về chúng tôi
               </a>
-              <a href="#gia-tri-cot-loi" class="bg-primary-500 hover:bg-primary-400 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex items-center gap-2 border border-white/20 group">
-                <i data-lucide="heart" class="h-5 w-5 group-hover:animate-pulse"></i>
-                <span>Giá trị cốt lõi</span>
+              <a href="#gia-tri-cot-loi" class="px-6 py-3.5 border border-paper/35 hover:border-paper hover:bg-paper hover:text-ink text-paper rounded-[2px] font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 transition-colors">
+                <i data-lucide="heart" class="h-4 w-4"></i>
+                Giá trị cốt lõi
               </a>
             </div>
-            
-            <div class="flex items-center gap-4 mt-12">
-              <div class="flex -space-x-4">
-                <img src="https://i.postimg.cc/1zYcFPrZ/image.png" alt="Customer" class="w-10 h-10 rounded-full border-2 border-white object-cover">
-                <img src="https://i.postimg.cc/1zYcFPrZ/image.png" alt="Customer" class="w-10 h-10 rounded-full border-2 border-white object-cover">
-                <img src="https://i.postimg.cc/1zYcFPrZ/image.png" alt="Customer" class="w-10 h-10 rounded-full border-2 border-white object-cover">
-                <div class="w-10 h-10 rounded-full border-2 border-white bg-primary-500 flex items-center justify-center text-white text-xs font-bold">
-                  +5k
-                </div>
+
+            <div class="flex items-center gap-4 pt-6 border-t border-paper/15">
+              <div class="flex -space-x-2">
+                <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="Khách hàng" class="w-10 h-10 rounded-[2px] border border-paper/40 object-cover">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Khách hàng" class="w-10 h-10 rounded-[2px] border border-paper/40 object-cover">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Khách hàng" class="w-10 h-10 rounded-[2px] border border-paper/40 object-cover">
+                <div class="w-10 h-10 rounded-[2px] border border-paper/40 bg-primary-600 flex items-center justify-center text-paper font-mono text-xs font-bold">+5k</div>
               </div>
-              <div class="text-white">
-                <p class="font-medium">Hơn 5,000+ khách hàng</p>
-                <div class="flex items-center gap-1">
-                  <i data-lucide="star" class="h-4 w-4 text-yellow-300 fill-yellow-300"></i>
-                  <i data-lucide="star" class="h-4 w-4 text-yellow-300 fill-yellow-300"></i>
-                  <i data-lucide="star" class="h-4 w-4 text-yellow-300 fill-yellow-300"></i>
-                  <i data-lucide="star" class="h-4 w-4 text-yellow-300 fill-yellow-300"></i>
-                  <i data-lucide="star" class="h-4 w-4 text-yellow-300 fill-yellow-300"></i>
-                  <span class="text-sm">(4.9/5)</span>
-                </div>
+              <div>
+                <p class="text-sm font-medium text-paper">Hơn 5,000+ thực khách mỗi ngày</p>
+                <p class="font-mono text-xs text-secondary-300 flex items-center gap-1 mt-0.5">
+                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-300"></i> 4.9 / 5.0 đánh giá hài lòng
+                </p>
               </div>
             </div>
           </div>
-          
-          <div class="md:w-1/2 relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-            <div class="relative">
-              <div class="absolute -top-4 -left-4 w-full h-full bg-primary-500 rounded-3xl transform rotate-3"></div>
-              <div class="absolute -bottom-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl transform -rotate-3"></div>
-              <img 
-                src="https://i.postimg.cc/cL0V9MyL/image.png" 
-                alt="Món Ngon Express" 
-                class="w-full h-auto rounded-3xl relative z-10 shadow-xl"
+
+          <div class="lg:col-span-6 relative" data-aos="fade-left" data-aos-delay="150">
+            <div class="border border-paper/40 bg-paper p-2.5 shadow-crimson-offset">
+              <img
+                src="https://i.postimg.cc/cL0V9MyL/image.png"
+                alt="Bếp Món Ngon Express"
+                class="w-full h-auto object-cover"
               >
-              
-              <div class="absolute -bottom-6 -right-6 glass p-4 rounded-xl shadow-lg z-20 max-w-[200px]">
-                <div class="flex items-center gap-2 mb-2">
-                  <i data-lucide="award" class="h-5 w-5 text-yellow-500"></i>
-                  <span class="text-gray-800 font-bold">Giải thưởng</span>
-                </div>
-                <p class="text-sm text-gray-700">Nhà hàng Việt Nam xuất sắc nhất năm 2023</p>
-              </div>
-              
-              <div class="absolute -top-6 -left-6 glass p-4 rounded-xl shadow-lg z-20 max-w-[200px]">
-                <div class="flex items-center gap-2 mb-2">
-                  <i data-lucide="calendar" class="h-5 w-5 text-primary-500"></i>
-                  <span class="text-gray-800 font-bold">Thành lập</span>
-                </div>
-                <p class="text-sm text-gray-700">Từ năm 2015 với hơn 15 chi nhánh</p>
-              </div>
             </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="absolute bottom-0 left-0 w-full overflow-hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="w-full h-auto">
-          <path fill="#ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139  fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,149,1152,133.3C1248,117,1344,85,1392,69.3L1440,53.3L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-        </svg>
-      </div>
-    </section>
-
-    <!-- About Us Section -->
-    <section id="ve-chung-toi" class="py-20 bg-white relative overflow-hidden">
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div class="relative" data-aos="fade-right" data-aos-duration="1000">
-            <div class="relative">
-              <div class="absolute -top-4 -left-4 w-24 h-24 bg-primary-100 rounded-full"></div>
-              <div class="absolute -bottom-8 -right-8 w-40 h-40 bg-yellow-100 rounded-full"></div>
-              
-              <div class="relative z-10 bg-white p-4 rounded-2xl shadow-card overflow-hidden">
-                <img 
-                  src="https://i.postimg.cc/grFPkfTV/image.png" 
-                  alt="Nhà hàng Món Ngon Express" 
-                  class="w-full h-auto rounded-xl shadow-soft"
-                >
-                
-                <div class="absolute top-8 left-8 bg-white/90 backdrop-blur-sm p-4 rounded-xl shadow-lg">
-                  <div class="flex items-center gap-2">
-                    <div class="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                      <i data-lucide="calendar" class="h-5 w-5"></i>
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold text-gray-800">10+</p>
-                      <p class="text-sm text-gray-600">Năm kinh nghiệm</p>
-                    </div>
-                  </div>
+            <div class="grid grid-cols-2 gap-4 -mt-8 mx-4 sm:mx-8 relative z-20">
+              <div class="bg-paper-card text-ink border border-ink p-4 shadow-ink-offset-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i data-lucide="award" class="h-4 w-4 text-secondary-600"></i>
+                  <span class="editorial-kicker text-[10px] text-secondary-700">Giải thưởng</span>
                 </div>
-                
-                <div class="absolute bottom-8 right-8 bg-white/90 backdrop-blur-sm p-4 rounded-xl shadow-lg">
-                  <div class="flex items-center gap-2">
-                    <div class="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                      <i data-lucide="map-pin" class="h-5 w-5"></i>
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold text-gray-800">15+</p>
-                      <p class="text-sm text-gray-600">Chi nhánh</p>
-                    </div>
-                  </div>
-                </div>
+                <p class="font-semibold text-xs sm:text-sm">Nhà hàng Việt xuất sắc</p>
               </div>
-            </div>
-          </div>
-          
-          <div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-            <div class="inline-flex items-center px-4 py-2 bg-primary-50 rounded-full mb-6">
-              <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-              <span class="text-primary-600 font-medium text-sm">Về chúng tôi</span>
-            </div>
-            
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800 leading-tight">Hành trình mang <span class="gradient-text">hương vị Việt Nam</span> đến mọi nhà</h2>
-            
-            <p class="text-gray-600 mb-6 leading-relaxed">
-              Món Ngon Express được thành lập vào năm 2015 bởi đầu bếp Nguyễn Văn Minh - người đã có hơn 20 năm kinh nghiệm trong lĩnh vực ẩm thực Việt Nam. Với niềm đam mê và tình yêu dành cho ẩm thực dân tộc, chúng tôi đã không ngừng nỗ lực để mang đến những món ăn Việt Nam chất lượng cao, giữ trọn hương vị truyền thống nhưng vẫn đáp ứng được nhu cầu của cuộc sống hiện đại.
-            </p>
-            
-            <p class="text-gray-600 mb-8 leading-relaxed">
-              Từ một cửa hàng nhỏ tại Quận 1, TP. Hồ Chí Minh, đến nay Món Ngon Express đã phát triển thành chuỗi nhà hàng với hơn 15 chi nhánh trên toàn quốc. Chúng tôi tự hào phục vụ hơn 5,000 khách hàng mỗi ngày và được đánh giá là một trong những thương hiệu ẩm thực Việt Nam uy tín nhất.
-            </p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="bg-white p-6 rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100">
-                <div class="w-12 h-12 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4">
-                  <i data-lucide="utensils" class="h-6 w-6"></i>
+              <div class="bg-paper-card text-ink border border-ink p-4 shadow-ink-offset-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i data-lucide="calendar" class="h-4 w-4 text-primary-600"></i>
+                  <span class="editorial-kicker text-[10px] text-primary-600">Di sản</span>
                 </div>
-                <h3 class="font-semibold text-gray-800 mb-2">Ẩm thực đa dạng</h3>
-                <p class="text-gray-600 text-sm">Hơn 100 món ăn Việt Nam đặc sắc từ Bắc vào Nam</p>
-              </div>
-              
-              <div class="bg-white p-6 rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100">
-                <div class="w-12 h-12 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4">
-                  <i data-lucide="award" class="h-6 w-6"></i>
-                </div>
-                <h3 class="font-semibold text-gray-800 mb-2">Chất lượng hàng đầu</h3>
-                <p class="text-gray-600 text-sm">Nguyên liệu tươi ngon, quy trình chế biến nghiêm ngặt</p>
-              </div>
-              
-              <div class="bg-white p-6 rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100">
-                <div class="w-12 h-12 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4">
-                  <i data-lucide="truck" class="h-6 w-6"></i>
-                </div>
-                <h3 class="font-semibold text-gray-800 mb-2">Giao hàng nhanh chóng</h3>
-                <p class="text-gray-600 text-sm">Cam kết giao hàng trong vòng 30 phút tại khu vực nội thành</p>
+                <p class="font-semibold text-xs sm:text-sm">Thành lập từ 2015 · 15+ bếp</p>
               </div>
             </div>
           </div>
@@ -846,474 +360,407 @@
       </div>
     </section>
 
-    <!-- Core Values Section -->
-    <section id="gia-tri-cot-loi" class="py-20 bg-gray-50 relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-64 h-64 bg-primary-100 rounded-full -mr-32 -mt-32 opacity-70"></div>
-      <div class="absolute bottom-0 left-0 w-64 h-64 bg-yellow-100 rounded-full -ml-32 -mb-32 opacity-70"></div>
-      
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
-          <div class="inline-flex items-center px-4 py-2 bg-primary-50 rounded-full mb-6">
-            <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-            <span class="text-primary-600 font-medium text-sm">Giá trị cốt lõi</span>
+    <!-- 2. About Us Section (#ve-chung-toi) -->
+    <section id="ve-chung-toi" class="py-20 bg-paper border-b border-ink/15">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5" data-aos="fade-right">
+            <div class="relative border border-ink bg-paper-card p-2.5 shadow-ink-offset">
+              <img src="https://i.postimg.cc/grFPkfTV/image.png" alt="Nhà hàng Món Ngon Express" class="w-full h-auto object-cover">
+              <div class="grid grid-cols-2 divide-x divide-ink/15 border-t border-ink/15 mt-2.5 pt-2.5 text-center">
+                <div>
+                  <p class="font-display font-bold text-3xl text-ink tabular-nums">10+</p>
+                  <p class="editorial-kicker text-[9px] text-ink-muted">Năm kinh nghiệm</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-3xl text-primary-600 tabular-nums">15+</p>
+                  <p class="editorial-kicker text-[9px] text-ink-muted">Chi nhánh</p>
+                </div>
+              </div>
+            </div>
           </div>
-          
-          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800 leading-tight">Những giá trị <span class="gradient-text">định hình</span> nên Món Ngon Express</h2>
-          
-          <p class="text-gray-600 leading-relaxed">
-            Chúng tôi tin rằng ẩm thực không chỉ là việc thưởng thức món ăn, mà còn là trải nghiệm văn hóa và kết nối con người. Đó là lý do tại sao mọi quyết định của chúng tôi đều dựa trên những giá trị cốt lõi sau đây.
+
+          <div class="lg:col-span-7 space-y-6" data-aos="fade-left" data-aos-delay="120">
+            <span class="inline-block px-3 py-1 bg-primary-50 border border-primary-600/30 editorial-kicker text-primary-600">Về chúng tôi · Chương I</span>
+            <h2 class="font-display font-bold type-h2 text-ink leading-tight">
+              Hành trình mang <span class="italic text-primary-600">hương vị Việt Nam</span> đến mọi gia đình
+            </h2>
+            <div class="space-y-4 text-ink-muted leading-relaxed max-w-[65ch]">
+              <p>
+                Món Ngon Express được thành lập vào năm 2015 bởi đầu bếp Nguyễn Văn Minh — người đã gắn bó hơn 20 năm với nghệ thuật ẩm thực truyền thống ba miền.
+              </p>
+              <p>
+                Từ một gian bếp nhỏ tại Quận 1, TP. Hồ Chí Minh, đến nay hệ thống đã vươn lên hơn 15 chi nhánh trên toàn quốc, phục vụ hơn 5,000 thực khách mỗi ngày với chuẩn đồng nhất về hương vị và tốc độ giao nóng.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="bg-paper-card border border-ink/20 p-5 rounded-[2px]">
+                <i data-lucide="utensils" class="h-5 w-5 text-primary-600 mb-3"></i>
+                <h3 class="font-display font-bold text-lg text-ink mb-1">Ẩm thực đa dạng</h3>
+                <p class="text-xs text-ink-muted leading-relaxed">Hơn 100 món Việt đặc sắc từ Bắc vào Nam.</p>
+              </div>
+              <div class="bg-paper-card border border-ink/20 p-5 rounded-[2px]">
+                <i data-lucide="award" class="h-5 w-5 text-secondary-600 mb-3"></i>
+                <h3 class="font-display font-bold text-lg text-ink mb-1">Chất lượng chuẩn mực</h3>
+                <p class="text-xs text-ink-muted leading-relaxed">Nguyên liệu tươi nhập sáng, kiểm soát nghiêm ngặt.</p>
+              </div>
+              <div class="bg-paper-card border border-ink/20 p-5 rounded-[2px]">
+                <i data-lucide="truck" class="h-5 w-5 text-accent-700 mb-3"></i>
+                <h3 class="font-display font-bold text-lg text-ink mb-1">Giao nóng siêu tốc</h3>
+                <p class="text-xs text-ink-muted leading-relaxed">Cam kết giao trong vòng 30 phút khu vực nội thành.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Values Section (#gia-tri-cot-loi) -->
+    <section id="gia-tri-cot-loi" class="py-20 bg-paper-alt border-b border-ink/15">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="max-w-3xl mb-14" data-aos="fade-up">
+          <p class="editorial-kicker text-primary-600 mb-2">Chương II · Nguyên tắc bất di bất dịch</p>
+          <h2 class="font-display font-bold type-h2 text-ink mb-4">
+            Những giá trị <span class="italic text-primary-600">định hình</span> nên Món Ngon Express
+          </h2>
+          <p class="text-ink-muted leading-relaxed max-w-[60ch]">
+            Ẩm thực không chỉ là bữa ăn no bụng, mà là sự sẻ chia văn hóa và chữ tín trong từng hộp cơm nóng hổi.
           </p>
         </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
-            <div class="w-16 h-16 bg-primary-500 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto transform transition-transform duration-300 group-hover:rotate-12">
-              <i data-lucide="heart" class="h-8 w-8"></i>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/20">
+          <div class="bg-paper-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="80">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display font-bold text-4xl text-ink/20">01</span>
+                <span class="w-10 h-10 bg-primary-600 text-paper flex items-center justify-center rounded-[2px]">
+                  <i data-lucide="heart" class="h-5 w-5"></i>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-3">Đam mê</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Từng nồi nước dùng, từng vỉ thịt nướng đều được chăm chút tỉ mỉ như nấu cho chính người thân trong gia đình.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-center mb-4 text-gray-800">Đam mê</h3>
-            <p class="text-gray-600 text-center">
-              Chúng tôi làm việc với tình yêu và sự đam mê dành cho ẩm thực Việt Nam. Mỗi món ăn đều được chế biến với sự tận tâm và tỉ mỉ.
-            </p>
           </div>
-          
-          <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-            <div class="w-16 h-16 bg-primary-500 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto transform transition-transform duration-300 group-hover:rotate-12">
-              <i data-lucide="shield-check" class="h-8 w-8"></i>
+
+          <div class="bg-paper-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="160">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display font-bold text-4xl text-ink/20">02</span>
+                <span class="w-10 h-10 bg-ink text-paper flex items-center justify-center rounded-[2px]">
+                  <i data-lucide="shield-check" class="h-5 w-5"></i>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-3">Chất lượng</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Không thỏa hiệp với nguyên liệu kém tươi; mọi khâu sơ chế, chế biến đều tuân thủ chuẩn an toàn thực phẩm.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-center mb-4 text-gray-800">Chất lượng</h3>
-            <p class="text-gray-600 text-center">
-              Chúng tôi không bao giờ thỏa hiệp về chất lượng. Từ việc lựa chọn nguyên liệu đến quy trình chế biến, mọi khâu đều được kiểm soát chặt chẽ.
-            </p>
           </div>
-          
-          <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-            <div class="w-16 h-16 bg-primary-500 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto transform transition-transform duration-300 group-hover:rotate-12">
-              <i data-lucide="users" class="h-8 w-8"></i>
+
+          <div class="bg-paper-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="240">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display font-bold text-4xl text-ink/20">03</span>
+                <span class="w-10 h-10 bg-accent-700 text-paper flex items-center justify-center rounded-[2px]">
+                  <i data-lucide="users" class="h-5 w-5"></i>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-3">Khách hàng</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Lắng nghe từng góp ý của thực khách để hoàn thiện công thức và nâng cấp trải nghiệm giao nhận mỗi ngày.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-center mb-4 text-gray-800">Khách hàng</h3>
-            <p class="text-gray-600 text-center">
-              Khách hàng là trung tâm của mọi quyết định. Chúng tôi luôn lắng nghe và không ngừng cải tiến để mang đến trải nghiệm tốt nhất.
-            </p>
           </div>
-          
-          <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 card-hover border border-gray-100 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-            <div class="w-16 h-16 bg-primary-500 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto transform transition-transform duration-300 group-hover:rotate-12">
-              <i data-lucide="refresh-cw" class="h-8 w-8"></i>
+
+          <div class="bg-paper-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="320">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display font-bold text-4xl text-ink/20">04</span>
+                <span class="w-10 h-10 bg-secondary-600 text-paper flex items-center justify-center rounded-[2px]">
+                  <i data-lucide="refresh-cw" class="h-5 w-5"></i>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-3">Đổi mới</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Giữ gốc truyền thống nhưng liên tục cải tiến quy trình đóng gói giữ nhiệt và nền tảng đặt món trực tuyến.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-center mb-4 text-gray-800">Đổi mới</h3>
-            <p class="text-gray-600 text-center">
-              Chúng tôi tôn trọng truyền thống nhưng không ngừng đổi mới. Kết hợp giữa hương vị truyền thống và phương pháp hiện đại.
-            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Our Journey Section -->
-    <section class="py-20 bg-white relative overflow-hidden">
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
-          <div class="inline-flex items-center px-4 py-2 bg-primary-50 rounded-full mb-6">
-            <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-            <span class="text-primary-600 font-medium text-sm">Hành trình phát triển</span>
-          </div>
-          
-          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800 leading-tight">Từ một cửa hàng nhỏ đến <span class="gradient-text">chuỗi nhà hàng</span> toàn quốc</h2>
-          
-          <p class="text-gray-600 leading-relaxed">
-            Hành trình của Món Ngon Express là minh chứng cho sự kiên trì và nỗ lực không ngừng. Cùng nhìn lại những cột mốc quan trọng trong quá trình phát triển của chúng tôi.
+    <!-- 4. Timeline Journey Section -->
+    <section class="py-20 bg-paper border-b border-ink/15 overflow-hidden">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <p class="editorial-kicker text-primary-600 mb-2">Chương III · Biên niên sử phát triển</p>
+          <h2 class="font-display font-bold type-h2 text-ink mb-4">
+            Từ một gian bếp nhỏ đến <span class="italic text-primary-600">chuỗi nhà hàng</span> toàn quốc
+          </h2>
+          <p class="text-ink-muted leading-relaxed">
+            Nhìn lại những cột mốc quan trọng định hình diện mạo Món Ngon Express hôm nay.
           </p>
         </div>
-        
+
         <div class="timeline">
-          <div class="timeline-container timeline-left" data-aos="fade-right" data-aos-duration="1000">
+          <div class="timeline-container timeline-left" data-aos="fade-right">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="flag" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-ink text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="flag" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2015</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Khởi đầu hành trình</h4>
+                  <span class="editorial-kicker text-primary-600">2015</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Khởi đầu hành trình</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Món Ngon Express được thành lập với cửa hàng đầu tiên tại Quận 1, TP. Hồ Chí Minh. Chúng tôi bắt đầu với menu chỉ có 15 món ăn truyền thống.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Mở cửa hàng đầu tiên tại Quận 1, TP. Hồ Chí Minh với 15 món truyền thống gia truyền.</p>
             </div>
           </div>
-          
-          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+
+          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-delay="120">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="award" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-primary-600 text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2017</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Mở rộng chi nhánh</h4>
+                  <span class="editorial-kicker text-primary-600">2017</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Mở rộng chi nhánh</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Sau thành công ban đầu, chúng tôi mở thêm 3 chi nhánh tại TP. Hồ Chí Minh và bắt đầu dịch vụ giao hàng tận nơi.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Phát triển thêm 3 chi nhánh tại TP. Hồ Chí Minh và vận hành đội giao hàng riêng.</p>
             </div>
           </div>
-          
-          <div class="timeline-container timeline-left" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+
+          <div class="timeline-container timeline-left" data-aos="fade-right" data-aos-delay="180">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="rocket" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-accent-700 text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="rocket" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2019</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Mở rộng toàn quốc</h4>
+                  <span class="editorial-kicker text-primary-600">2019</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Vươn ra toàn quốc</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Món Ngon Express bắt đầu mở rộng ra các thành phố lớn như Hà Nội, Đà Nẵng, Nha Trang. Menu được bổ sung thêm nhiều món ăn đặc trưng của từng vùng miền.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Có mặt tại Hà Nội, Đà Nẵng, Nha Trang cùng thực đơn đặc sản đặc trưng từng vùng miền.</p>
             </div>
           </div>
-          
-          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="400">
+
+          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-delay="240">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="smartphone" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-secondary-600 text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="smartphone" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2021</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Chuyển đổi số</h4>
+                  <span class="editorial-kicker text-primary-600">2021</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Chuyển đổi số</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Ra mắt ứng dụng di động và website đặt hàng trực tuyến, giúp khách hàng dễ dàng đặt món mọi lúc mọi nơi. Đồng thời triển khai hệ thống quản lý chuỗi cung ứng hiện đại.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Ra mắt nền tảng đặt món trực tuyến giúp theo dõi đơn hàng và tùy chỉnh khẩu vị tiện lợi.</p>
             </div>
           </div>
-          
-          <div class="timeline-container timeline-left" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">
+
+          <div class="timeline-container timeline-left" data-aos="fade-right" data-aos-delay="300">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="leaf" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-accent-800 text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="leaf" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2023</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Phát triển bền vững</h4>
+                  <span class="editorial-kicker text-primary-600">2023</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Phát triển bền vững</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Món Ngon Express cam kết phát triển bền vững với việc sử dụng bao bì thân thiện với môi trường, hợp tác với nông dân địa phương và triển khai các chương trình trách nhiệm xã hội.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Chuyển sang bao bì giấy giữ nhiệt sinh học và hợp tác trực tiếp với nông trại sạch địa phương.</p>
             </div>
           </div>
-          
-          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="600">
+
+          <div class="timeline-container timeline-right" data-aos="fade-left" data-aos-delay="360">
             <div class="timeline-content">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
-                  <i data-lucide="globe" class="h-6 w-6"></i>
+                <div class="w-10 h-10 bg-ink text-paper rounded-[2px] flex items-center justify-center shrink-0">
+                  <i data-lucide="globe" class="h-5 w-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-primary-600">2025</h3>
-                  <h4 class="text-lg font-semibold text-gray-800">Tầm nhìn tương lai</h4>
+                  <span class="editorial-kicker text-primary-600">2025 – 2026</span>
+                  <h3 class="font-display font-bold text-xl text-ink">Tầm nhìn tương lai</h3>
                 </div>
               </div>
-              <p class="text-gray-600">
-                Chúng tôi hướng tới mục tiêu trở thành thương hiệu ẩm thực Việt Nam hàng đầu, không chỉ trong nước mà còn vươn ra thị trường quốc tế, giới thiệu hương vị Việt Nam đến bạn bè thế giới.
-              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">Nâng chuẩn bếp mở công khai và đưa hương vị bếp Việt đến gần hơn với cộng đồng quốc tế.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Team Section -->
-    <section class="py-20 bg-gray-50 relative overflow-hidden">
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
-          <div class="inline-flex items-center px-4 py-2 bg-primary-50 rounded-full mb-6">
-            <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-            <span class="text-primary-600 font-medium text-sm">Đội ngũ của chúng tôi</span>
-          </div>
-          
-          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800 leading-tight">Những người <span class="gradient-text">làm nên</span> Món Ngon Express</h2>
-          
-          <p class="text-gray-600 leading-relaxed">
-            Đằng sau thành công của Món Ngon Express là một đội ngũ tài năng và đầy nhiệt huyết. Họ không chỉ là nhân viên mà còn là gia đình, cùng nhau chia sẻ niềm đam mê với ẩm thực Việt Nam.
-          </p>
-        </div>
-        
-        <div class="swiper team-swiper">
-          <div class="swiper-wrapper pb-10">
-            <div class="swiper-slide p-4">
-              <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
-                <div class="relative overflow-hidden">
-                  <img 
-                    src="https://i.postimg.cc/9fZ2sXgW/image.png" 
-                    alt="Nguyễn Văn Minh - Nhà sáng lập & Bếp trưởng" 
-                    class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                    <div class="p-6 w-full">
-                      <div class="flex justify-center gap-3">
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="facebook" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="instagram" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="linkedin" class="h-5 w-5"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="p-6">
-                  <h3 class="font-bold text-gray-800 text-xl mb-1">Nguyễn Văn Minh</h3>
-                  <p class="text-primary-500 text-sm mb-4">Nhà sáng lập & Bếp trưởng</p>
-                  <p class="text-gray-600 text-sm">
-                    Với hơn 20 năm kinh nghiệm, Bếp trưởng Minh là linh hồn của Món Ngon Express. Ông đã nghiên cứu và phát triển hầu hết các công thức độc đáo của nhà hàng.
-                  </p>
-                </div>
-              </div>
+    <!-- 5. Thiết kế & phát triển bởi tanbaycu (Preserved Showcase, Editorial Signature Colophon) -->
+    <section class="py-20 bg-paper-alt border-b border-ink/15">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="max-w-4xl mx-auto border border-ink bg-paper-card shadow-ink-offset grid grid-cols-1 md:grid-cols-12" data-aos="fade-up">
+          <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-ink/15">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 bg-primary-50 border border-primary-600/30 editorial-kicker text-primary-600 mb-5">
+                Nhà phát triển hệ thống
+              </span>
+              <h2 class="font-display font-bold text-3xl text-ink mb-4 leading-tight">
+                Thiết kế &amp; phát triển bởi <span class="italic text-primary-600">tanbaycu</span>
+              </h2>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+                Toàn bộ giao diện, trải nghiệm người dùng và hệ thống của Món Ngon Express được thiết kế và phát triển bởi <strong class="text-ink">tanbaycu</strong> — với mục tiêu mang đến trải nghiệm đặt đồ ăn trực tuyến mượt mà, hiện đại và thân thiện nhất.
+              </p>
             </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                <div class="relative overflow-hidden">
-                  <img 
-                    src="https://i.postimg.cc/sDjpXv5N/image.png" 
-                    alt="Trần Thị Hương - Giám đốc điều hành" 
-                    class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                    <div class="p-6 w-full">
-                      <div class="flex justify-center gap-3">
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="facebook" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="instagram" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="linkedin" class="h-5 w-5"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="p-6">
-                  <h3 class="font-bold text-gray-800 text-xl mb-1">Trần Thị Hương</h3>
-                  <p class="text-primary-500 text-sm mb-4">Giám đốc điều hành</p>
-                  <p class="text-gray-600 text-sm">
-                    Với tầm nhìn chiến lược và khả năng lãnh đạo xuất sắc, chị Hương đã đưa Món Ngon Express phát triển vượt bậc trong những năm qua.
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-                <div class="relative overflow-hidden">
-                  <img 
-                    src="https://i.postimg.cc/KYGXp7T5/image.png" 
-                    alt="Lê Quang Đạt - Giám đốc marketing" 
-                    class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                    <div class="p-6 w-full">
-                      <div class="flex justify-center gap-3">
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="facebook" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="instagram" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="linkedin" class="h-5 w-5"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="p-6">
-                  <h3 class="font-bold text-gray-800 text-xl mb-1">Lê Quang Đạt</h3>
-                  <p class="text-primary-500 text-sm mb-4">Giám đốc marketing</p>
-                  <p class="text-gray-600 text-sm">
-                    Anh Đạt là người đứng sau những chiến dịch marketing sáng tạo, giúp thương hiệu Món Ngon Express được nhiều người biết đến.
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                <div class="relative overflow-hidden">
-                  <img 
-                    src="https://i.postimg.cc/0yLnb9kK/image.png" 
-                    alt="Phạm Thanh Mai - Giám đốc chuỗi cung ứng" 
-                    class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                    <div class="p-6 w-full">
-                      <div class="flex justify-center gap-3">
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="facebook" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="instagram" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
-                          <i data-lucide="linkedin" class="h-5 w-5"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="p-6">
-                  <h3 class="font-bold text-gray-800 text-xl mb-1">Phạm Thanh Mai</h3>
-                  <p class="text-primary-500 text-sm mb-4">Giám đốc chuỗi cung ứng</p>
-                  <p class="text-gray-600 text-sm">
-                    Chị Mai đảm bảo mọi chi nhánh của Món Ngon Express đều được cung cấp nguyên liệu tươi ngon nhất, đúng tiêu chuẩn.
-                  </p>
-                </div>
-              </div>
+            <div class="pt-6 mt-6 border-t border-ink/15 font-mono text-xs text-ink-muted">
+              Đồ án — Website đặt đồ ăn nhanh trực tuyến "Món Ngon Express"
             </div>
           </div>
-          <div class="swiper-pagination"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
+
+          <div class="md:col-span-5 p-8 bg-ink text-paper flex flex-col justify-between items-center text-center">
+            <div class="w-16 h-16 bg-primary-600 text-paper rounded-[2px] border border-paper/30 flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="h-8 w-8"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-2xl text-paper">tanbaycu</h3>
+              <p class="font-mono text-xs text-secondary-300 uppercase tracking-wider mt-1">Full-stack &amp; UI/UX Designer</p>
+            </div>
+            <div class="flex justify-center gap-3 mt-6">
+              <a href="https://github.com/tanbaycu" target="_blank" rel="noopener noreferrer" aria-label="GitHub của tanbaycu" class="w-10 h-10 border border-paper/30 rounded-[2px] flex items-center justify-center text-paper/80 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors">
+                <i data-lucide="github" class="h-4 w-4"></i>
+              </a>
+              <a href="mailto:tanbaycu@gmail.com" aria-label="Email tới tanbaycu" class="w-10 h-10 border border-paper/30 rounded-[2px] flex items-center justify-center text-paper/80 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+              </a>
+              <a href="index.html" aria-label="Trang chủ Món Ngon Express" class="w-10 h-10 border border-paper/30 rounded-[2px] flex items-center justify-center text-paper/80 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors">
+                <i data-lucide="globe" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="py-20 bg-white relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-64 h-64 bg-primary-100 rounded-full -mr-32 -mt-32 opacity-70"></div>
-      <div class="absolute bottom-0 left-0 w-64 h-64 bg-yellow-100 rounded-full -ml-32 -mb-32 opacity-70"></div>
-      
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
-          <div class="inline-flex items-center px-4 py-2 bg-primary-50 rounded-full mb-6">
-            <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-            <span class="text-primary-600 font-medium text-sm">Khách hàng nói gì</span>
-          </div>
-          
-          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800 leading-tight">Những <span class="gradient-text">đánh giá</span> từ khách hàng</h2>
-          
-          <p class="text-gray-600 leading-relaxed">
-            Niềm vui lớn nhất của chúng tôi là khi thấy khách hàng hài lòng với món ăn và dịch vụ. Đây là một số đánh giá từ những khách hàng thân thiết của Món Ngon Express.
+    <!-- 6. Testimonials Swiper Section -->
+    <section class="py-20 bg-paper border-b border-ink/15">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+          <p class="editorial-kicker text-primary-600 mb-2">Góc thực khách</p>
+          <h2 class="font-display font-bold type-h2 text-ink mb-4">
+            Những <span class="italic text-primary-600">đánh giá</span> chân thực từ khách hàng
+          </h2>
+          <p class="text-ink-muted leading-relaxed">
+            Niềm vui lớn nhất của đội ngũ bếp là mỗi bữa ăn ngon miệng và trọn vẹn của gia đình bạn.
           </p>
         </div>
-        
+
         <div class="swiper testimonial-swiper">
-          <div class="swiper-wrapper pb-10">
-            <div class="swiper-slide p-4">
-              <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 border border-gray-100 h-full" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
-                <div class="flex justify-between items-start mb-6">
-                  <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full overflow-hidden">
-                      <img src="https://i.postimg.cc/VvLB36Rp/image.png" alt="Nguyễn Thành" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                      <h4 class="font-bold text-gray-800 text-lg">Nguyễn Thành</h4>
-                      <div class="flex items-center gap-1 text-amber-500">
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
+          <div class="swiper-wrapper pb-12">
+            <div class="swiper-slide p-2">
+              <div class="bg-paper-card border border-ink/20 p-7 rounded-[2px] h-full flex flex-col justify-between" data-aos="fade-up" data-aos-delay="80">
+                <div>
+                  <div class="flex justify-between items-start mb-5">
+                    <div class="flex items-center gap-3.5">
+                      <img src="https://i.postimg.cc/VvLB36Rp/image.png" alt="Nguyễn Thành" class="w-14 h-14 rounded-[2px] border border-ink/20 object-cover">
+                      <div>
+                        <h4 class="font-display font-bold text-lg text-ink">Nguyễn Thành</h4>
+                        <div class="flex items-center gap-0.5 text-secondary-600 mt-0.5">
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                        </div>
                       </div>
                     </div>
+                    <span class="font-display text-4xl text-primary-600 leading-none">“</span>
                   </div>
-                  <div class="text-primary-500 text-5xl">"</div>
+                  <p class="text-sm text-ink-soft italic leading-relaxed">
+                    Tôi là người rất kỹ tính về đồ ăn, nhưng phải công nhận Món Ngon Express làm tôi hài lòng. Cơm tấm sườn nướng thơm ngon đúng vị, sườn mềm và nước mắm vừa phải.
+                  </p>
                 </div>
-                <p class="text-gray-600 italic">
-                  Tôi là người rất kỹ tính về đồ ăn, nhưng phải công nhận Món Ngon Express làm tôi hài lòng. Cơm tấm sườn nướng ở đây thơm ngon đúng vị, sườn mềm và nước mắm chua ngọt vừa phải.
-                </p>
               </div>
             </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 border border-gray-100 h-full" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                <div class="flex justify-between items-start mb-6">
-                  <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full overflow-hidden">
-                      <img src="https://i.postimg.cc/8cKBDSX5/image.png" alt="Trần Hương" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                      <h4 class="font-bold text-gray-800 text-lg">Trần Hương</h4>
-                      <div class="flex items-center gap-1 text-amber-500">
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4"></i>
+
+            <div class="swiper-slide p-2">
+              <div class="bg-paper-card border border-ink/20 p-7 rounded-[2px] h-full flex flex-col justify-between" data-aos="fade-up" data-aos-delay="160">
+                <div>
+                  <div class="flex justify-between items-start mb-5">
+                    <div class="flex items-center gap-3.5">
+                      <img src="https://i.postimg.cc/8cKBDSX5/image.png" alt="Trần Hương" class="w-14 h-14 rounded-[2px] border border-ink/20 object-cover">
+                      <div>
+                        <h4 class="font-display font-bold text-lg text-ink">Trần Hương</h4>
+                        <div class="flex items-center gap-0.5 text-secondary-600 mt-0.5">
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 text-ink/20"></i>
+                        </div>
                       </div>
                     </div>
+                    <span class="font-display text-4xl text-primary-600 leading-none">“</span>
                   </div>
-                  <div class="text-primary-500 text-5xl">"</div>
+                  <p class="text-sm text-ink-soft italic leading-relaxed">
+                    Dịch vụ giao hàng rất nhanh và chuyên nghiệp. Đồ ăn luôn nóng hổi khi đến tay, đóng gói cẩn thận. Phở bò ở đây là món tôi hay đặt nhất.
+                  </p>
                 </div>
-                <p class="text-gray-600 italic">
-                  Dịch vụ giao hàng của Món Ngon Express rất nhanh và chuyên nghiệp. Đồ ăn luôn nóng hổi khi đến tay tôi, đóng gói cẩn thận và đầy đủ. Phở bò ở đây là món tôi hay đặt nhất.
-                </p>
               </div>
             </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 border border-gray-100 h-full" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-                <div class="flex justify-between items-start mb-6">
-                  <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full overflow-hidden">
-                      <img src="https://i.postimg.cc/FFDx0yF4/image.png" alt="Lê Minh" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                      <h4 class="font-bold text-gray-800 text-lg">Lê Minh</h4>
-                      <div class="flex items-center gap-1 text-amber-500">
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
+
+            <div class="swiper-slide p-2">
+              <div class="bg-paper-card border border-ink/20 p-7 rounded-[2px] h-full flex flex-col justify-between" data-aos="fade-up" data-aos-delay="240">
+                <div>
+                  <div class="flex justify-between items-start mb-5">
+                    <div class="flex items-center gap-3.5">
+                      <img src="https://i.postimg.cc/FFDx0yF4/image.png" alt="Lê Minh" class="w-14 h-14 rounded-[2px] border border-ink/20 object-cover">
+                      <div>
+                        <h4 class="font-display font-bold text-lg text-ink">Lê Minh</h4>
+                        <div class="flex items-center gap-0.5 text-secondary-600 mt-0.5">
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                        </div>
                       </div>
                     </div>
+                    <span class="font-display text-4xl text-primary-600 leading-none">“</span>
                   </div>
-                  <div class="text-primary-500 text-5xl">"</div>
+                  <p class="text-sm text-ink-soft italic leading-relaxed">
+                    Tôi thường xuyên đặt đồ ăn từ Món Ngon Express cho các buổi họp văn phòng. Món ăn đa dạng, đồng đều chất lượng và giá hợp lý.
+                  </p>
                 </div>
-                <p class="text-gray-600 italic">
-                  Tôi thường xuyên đặt đồ ăn từ Món Ngon Express cho các buổi họp văn phòng. Đồ ăn ngon, đa dạng và giá cả hợp lý. Nhân viên luôn thân thiện và sẵn sàng hỗ trợ khi cần.
-                </p>
               </div>
             </div>
-            
-            <div class="swiper-slide p-4">
-              <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 border border-gray-100 h-full" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                <div class="flex justify-between items-start mb-6">
-                  <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full overflow-hidden">
-                      <img src="https://i.postimg.cc/VLvWgJ5b/image.png" alt="Phạm Anh" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                      <h4 class="font-bold text-gray-800 text-lg">Phạm Anh</h4>
-                      <div class="flex items-center gap-1 text-amber-500">
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star" class="h-4 w-4 fill-amber-500"></i>
-                        <i data-lucide="star-half" class="h-4 w-4 fill-amber-500"></i>
+
+            <div class="swiper-slide p-2">
+              <div class="bg-paper-card border border-ink/20 p-7 rounded-[2px] h-full flex flex-col justify-between" data-aos="fade-up" data-aos-delay="320">
+                <div>
+                  <div class="flex justify-between items-start mb-5">
+                    <div class="flex items-center gap-3.5">
+                      <img src="https://i.postimg.cc/VLvWgJ5b/image.png" alt="Phạm Anh" class="w-14 h-14 rounded-[2px] border border-ink/20 object-cover">
+                      <div>
+                        <h4 class="font-display font-bold text-lg text-ink">Phạm Anh</h4>
+                        <div class="flex items-center gap-0.5 text-secondary-600 mt-0.5">
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                          <i data-lucide="star-half" class="h-3.5 w-3.5 fill-secondary-500"></i>
+                        </div>
                       </div>
                     </div>
+                    <span class="font-display text-4xl text-primary-600 leading-none">“</span>
                   </div>
-                  <div class="text-primary-500 text-5xl">"</div>
+                  <p class="text-sm text-ink-soft italic leading-relaxed">
+                    Bánh mì chả cá và thịt nướng ở đây giòn rụm, thịt mềm, rau sống tươi và nước sốt đậm đà. Bạn bè mình ai ăn thử cũng khen.
+                  </p>
                 </div>
-                <p class="text-gray-600 italic">
-                  Bánh mì thịt nướng ở đây là món tôi yêu thích nhất. Bánh giòn, thịt mềm, rau sống tươi và nước sốt đậm đà. Tôi đã giới thiệu cho rất nhiều bạn bè và ai cũng thích.
-                </p>
               </div>
             </div>
           </div>
@@ -1322,503 +769,205 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-r from-primary-600 to-primary-400 text-white relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10 bg-[url('https://i.postimg.cc/fR0j41cz/image.png')] bg-cover bg-center bg-fixed"></div>
-      
-      <!-- Animated blobs -->
-      <div class="blob w-[300px] h-[300px] bg-primary-300 top-0 left-0 animate-blob"></div>
-      <div class="blob w-[350px] h-[350px] bg-primary-400 bottom-0 right-0 animate-blob animation-delay-2000"></div>
-      
-      <div class="container mx-auto px-4 relative z-10">
-        <div class="max-w-3xl mx-auto text-center" data-aos="fade-up" data-aos-duration="1000">
-          <h2 class="text-3xl md:text-4xl font-bold mb-6">Trải nghiệm hương vị Việt Nam cùng Món Ngon Express</h2>
-          <p class="text-white/90 mb-8 text-lg">
-            Hãy đến và thưởng thức những món ăn ngon tuyệt vời tại nhà hàng của chúng tôi hoặc đặt hàng trực tuyến để được giao tận nơi. Món Ngon Express cam kết mang đến cho bạn trải nghiệm ẩm thực Việt Nam đích thực.
-          </p>
-          
-          <div class="flex flex-wrap justify-center gap-4">
-            <a href="menu.html" class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-4 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex items-center gap-2 group">
-              <i data-lucide="utensils" class="h-5 w-5 group-hover:animate-pulse"></i>
-              <span>Xem thực đơn</span>
-            </a>
-            <a href="lienhe.html" class="bg-primary-500 hover:bg-primary-400 text-white border border-white/20 px-8 py-4 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex items-center gap-2 group">
-              <i data-lucide="map-pin" class="h-5 w-5 group-hover:animate-pulse"></i>
-              <span>Tìm cửa hàng</span>
-            </a>
-          </div>
-          
-          <div class="mt-12 flex items-center justify-center gap-6">
-            <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-              <i data-lucide="facebook" class="h-6 w-6"></i>
-            </a>
-            <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-              <i data-lucide="instagram" class="h-6 w-6"></i>
-            </a>
-            <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-              <i data-lucide="twitter" class="h-6 w-6"></i>
-            </a>
-            <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-              <i data-lucide="youtube" class="h-6 w-6"></i>
-            </a>
-          </div>
+    <!-- 7. Final Editorial Invitation CTA -->
+    <section class="py-20 bg-primary-700 text-paper">
+      <div class="container mx-auto px-4 lg:px-8 text-center" data-aos="fade-up">
+        <p class="editorial-kicker text-secondary-200 mb-3">Đặt món ngay hôm nay</p>
+        <h2 class="font-display font-bold type-h1 text-paper mb-5 max-w-3xl mx-auto">
+          Trải nghiệm hương vị Việt Nam cùng Món Ngon Express
+        </h2>
+        <p class="text-paper/85 mb-8 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Ghé bất kỳ chi nhánh nào hoặc đặt hàng trực tuyến để nhận bữa ăn nóng hổi chuẩn bếp gia truyền ngay tại nhà.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="menu.html" class="bg-paper text-ink hover:bg-ink hover:text-paper border border-paper px-7 py-3.5 rounded-[2px] font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 transition-colors">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+            <span>Xem thực đơn</span>
+          </a>
+          <a href="lienhe.html#branches" class="bg-transparent border border-paper/45 hover:bg-paper hover:text-ink text-paper px-7 py-3.5 rounded-[2px] font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 transition-colors">
+            <i data-lucide="map-pin" class="h-4 w-4"></i>
+            <span>Tìm cửa hàng</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-gray-950 text-white border-t-4 border-primary-600 relative">
-      <!-- Decorative background pattern (optional) -->
-      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
-
-      <div class="container mx-auto px-4 py-16 relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <!-- Brand Column -->
-          <div class="md:col-span-1 space-y-6">
-            <a href="index.html" class="flex items-center gap-3 group">
-              <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-primary-500 to-primary-700 text-white rounded-full shadow-lg shadow-primary-900/50 group-hover:scale-110 transition-transform duration-300">
-                <i data-lucide="utensils" class="h-6 w-6"></i>
-              </div>
-              <div class="flex flex-col">
-                <span class="text-xl font-bold leading-none tracking-tight">Món <span class="text-primary-500">Ngon</span></span>
-                <span class="text-xs text-gray-400 font-medium tracking-widest uppercase mt-1">Express Food</span>
-              </div>
-            </a>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Trải nghiệm ẩm thực tuyệt vời ngay tại nhà. Chúng tôi cam kết mang đến những món ăn nóng hổi, vệ sinh và đậm đà hương vị Việt.
-            </p>
-            <div class="flex gap-4 pt-2">
-              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-600 hover:border-primary-600 transition-all duration-300" aria-label="Facebook">
-                <i data-lucide="facebook" class="h-5 w-5"></i>
-              </a>
-              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-pink-600 hover:border-pink-600 transition-all duration-300" aria-label="Instagram">
-                <i data-lucide="instagram" class="h-5 w-5"></i>
-              </a>
-              <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-400 hover:border-blue-400 transition-all duration-300" aria-label="Twitter">
-                <i data-lucide="twitter" class="h-5 w-5"></i>
-              </a>
+  <!-- Broadsheet Ink Footer -->
+  <footer class="bg-ink text-paper border-t-2 border-primary-600">
+    <div class="container mx-auto px-4 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="md:col-span-1 space-y-5">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
+              <i data-lucide="utensils" class="h-5 w-5"></i>
             </div>
-          </div>
-          
-          <!-- Links Column 1 -->
-          <div>
-            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
-              Thực đơn
-            </h3>
-            <ul class="space-y-3 text-sm">
-              <li>
-                <a href="menu.html?category=com" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Cơm & Cơm tấm
-                </a>
-              </li>
-              <li>
-                <a href="menu.html?category=pho" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Phở & Bún
-                </a>
-              </li>
-              <li>
-                <a href="menu.html?category=banh-mi" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Bánh mì
-                </a>
-              </li>
-              <li>
-                <a href="menu.html?category=mon-an-nhanh" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Món ăn nhanh
-                </a>
-              </li>
-              <li>
-                <a href="menu.html?category=do-uong" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Đồ uống
-                </a>
-              </li>
-              <li>
-                <a href="menu.html?category=trang-mieng" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary-500/50"></span>
-                  Tráng miệng
-                </a>
-              </li>
-            </ul>
-          </div>
-          
-          <!-- Links Column 2 -->
-          <div>
-            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
-              Khám phá
-            </h3>
-            <ul class="space-y-3 text-sm">
-              <li>
-                <a href="#" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  Tuyển dụng
-                </a>
-              </li>
-              <li>
-                <a href="lienhe.html" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  Liên hệ
-                </a>
-              </li>
-              <li>
-                <a href="shop.html" class="text-gray-400 hover:text-primary-400 transition-all hover:translate-x-1 flex items-center gap-2">
-                  Cửa hàng
-                </a>
-              </li>
-            </ul>
-          </div>
-          
-          <!-- Newsletter Column -->
-          <div>
-            <h3 class="font-bold text-lg mb-6 text-white flex items-center gap-2 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-1 after:bg-primary-500 after:rounded-full">
-              Kết nối
-            </h3>
-            <p class="text-gray-400 text-sm mb-4">
-              Nhận voucher giảm giá 50% cho đơn hàng đầu tiên khi đăng ký.
-            </p>
-            <div class="relative group">
-              <input 
-                type="email" 
-                placeholder="Email của bạn..." 
-                class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-600 transition-all"
-              >
-              <button class="absolute right-1 top-1 bottom-1 bg-primary-600 hover:bg-primary-700 text-white px-4 rounded-md font-medium transition-colors text-sm">
-                Gửi
-              </button>
+            <div class="flex flex-col leading-none">
+              <span class="font-display text-xl font-bold text-paper">Món <span class="italic text-primary-400">Ngon</span></span>
+              <span class="editorial-kicker text-[9px] text-paper/60 mt-1">Express Food</span>
             </div>
-            
-            <div class="mt-8 space-y-3">
-              <div class="flex items-start gap-3">
-                <i data-lucide="headphones" class="h-5 w-5 text-primary-500 mt-1"></i>
-                <div>
-                  <p class="text-xs text-gray-500 uppercase font-bold">Hotline</p>
-                  <a href="tel:1900123456" class="text-white hover:text-primary-400 font-medium transition-colors">1900 123 456</a>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <i data-lucide="mail" class="h-5 w-5 text-primary-500 mt-1"></i>
-                <div>
-                  <p class="text-xs text-gray-500 uppercase font-bold">Email</p>
-                  <a href="mailto:contact@monngon.com" class="text-white hover:text-primary-400 font-medium transition-colors">contact@monngon.com</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="border-t border-gray-800 my-10"></div>
-        
-        <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
-          <p class="text-gray-500">
-            © 2026 Món Ngon Express. Made by <span class="text-white font-medium">MNE Teams</span>.
+          </a>
+          <p class="text-paper/70 text-sm leading-relaxed">
+            Trải nghiệm ẩm thực Việt Nam nóng hổi, chuẩn vị và tinh tế giao đến tận bàn ăn gia đình bạn.
           </p>
-          <div class="flex items-center gap-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" class="h-3 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Visa">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Mastercard">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/2560px-PayPal.svg.png" class="h-4 opacity-50 grayscale hover:grayscale-0 transition-all" alt="Paypal">
+        </div>
+
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-5">Thực đơn</h3>
+          <ul class="space-y-3 text-sm text-paper/75">
+            <li><a href="menu.html?category=com" class="hover:text-paper transition-colors">Cơm &amp; Cơm tấm</a></li>
+            <li><a href="menu.html?category=pho" class="hover:text-paper transition-colors">Phở &amp; Bún</a></li>
+            <li><a href="menu.html?category=banh-mi" class="hover:text-paper transition-colors">Bánh mì</a></li>
+            <li><a href="menu.html?category=mon-an-nhanh" class="hover:text-paper transition-colors">Món ăn nhanh</a></li>
+            <li><a href="menu.html?category=do-uong" class="hover:text-paper transition-colors">Đồ uống</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-5">Khám phá</h3>
+          <ul class="space-y-3 text-sm text-paper/75">
+            <li><a href="gioithieu.html" class="hover:text-paper transition-colors">Về chúng tôi</a></li>
+            <li><a href="shop.html" class="hover:text-paper transition-colors">Cửa hàng tiện lợi</a></li>
+            <li><a href="lienhe.html#branches" class="hover:text-paper transition-colors">Hệ thống chi nhánh</a></li>
+            <li><a href="lienhe.html" class="hover:text-paper transition-colors">Liên hệ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="editorial-kicker text-secondary-300 mb-5">Kết nối nhanh</h3>
+          <form class="relative js-newsletter-form" novalidate>
+            <label for="footer-newsletter-email" class="sr-only">Email đăng ký nhận tin</label>
+            <input
+              id="footer-newsletter-email"
+              type="email"
+              placeholder="Email của bạn..."
+              aria-label="Email đăng ký nhận tin"
+              class="w-full px-3.5 py-3 bg-paper/5 border border-paper/20 rounded-[2px] focus:outline-none focus:border-primary-400 text-paper placeholder-paper/45 text-sm"
+            >
+            <button type="submit" class="absolute right-1 top-1 bottom-1 bg-primary-600 hover:bg-primary-700 text-paper px-4 rounded-[2px] font-mono text-xs uppercase font-semibold transition-colors">Gửi</button>
+          </form>
+          <div class="mt-6 space-y-2.5 text-sm text-paper/80">
+            <p class="font-mono"><i data-lucide="headphones" class="h-4 w-4 inline mr-2 text-primary-400"></i>1900 123 456</p>
+            <p><i data-lucide="mail" class="h-4 w-4 inline mr-2 text-primary-400"></i>contact@monngon.com</p>
           </div>
         </div>
       </div>
-    </footer>
 
-  <!-- Back to top button -->
-  <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary-600 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 z-40">
+      <div class="border-t border-paper/15 my-10"></div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
+        <p>© 2026 Món Ngon Express. Thiết kế bởi <span class="text-paper font-semibold">tanbaycu</span>.</p>
+        <div class="flex items-center gap-4">
+          <img src="images/ui/visa.svg" class="h-4 opacity-75" alt="Visa">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-75" alt="Mastercard">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-75" alt="PayPal">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
+    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
+      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thông báo</h4>
+      <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
+    </div>
+    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
+
+  <!-- Back to Top -->
+  <button type="button" id="back-to-top" class="fixed bottom-6 right-6 bg-ink text-paper border border-ink p-3 rounded-[2px] shadow-ink-offset-sm opacity-0 invisible translate-y-10 transition-all duration-300 hover:bg-primary-600 hover:border-primary-600 z-40" aria-label="Cuộn lên đầu trang">
     <i data-lucide="chevron-up" class="h-5 w-5"></i>
   </button>
 
-  <!-- Initialize Lucide Icons -->
-  <script>
-    lucide.createIcons();
-  </script>
-
-  <!-- Initialize AOS Animation -->
-  <script>
-    AOS.init({
-      duration: 800,
-      easing: 'ease-out-cubic',
-      once: false,
-      mirror: true
-    });
-  </script>
-
-  <!-- Initialize Swiper -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Team Swiper
-      const teamSwiper = new Swiper('.team-swiper', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 4,
-          },
-        },
-      });
-      
-      // Testimonial Swiper
-      const testimonialSwiper = new Swiper('.testimonial-swiper', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 3,
-          },
-        },
-        autoplay: {
-          delay: 5000,
-          disableOnInteraction: false,
-        },
-      });
-    });
-  </script>
-
-  <!-- JavaScript for Interactivity -->
-  <script>
-    // Mobile Menu Toggle
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const closeMobileMenuButton = document.getElementById('close-mobile-menu');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuContainer = document.getElementById('mobile-menu-container');
-
-    mobileMenuButton.addEventListener('click', () => {
-      mobileMenu.classList.remove('hidden');
-      setTimeout(() => {
-        mobileMenuContainer.classList.remove('-translate-x-full');
-      }, 10);
-    });
-
-    function closeMobileMenu() {
-      mobileMenuContainer.classList.add('-translate-x-full');
-      setTimeout(() => {
-        mobileMenu.classList.add('hidden');
-      }, 300);
-    }
-
-    closeMobileMenuButton.addEventListener('click', closeMobileMenu);
-    mobileMenu.addEventListener('click', (e) => {
-      if (e.target === mobileMenu) {
-        closeMobileMenu();
-      }
-    });
-
-    // Back to top button
-    const backToTopButton = document.getElementById('back-to-top');
-    
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTopButton.classList.remove('opacity-0', 'invisible');
-        backToTopButton.classList.add('opacity-100', 'visible');
-      } else {
-        backToTopButton.classList.add('opacity-0', 'invisible');
-        backToTopButton.classList.remove('opacity-100', 'visible');
-      }
-    });
-    
-    backToTopButton.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
-
-    // Cart Count
-    function updateCartCount() {
-      const cartCount = document.getElementById('cart-count');
-      const cart = JSON.parse(localStorage.getItem('cart')) || [];
-      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-      
-      cartCount.textContent = totalItems;
-      
-      if (totalItems === 0) {
-        cartCount.classList.add('hidden');
-      } else {
-        cartCount.classList.remove('hidden');
-      }
-    }
-
-    // Update cart count on page load
-    document.addEventListener('DOMContentLoaded', () => {
-      updateCartCount();
-    });
-  </script>
-  <script src="init-lucide.js"></script>
-  <script src="auth.js"></script>
-  <!-- Ultimate Gift Modal (Premium Landscape) -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 transition-all duration-500">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500" onclick="toggleGiftModal()"></div>
-    
-    <!-- Modal Content -->
-    <div class="relative w-[95vw] max-w-3xl bg-white rounded-3xl shadow-2xl transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row border border-white/20">
-      
-      <!-- Close Button -->
-      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-30 p-2 bg-white/50 hover:bg-white rounded-full transition-all backdrop-blur-sm" onclick="toggleGiftModal()">
-        <i data-lucide="x" class="h-6 w-6"></i>
+  <!-- Editorial Gift Modal -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
+    <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
+    <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
+      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà ưu đãi">
+        <i data-lucide="x" class="h-5 w-5"></i>
       </button>
-      
-      <!-- Left: Image & Atmosphere -->
-      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden group">
-        <!-- Main Image -->
-        <img src="https://i.pinimg.com/736x/bc/7a/c1/bc7ac1958ab65fe4059a3fcc2c2e9493.jpg" alt="Special Gift" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        
-        <!-- Bottom Text -->
-        <div class="absolute bottom-6 left-6 text-white z-10">
-          <p class="text-sm font-medium opacity-90 tracking-wide uppercase mb-1">Dành riêng cho bạn</p>
-          <p class="text-2xl font-bold leading-tight">Món ngon<br>Mỗi ngày</p>
+      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
+        <img src="images/banners/hero-banner.jpg" alt="Quà tặng đặc biệt" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 text-paper z-10">
+          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Dành riêng cho bạn</p>
+          <p class="font-display font-bold text-2xl leading-tight">Món ngon<br>Mỗi ngày</p>
         </div>
       </div>
-
-      <!-- Right: Content -->
-      <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col justify-center text-left relative bg-white">
-        <!-- Decorative Floating Marks -->
-        <div class="absolute -top-6 -right-6 text-red-500/10 text-8xl font-black rotate-12 select-none pointer-events-none">!</div>
-        <div class="absolute bottom-4 left-4 text-orange-400/10 text-8xl font-black -rotate-12 select-none pointer-events-none">?</div>
-
-        <div class="mb-8 relative z-10">
-           <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-wider mb-4 border border-red-100 uppercase">
-             <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-             Ưu đãi độc quyền
-           </span>
-           <h4 class="font-bold text-gray-900 text-3xl mb-3 leading-tight">Quà gặp mặt xịn xò!</h4>
-           <p class="text-gray-500 font-medium leading-relaxed">Nhận ngay ưu đãi <span class="text-red-600 font-bold">giảm 43%</span> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
-        </div>
-        
-        <!-- Coupon Box -->
-        <div id="coupon-box" class="relative flex items-stretch border-2 border-dashed border-red-200 rounded-xl overflow-hidden bg-red-50/30 mb-8 group/coupon hover:border-red-500 transition-all duration-300 cursor-pointer" onclick="copyCode('12A4')">
-           <div class="flex-1 p-4 flex flex-col justify-center transition-colors">
-              <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mã giảm giá</span>
-              <span class="text-3xl font-black text-red-600 font-mono tracking-wide group-hover/coupon:scale-105 transition-transform origin-left">12A4</span>
-           </div>
-           <div class="bg-white border-l-2 border-dashed border-red-200 flex flex-col items-center justify-center px-6 transition-colors group-hover/coupon:bg-red-50 group-hover/coupon:border-red-500">
-              <i data-lucide="copy" class="h-6 w-6 text-gray-400 group-hover/coupon:text-red-500 transition-all duration-300"></i>
-              <span class="text-[10px] text-gray-400 font-bold mt-1 group-hover/coupon:text-red-500 uppercase transition-colors">Copy</span>
-           </div>
-           
-           <!-- Success Overlay (Slide Up) -->
-           <div id="copy-success" class="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white transform translate-y-full transition-transform duration-300 z-20">
-              <div class="flex items-center gap-2">
-                <div class="bg-white/20 p-1 rounded-full"><i data-lucide="check" class="h-6 w-6"></i></div>
-                <span class="font-bold text-lg">Đã lưu mã!</span>
-              </div>
-           </div>
-        </div>
-        
-        <a href="menu.html" class="relative overflow-hidden w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 text-lg group/btn" onclick="toggleGiftModal()">
-          <span class="relative z-10">Dùng ngay kẻo lỡ</span>
-          <i data-lucide="arrow-right" class="relative z-10 h-5 w-5 group-hover/btn:translate-x-1 transition-transform"></i>
-          <!-- Button Glow Effect -->
-          <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-red-600 to-red-700 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+      <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
+        <span class="inline-flex items-center gap-1.5 py-1 px-2.5 bg-primary-50 border border-primary-600/30 editorial-kicker text-primary-600 w-fit mb-4">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          Ưu đãi độc quyền
+        </span>
+        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
+        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 group/coupon hover:border-primary-600 transition-colors cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
+          <div class="flex-1 p-4 flex flex-col justify-center">
+            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">Mã giảm giá</span>
+            <span class="text-3xl font-black text-primary-600 font-mono tracking-wider">12A4</span>
+          </div>
+          <div class="bg-paper-card border-l-2 border-dashed border-ink/25 flex flex-col items-center justify-center px-6 group-hover/coupon:bg-primary-600 group-hover/coupon:text-paper transition-colors">
+            <i data-lucide="copy" class="h-5 w-5"></i>
+            <span class="font-mono text-[10px] font-bold mt-1 uppercase">Copy</span>
+          </div>
+          <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span class="font-mono font-bold text-sm uppercase tracking-wider">Đã lưu mã!</span>
+            </div>
+          </div>
+        </button>
+        <a href="menu.html" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
+          <span>Dùng ngay kẻo lỡ</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
       </div>
     </div>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+  <script src="init-lucide.js"></script>
+
+  <!-- Initialize AOS Animation & Swiper -->
   <script>
-    // Initialize Lenis Smooth Scroll
-    const lenis = new Lenis({
-       duration: 1.2,
-       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-       direction: 'vertical',
-       gestureDirection: 'vertical',
-       smooth: true,
-       mouseMultiplier: 1,
-       smoothTouch: false,
-       touchMultiplier: 2,
+    if (window.AOS) {
+      AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 60
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.Swiper) {
+        new Swiper('.testimonial-swiper', {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true
+          },
+          breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+          },
+          autoplay: {
+            delay: 5000,
+            disableOnInteraction: false
+          }
+        });
+      }
     });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Initialize Lucide icons
-    lucide.createIcons();
-    
-    // Modal Functions
-    function toggleGiftModal() {
-        const modal = document.getElementById('gift-tooltip');
-        if(!modal) return;
-        
-        if (modal.classList.contains('invisible')) {
-            // Open
-            modal.classList.remove('invisible', 'opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-95');
-            modal.querySelector('.transform').classList.add('scale-100');
-        } else {
-            // Close
-            modal.classList.add('opacity-0');
-            modal.querySelector('.transform').classList.remove('scale-100');
-            modal.querySelector('.transform').classList.add('scale-95');
-            setTimeout(() => {
-            modal.classList.add('invisible');
-            }, 300);
-        }
-    }
-
-    function copyCode(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(() => showCopySuccess(text), (err) => fallbackCopy(text));
-        } else {
-            fallbackCopy(text);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showCopySuccess(text);
-        } catch (err) {
-            console.error('Fallback: Oops, unable to copy', err);
-        }
-        document.body.removeChild(textArea);
-    }
-
-    function showCopySuccess(text) {
-        const successOverlay = document.getElementById('copy-success');
-        
-        if(successOverlay) {
-            successOverlay.style.transform = 'translateY(0)';
-            setTimeout(() => {
-                successOverlay.style.transform = 'translateY(100%)';
-            }, 2000);
-        }
-    }
   </script>
 </body>
 </html>
-
