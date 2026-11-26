@@ -15,11 +15,15 @@ function escapeHtml(text) {
 }
 
 function buildAvatarUrl(name) {
-  return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || "User")}&background=ff5252&color=fff`;
+  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(name || "Khach")}&size=128&backgroundColor=f7d2d4,faebc8,d1e6dd`;
 }
 
 function getSafeAvatarUrl(avatar, name) {
-  if (typeof avatar === "string" && /^https?:\/\/|^images\//i.test(avatar.trim())) {
+  if (
+    typeof avatar === "string" &&
+    /^https?:\/\/|^images\//i.test(avatar.trim()) &&
+    !avatar.includes("ui-avatars.com")
+  ) {
     return escapeHtml(avatar.trim());
   }
   return escapeHtml(buildAvatarUrl(name));

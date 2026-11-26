@@ -6,7 +6,7 @@ const products = {
     price: 55000,
     originalPrice: 65000,
     badge: "hot",
-    image: "https://i.postimg.cc/HxjtFcGM/image.png",
+    image: "images/external/com-suon.jpg",
     category: "com",
     description:
       "Cơm tấm với sườn nướng thơm ngon, kèm đồ chua và nước mắm truyền thống",
@@ -15,10 +15,10 @@ const products = {
     tags: ["bestseller"],
     dietary: ["meat"],
     images: [
-      "https://i.postimg.cc/HxjtFcGM/image.png",
-      "https://i.postimg.cc/zXc5PTQT/mon-com-tam.jpg",
-      "https://i.postimg.cc/N0htQBBM/Cach-lam-com-tam-suon-bi-174771141-10222974590285980-4766378650033100313-n-1620088151-815-width2048h.jpg",
-      "https://i.postimg.cc/52Q1c6cT/7-Hoan-thien-thanh-pham-1-6244-1709800134.jpg",
+      "images/external/com-suon.jpg",
+      "images/external/com-tam-2.jpg",
+      "images/external/com-tam-3.jpg",
+      "images/external/com-tam-4.jpg",
     ],
     longDescription: `
       <p class="mb-4"><strong>Cơm tấm sườn nướng</strong> là món ăn đặc sản "huyền thoại" của Sài Gòn, mang hương vị đậm đà khó quên.</p>
@@ -160,7 +160,7 @@ const products = {
     price: 65000,
     originalPrice: 75000,
     badge: "hot",
-    image: "https://i.postimg.cc/0QZcXyrB/image.png",
+    image: "images/external/pho-bo.jpg",
     category: "pho",
     description: "Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm",
     rating: 4.8,
@@ -168,7 +168,7 @@ const products = {
     tags: ["bestseller"],
     dietary: ["meat"],
     images: [
-      "https://i.postimg.cc/0QZcXyrB/image.png",
+      "images/external/pho-bo.jpg",
       "https://cdn.tgdd.vn/2021/07/CookProduct/1200-1200x676-18.jpg",
       "https://static.vinwonders.com/production/pho-bo-ha-noi-1.jpg",
     ],
@@ -468,7 +468,7 @@ const products = {
     price: 45000,
     originalPrice: 55000,
     badge: "hot",
-    image: "https://i.postimg.cc/N0sXJ7TQ/image.png",
+    image: "images/external/burger-ga.jpg",
     category: "mon-an-nhanh",
     description:
       "Burger với thịt gà chiên giòn rụm, rau xà lách tươi và sốt mayonnaise béo ngậy.",
@@ -492,7 +492,7 @@ const products = {
       "Tương cà",
     ],
     images: [
-      "https://i.postimg.cc/N0sXJ7TQ/image.png",
+      "images/external/burger-ga.jpg",
       "images/fastfood/burger-ga-2.jpg",
       "images/fastfood/burger-ga-3.jpg",
     ],
@@ -517,7 +517,7 @@ const products = {
     price: 129000,
     originalPrice: 155000,
     badge: "hot",
-    image: "https://i.postimg.cc/tgBxLZtW/image.png",
+    image: "images/external/pizza-hai-san.jpg",
     category: "mon-an-nhanh",
     description:
       "Đế bánh nướng giòn tan, phủ đầy tôm tươi, mực giòn và phô mai Mozzarella thượng hạng.",
@@ -541,7 +541,7 @@ const products = {
       "Ớt chuông, Hành tây",
     ],
     images: [
-      "https://i.postimg.cc/tgBxLZtW/image.png",
+      "images/external/pizza-hai-san.jpg",
       "images/fastfood/pizza-hai-san-2.jpg",
       "images/fastfood/pizza-hai-san-3.jpg",
     ],
@@ -617,7 +617,7 @@ const products = {
     price: 35000,
     originalPrice: 42000,
     badge: "hot",
-    image: "https://i.postimg.cc/6Qbcx5d2/image.png",
+    image: "images/external/tra-sua.jpg",
     category: "do-uong",
     description:
       "Trà đen ủ lạnh 12h kết hợp sữa tươi thanh trùng và trân châu đường đen dẻo dai.",
@@ -639,7 +639,7 @@ const products = {
       "Trân châu Tapioca",
     ],
     images: [
-      "https://i.postimg.cc/6Qbcx5d2/image.png",
+      "images/external/tra-sua.jpg",
       "images/drinks/tra-sua-2.jpg",
       "images/drinks/tra-sua-3.jpg",
     ],
@@ -677,7 +677,7 @@ const products = {
     price: 29000,
     originalPrice: 35000,
     badge: "hot",
-    image: "https://i.postimg.cc/63N33CVD/image.png",
+    image: "images/external/ca-phe-sua-da.jpg",
     category: "do-uong",
     description:
       "Cà phê rang xay nguyên chất pha phin truyền thống, kết hợp cùng sữa đặc béo ngậy.",
@@ -694,7 +694,7 @@ const products = {
     tags: ["bestseller", "traditional"],
     ingredients: ["Cà phê rang mộc", "Sữa đặc béo", "Đá viên tinh khiết"],
     images: [
-      "https://i.postimg.cc/63N33CVD/image.png",
+      "images/external/ca-phe-sua-da.jpg",
       "images/drinks/ca-phe-sua-da-2.jpg",
       "images/drinks/ca-phe-sua-da-3.jpg",
     ],

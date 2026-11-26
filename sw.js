@@ -3,7 +3,7 @@
  * Stale-while-revalidate for static assets; network-first with offline fallback for navigation.
  */
 
-const CACHE_NAME = 'mne-v2';
+const CACHE_NAME = 'mne-v3';
 const STATIC_ASSETS = [
   '/index.html',
   '/menu.html',
