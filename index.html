@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -86,7 +86,7 @@
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <!-- Editorial Google Fonts: Playfair Display + Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,11 +95,17 @@
 
   <!-- PWA Manifest & Theme Color -->
   <meta name="theme-color" content="#C8232C">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.json">
 
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -144,7 +150,7 @@
         </div>
 
         <nav class="hidden md:flex items-center gap-8" aria-label="Äiá»u hÆ°á»›ng chÃ­nh">
-          <a href="index.html" class="editorial-link text-sm font-semibold text-primary-600 border-b border-primary-600 pb-0.5">
+          <a href="index.html" class="editorial-link text-sm font-semibold text-primary-600">
             Trang chá»§
           </a>
           <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">
@@ -360,10 +366,10 @@
             <!-- Social Proof Bar -->
             <div class="flex items-center gap-4 pt-2 border-t border-ink/15">
               <div class="flex -space-x-2">
-                <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover">
-                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover">
-                <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover">
+                <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover" loading="lazy">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover" loading="lazy">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover" loading="lazy">
+                <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="KhÃ¡ch hÃ ng" class="w-10 h-10 rounded-[2px] border border-ink object-cover" loading="lazy">
               </div>
               <div>
                 <div class="flex items-center gap-1 text-secondary-600">
@@ -421,7 +427,7 @@
           <!-- Chapter 01 Flagship Large Vertical Card (5 cols) -->
           <a href="menu.html?category=com" class="lg:col-span-5 group border border-ink bg-paper-card flex flex-col overflow-hidden hover:-translate-y-1 transition-all duration-300 hover:shadow-ink-offset" data-reveal>
             <div class="relative flex-1 min-h-[280px] lg:min-h-[380px] overflow-hidden border-b border-ink/15">
-              <img src="https://i.postimg.cc/Zn233C28/image.png" alt="CÆ¡m & CÆ¡m táº¥m" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <img src="https://i.postimg.cc/Zn233C28/image.png" alt="CÆ¡m & CÆ¡m táº¥m" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
               <span class="absolute top-4 left-4 px-2.5 py-1 bg-ink text-paper editorial-kicker text-[10px]">ChÆ°Æ¡ng 01</span>
             </div>
             <div class="p-6 flex items-end justify-between gap-4 bg-paper-card">
@@ -439,7 +445,7 @@
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <a href="menu.html?category=pho" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
               <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="https://i.postimg.cc/Z5kp5vrZ/image.png" alt="Phá»Ÿ & BÃºn" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="https://i.postimg.cc/Z5kp5vrZ/image.png" alt="Phá»Ÿ & BÃºn" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                 <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">02</span>
               </div>
               <div class="p-5 flex items-center justify-between gap-3">
@@ -453,7 +459,7 @@
 
             <a href="menu.html?category=banh-mi" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
               <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="https://i.postimg.cc/y6Pw27wB/image.png" alt="BÃ¡nh mÃ¬" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="https://i.postimg.cc/y6Pw27wB/image.png" alt="BÃ¡nh mÃ¬" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                 <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">03</span>
               </div>
               <div class="p-5 flex items-center justify-between gap-3">
@@ -467,7 +473,7 @@
 
             <a href="menu.html?category=mon-an-nhanh" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
               <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="https://i.postimg.cc/YC4Z4Yjq/image.png" alt="MÃ³n Äƒn nhanh" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="https://i.postimg.cc/YC4Z4Yjq/image.png" alt="MÃ³n Äƒn nhanh" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                 <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">04</span>
               </div>
               <div class="p-5 flex items-center justify-between gap-3">
@@ -481,7 +487,7 @@
 
             <a href="menu.html?category=do-uong" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
               <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="https://i.postimg.cc/c6GC0YPb/image.png" alt="Äá»“ uá»‘ng" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="https://i.postimg.cc/c6GC0YPb/image.png" alt="Äá»“ uá»‘ng" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                 <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">05</span>
               </div>
               <div class="p-5 flex items-center justify-between gap-3">
@@ -517,7 +523,7 @@
           <article class="lg:col-span-7 border border-ink bg-paper-card grid grid-cols-1 md:grid-cols-12 overflow-hidden group hover:shadow-ink-offset transition-all duration-300" data-reveal>
             <div class="md:col-span-7 relative min-h-[260px] overflow-hidden border-b md:border-b-0 md:border-r border-ink/15">
               <a href="product.html?id=com-suon" class="block w-full h-full">
-                <img src="https://i.postimg.cc/HxjtFcGM/image.png" alt="CÆ¡m táº¥m sÆ°á»n nÆ°á»›ng" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <img src="https://i.postimg.cc/HxjtFcGM/image.png" alt="CÆ¡m táº¥m sÆ°á»n nÆ°á»›ng" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-primary-600 text-paper editorial-kicker text-[10px] px-2.5 py-1">BÃ¡n cháº¡y #1</span>
               <button type="button" data-wishlist-id="com-suon" aria-label="ThÃªm CÆ¡m táº¥m sÆ°á»n nÆ°á»›ng vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:border-ink transition-colors">
@@ -561,7 +567,7 @@
           <article class="lg:col-span-5 border border-ink bg-paper-card flex flex-col overflow-hidden group hover:shadow-ink-offset transition-all duration-300" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/15">
               <a href="product.html?id=pho-bo" class="block w-full h-full">
-                <img src="https://i.postimg.cc/0QZcXyrB/image.png" alt="Phá»Ÿ bÃ² tÃ¡i náº¡m" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <img src="https://i.postimg.cc/0QZcXyrB/image.png" alt="Phá»Ÿ bÃ² tÃ¡i náº¡m" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-accent-700 text-paper editorial-kicker text-[10px] px-2.5 py-1">NÆ°á»›c dÃ¹ng 24h</span>
               <button type="button" data-wishlist-id="pho-bo" aria-label="ThÃªm Phá»Ÿ bÃ² tÃ¡i náº¡m vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:border-ink transition-colors">
@@ -605,7 +611,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=banh-mi-thit" class="block w-full h-full">
-                <img src="images/banh-mi/banh-mi-thit-2.jpg" alt="BÃ¡nh mÃ¬ thá»‹t" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/banh-mi/banh-mi-thit-2.jpg" alt="BÃ¡nh mÃ¬ thá»‹t" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-secondary-600 text-paper editorial-kicker text-[10px] px-2 py-1">-15%</span>
               <button type="button" data-wishlist-id="banh-mi-thit" aria-label="ThÃªm BÃ¡nh mÃ¬ thá»‹t vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -645,7 +651,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=bun-cha" class="block w-full h-full">
-                <img src="images/bun-cha/bun-cha-1.jpg" alt="BÃºn cháº£ HÃ  Ná»™i" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/bun-cha/bun-cha-1.jpg" alt="BÃºn cháº£ HÃ  Ná»™i" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-ink text-paper editorial-kicker text-[10px] px-2 py-1">Must Try</span>
               <button type="button" data-wishlist-id="bun-cha" aria-label="ThÃªm BÃºn cháº£ HÃ  Ná»™i vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -683,7 +689,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=com-ga" class="block w-full h-full">
-                <img src="images/com/com-ga-2.jpg" alt="CÆ¡m gÃ  xá»‘i má»¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/com/com-ga-2.jpg" alt="CÆ¡m gÃ  xá»‘i má»¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-primary-600 text-paper editorial-kicker text-[10px] px-2 py-1">GiÃ²n rá»¥m</span>
               <button type="button" data-wishlist-id="com-ga" aria-label="ThÃªm CÆ¡m gÃ  xá»‘i má»¡ vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -720,7 +726,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=banh-mi-cha-ca" class="block w-full h-full">
-                <img src="images/banh-mi/banh-mi-cha-ca-1.jpg" alt="BÃ¡nh mÃ¬ cháº£ cÃ¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/banh-mi/banh-mi-cha-ca-1.jpg" alt="BÃ¡nh mÃ¬ cháº£ cÃ¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-accent-700 text-paper editorial-kicker text-[10px] px-2 py-1">Vá»‹ biá»ƒn</span>
               <button type="button" data-wishlist-id="banh-mi-cha-ca" aria-label="ThÃªm BÃ¡nh mÃ¬ cháº£ cÃ¡ vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -758,7 +764,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=tra-sua" class="block w-full h-full">
-                <img src="images/drinks/tra-sua-2.jpg" alt="TrÃ  Sá»¯a TrÃ¢n ChÃ¢u" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/drinks/tra-sua-2.jpg" alt="TrÃ  Sá»¯a TrÃ¢n ChÃ¢u" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-secondary-600 text-paper editorial-kicker text-[10px] px-2 py-1">YÃªu thÃ­ch</span>
               <button type="button" data-wishlist-id="tra-sua" aria-label="ThÃªm TrÃ  Sá»¯a TrÃ¢n ChÃ¢u vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -795,7 +801,7 @@
           <article class="bg-paper-card flex flex-col group" data-reveal>
             <div class="relative h-56 overflow-hidden border-b border-ink/10">
               <a href="product.html?id=ca-phe-sua-da" class="block w-full h-full">
-                <img src="images/drinks/ca-phe-sua-da-2.jpg" alt="CÃ  PhÃª Sá»¯a ÄÃ¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="images/drinks/ca-phe-sua-da-2.jpg" alt="CÃ  PhÃª Sá»¯a ÄÃ¡" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
               </a>
               <span class="absolute top-3 left-3 bg-ink-soft text-paper editorial-kicker text-[10px] px-2 py-1">Äáº­m Ä‘Ã </span>
               <button type="button" data-wishlist-id="ca-phe-sua-da" aria-label="ThÃªm CÃ  PhÃª Sá»¯a ÄÃ¡ vÃ o yÃªu thÃ­ch" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
@@ -918,7 +924,7 @@
               </p>
             </div>
             <footer class="flex items-center gap-4 pt-8 mt-8 border-t border-paper/15">
-              <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="Nguyá»…n Thá»‹ HÆ°Æ¡ng" class="w-12 h-12 rounded-[2px] border border-paper/30 object-cover">
+              <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="Nguyá»…n Thá»‹ HÆ°Æ¡ng" class="w-12 h-12 rounded-[2px] border border-paper/30 object-cover" loading="lazy">
               <div>
                 <p class="font-semibold text-paper">Nguyá»…n Thá»‹ HÆ°Æ¡ng</p>
                 <p class="font-mono text-xs text-paper/65">KhÃ¡ch hÃ ng thÃ¢n thiáº¿t Â· Q.1</p>
@@ -942,7 +948,7 @@
                 </p>
               </div>
               <footer class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
-                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Tráº§n VÄƒn Minh" class="w-10 h-10 rounded-[2px] border border-ink/20 object-cover">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Tráº§n VÄƒn Minh" class="w-10 h-10 rounded-[2px] border border-ink/20 object-cover" loading="lazy">
                 <div>
                   <p class="font-semibold text-sm text-ink">Tráº§n VÄƒn Minh</p>
                   <p class="font-mono text-[11px] text-ink-muted">KhÃ¡ch hÃ ng má»›i Â· Q.7</p>
@@ -964,7 +970,7 @@
                 </p>
               </div>
               <footer class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="LÃª Thá»‹ Mai Anh" class="w-10 h-10 rounded-[2px] border border-ink/20 object-cover">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="LÃª Thá»‹ Mai Anh" class="w-10 h-10 rounded-[2px] border border-ink/20 object-cover" loading="lazy">
                 <div>
                   <p class="font-semibold text-sm text-ink">LÃª Thá»‹ Mai Anh</p>
                   <p class="font-mono text-[11px] text-ink-muted">KhÃ¡ch hÃ ng doanh nghiá»‡p</p>
@@ -1018,8 +1024,7 @@
               <img
                 src="images/banners/app-preview.jpg"
                 alt="á»¨ng dá»¥ng MÃ³n Ngon Express"
-                class="w-64 sm:w-72 h-auto object-cover"
-              >
+                class="w-64 sm:w-72 h-auto object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -1167,9 +1172,9 @@
       <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
         <p>Â© 2026 MÃ³n Ngon Express. Thiáº¿t káº¿ bá»Ÿi <span class="text-paper font-semibold">tanbaycu</span>.</p>
         <div class="flex items-center gap-4">
-          <img src="images/ui/visa.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="Visa">
-          <img src="images/ui/mastercard.svg" class="h-5 opacity-75 hover:opacity-100 transition-opacity" alt="Mastercard">
-          <img src="images/ui/paypal.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="PayPal">
+          <img src="images/ui/visa.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="Visa" loading="lazy">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-75 hover:opacity-100 transition-opacity" alt="Mastercard" loading="lazy">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="PayPal" loading="lazy">
         </div>
       </div>
     </div>
@@ -1204,7 +1209,7 @@
       </button>
 
       <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
-        <img src="images/banners/hero-banner.jpg" alt="Æ¯u Ä‘Ã£i Ä‘áº·c biá»‡t MÃ³n Ngon Express" class="absolute inset-0 w-full h-full object-cover">
+        <img src="images/banners/hero-banner.jpg" alt="Æ¯u Ä‘Ã£i Ä‘áº·c biá»‡t MÃ³n Ngon Express" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
         <div class="absolute bottom-5 left-5 text-paper z-10">
           <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Tháº» má»i Ä‘áº§u báº¿p</p>
@@ -1252,7 +1257,6 @@
   <script src="mne-fx.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
-  <script src="init-lucide.js"></script>
 
   <!-- Homepage Actions (Quick Add, Wishlist, App Download) -->
   <script>

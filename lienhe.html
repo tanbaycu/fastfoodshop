@@ -1,8 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C8232C">
   <title>LiÃªn há»‡ &amp; Chi nhÃ¡nh - MÃ³n Ngon Express</title>
   <meta name="description" content="LiÃªn há»‡ MÃ³n Ngon Express, gá»­i gÃ³p Ã½, xem Ä‘á»‹a chá»‰ 5 chi nhÃ¡nh toÃ n quá»‘c vÃ  giáº£i Ä‘Ã¡p tháº¯c máº¯c giao hÃ ng.">
   <meta property="og:title" content="LiÃªn há»‡ &amp; Chi nhÃ¡nh - MÃ³n Ngon Express">
@@ -19,7 +21,7 @@
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <!-- Editorial Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,11 +30,17 @@
 
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
 
   <!-- AOS Animation Library -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -81,7 +89,7 @@
           <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Thá»±c Ä‘Æ¡n</a>
           <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Cá»­a hÃ ng</a>
           <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Giá»›i thiá»‡u</a>
-          <a href="lienhe.html" class="editorial-link text-sm font-semibold text-primary-600 border-b border-primary-600 pb-0.5">LiÃªn há»‡</a>
+          <a href="lienhe.html" class="editorial-link text-sm font-semibold text-primary-600">LiÃªn há»‡</a>
         </nav>
 
         <div class="flex items-center gap-3 sm:gap-4">
@@ -719,7 +727,6 @@
   <script src="mne-fx.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
-  <script src="init-lucide.js"></script>
 
   <!-- Initialize AOS, Contact Form, FAQ & 5-Branch Map Switcher -->
   <script>

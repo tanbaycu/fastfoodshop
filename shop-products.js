@@ -4,6 +4,8 @@ const shopProducts = {
   "nuoc-cham-bun-cha": {
     name: "Nước Chấm Bún Chả (500ml)",
     price: 45000,
+    originalPrice: 55000,
+    badge: "hot",
     image:
       "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?q=80&w=800&auto=format&fit=crop",
     images: [
@@ -14,7 +16,7 @@ const shopProducts = {
       "Nước chấm pha sẵn chuẩn vị Hà Nội, chỉ cần hâm nóng là dùng được ngay.",
     longDescription: `
       <p class="mb-4"><strong>Nước Chấm Bún Chả Gia Truyền (500ml)</strong> được pha chế theo công thức độc quyền của bếp trưởng Món Ngon Express.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Hương vị cân bằng:</strong> Kết hợp nước mắm cốt nhĩ Phú Quốc, giấm gạo lên men tự nhiên và đường phèn thanh dịu.</li>
         <li><strong>Tiện lợi tối đa:</strong> Chỉ cần làm ấm 1 phút là có ngay bát nước chấm tròn vị dùng kèm bún chả, nem rán hoặc các món nướng.</li>
       </ul>
@@ -41,6 +43,8 @@ const shopProducts = {
   "sot-uop-thit": {
     name: "Sốt Ướp Thịt Nướng (Chai 300g)",
     price: 55000,
+    originalPrice: 65000,
+    badge: null,
     image:
       "https://file.hstatic.net/200000700229/article/thit-xien-nuong_6a7113b291e94d46857cfa384a641f80.jpg?q=80&w=800&auto=format&fit=crop",
     images: [
@@ -50,7 +54,7 @@ const shopProducts = {
     description: "Sốt ướp thịt nướng than hoa đậm đà, màu đẹp tự nhiên.",
     longDescription: `
       <p class="mb-4"><strong>Sốt Ướp Thịt Nướng (300g)</strong> giúp bạn dễ dàng tái hiện món sườn nướng cơm tấm hay chả nướng thơm lừng ngay tại bếp nhà.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Nguyên liệu tự nhiên:</strong> Sả băm, hành tím, tỏi, mật ong rừng và dầu điều tạo màu cánh gián bắt mắt.</li>
         <li><strong>Dễ sử dụng:</strong> 1 chai 300g đủ ướp cho 2kg thịt heo, gà hoặc hải sản nướng BBQ.</li>
       </ul>
@@ -79,6 +83,8 @@ const shopProducts = {
   "nem-cua-be-hop": {
     name: "Nem Cua Bể (Hộp 10 Cái)",
     price: 180000,
+    originalPrice: 210000,
+    badge: "hot",
     image: "images/shop/nem-cua-be-hop.jpg",
     images: ["images/shop/nem-cua-be-hop.jpg"],
     category: "so-che",
@@ -86,7 +92,7 @@ const shopProducts = {
       "Nem cua bể vuông, vỏ giòn rụm, nhân tôm cua đầy đặn. Cấp đông giữ nguyên vị.",
     longDescription: `
       <p class="mb-4"><strong>Nem Cua Bể Hải Phòng</strong> gói vuông truyền thống, cấp đông nhanh giúp giữ trọn vị ngọt tươi của thịt cua bể và tôm sú.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Nhân đầy đặn:</strong> Thịt cua bể xé sợi, tôm tươi, thịt nạc vai, nấm hương, mộc nhĩ và miến dong.</li>
         <li><strong>Chế biến nhanh:</strong> Không cần rã đông lâu, chiên lửa vừa hoặc dùng nồi chiên không dầu 12-15 phút là vàng giòn.</li>
       </ul>
@@ -113,6 +119,8 @@ const shopProducts = {
   "cha-vien-nuong": {
     name: "Chả Viên Nướng Sẵn (500g)",
     price: 150000,
+    originalPrice: 175000,
+    badge: null,
     image:
       "https://images.unsplash.com/photo-1594834749740-74b3f6764be4?q=80&w=800&auto=format&fit=crop",
     images: [
@@ -123,7 +131,7 @@ const shopProducts = {
       "Chả viên nướng than hoa chín tới, cấp đông nhanh. Chỉ cần nướng lại 5 phút.",
     longDescription: `
       <p class="mb-4"><strong>Chả Viên Nướng Sẵn (500g)</strong> làm từ thịt nạc vai dăm xay quết dẻo, ướp hành tím và nướng thơm trên than hoa.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Chuẩn vị Hà Nội:</strong> Viên chả mềm mọng, cháy cạnh vừa phải, thơm mùi than hoa tự nhiên.</li>
         <li><strong>Tiện lợi:</strong> Hâm nóng 5 phút bằng nồi chiên không dầu hoặc áp chảo trước khi dùng.</li>
       </ul>
@@ -151,6 +159,8 @@ const shopProducts = {
   "bun-kho": {
     name: "Bún Khô Hà Nội (Gói 1kg)",
     price: 40000,
+    originalPrice: 48000,
+    badge: null,
     image: "images/shop/bun-kho.jpg",
     images: ["images/shop/bun-kho.jpg"],
     category: "do-kho",
@@ -158,7 +168,7 @@ const shopProducts = {
       "Bún khô sợi nhỏ, dai ngon, không hàn the. Thích hợp để tích trữ.",
     longDescription: `
       <p class="mb-4"><strong>Bún Khô Hà Nội (1kg)</strong> làm từ 100% gạo tẻ ngon chọn lọc, phơi khô tự nhiên giữ trọn độ dai và mùi thơm gạo mới.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>An toàn tuyệt đối:</strong> Không chất tẩy trắng, không hàn the, không chất bảo quản.</li>
         <li><strong>Dễ chế biến:</strong> Ngâm nước ấm 10 phút rồi luộc sôi 3-4 phút, xả nước lạnh là có sợi bún trắng mướt như bún tươi.</li>
       </ul>
@@ -177,6 +187,8 @@ const shopProducts = {
   "mang-kho": {
     name: "Măng Khô Tây Bắc (500g)",
     price: 120000,
+    originalPrice: 140000,
+    badge: "new",
     image: "images/shop/mang-kho.jpg",
     images: ["images/shop/mang-kho.jpg"],
     category: "do-kho",
@@ -184,7 +196,7 @@ const shopProducts = {
       "Măng lưỡi lợn phơi nắng tự nhiên, giòn ngọt, không chất bảo quản.",
     longDescription: `
       <p class="mb-4"><strong>Măng Khô Tây Bắc (500g)</strong> chọn phần non măng lưỡi lợn bản địa, luộc kỹ và phơi nắng tự nhiên cho màu vàng hổ phách đẹp mắt.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Độ giòn sần sật:</strong> Miếng măng dày thịt, không xơ già, khi hầm cùng xương heo hoặc nấu miến vịt cho nước dùng ngọt thanh.</li>
         <li><strong>Đóng gói sạch sẽ:</strong> Túi hút ẩm kín khí dễ dàng bảo quản lâu dài.</li>
       </ul>
@@ -205,6 +217,8 @@ const shopProducts = {
   "hop-qua-tet": {
     name: 'Hộp Quà Tết "Sum Vầy"',
     price: 550000,
+    originalPrice: 650000,
+    badge: "seasonal",
     image:
       "https://images.unsplash.com/photo-1546964124-0cce460f38ef?q=80&w=800&auto=format&fit=crop",
     images: [
@@ -215,7 +229,7 @@ const shopProducts = {
       "Hộp quà biếu Tết gồm: 1 chai nước chấm, 1 hộp nem, 1 gói bún, 1 hũ chà bông.",
     longDescription: `
       <p class="mb-4"><strong>Hộp Quà "Sum Vầy"</strong> thiết kế sang trọng với tông đỏ may mắn, thích hợp biếu tặng người thân, đối tác dịp lễ Tết.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Trọn bộ đặc sản:</strong> 1 chai nước chấm bún chả 500ml, 1 hộp nem cua bể, 1 gói bún khô Hà Nội, 1 hũ chà bông heo thủ công.</li>
         <li><strong>Kèm thiệp chúc:</strong> Hỗ trợ in hoặc viết thiệp chúc mừng theo yêu cầu.</li>
       </ul>
@@ -242,6 +256,8 @@ const shopProducts = {
   "bo-bat-dia": {
     name: "Bộ Bát Đĩa Xưa (Set 5 món)",
     price: 250000,
+    originalPrice: 295000,
+    badge: null,
     image:
       "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=800&auto=format&fit=crop",
     images: [
@@ -252,7 +268,7 @@ const shopProducts = {
       "Bộ bát đĩa gốm sứ họa tiết gà trống/hoa chanh hoài cổ.",
     longDescription: `
       <p class="mb-4"><strong>Bộ Bát Đĩa Xưa (Set 5 món)</strong> chế tác từ gốm sứ Bát Tràng men ngà bền đẹp, nung ở nhiệt độ cao khử sạch chì.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Bộ sản phẩm gồm:</strong> 2 bát cơm, 1 tô lớn đựng bún phở, 1 đĩa sâu lòng và 1 chén nước chấm.</li>
         <li><strong>An toàn sử dụng:</strong> Dùng tốt trong lò vi sóng và máy rửa bát.</li>
       </ul>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -19,7 +19,7 @@
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <!-- Editorial Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,10 +28,16 @@
 
   <!-- Skeleton, PWA Manifest, Lenis & Shared Editorial Styles -->
   <meta name="theme-color" content="#C8232C">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="skeleton.css">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -77,7 +83,7 @@
 
         <nav class="hidden md:flex items-center gap-8" aria-label="Äiá»u hÆ°á»›ng chÃ­nh">
           <a href="index.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Trang chá»§</a>
-          <a href="menu.html" class="editorial-link text-sm font-semibold text-primary-600 border-b border-primary-600 pb-0.5">Thá»±c Ä‘Æ¡n</a>
+          <a href="menu.html" class="editorial-link text-sm font-semibold text-primary-600">Thá»±c Ä‘Æ¡n</a>
           <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Cá»­a hÃ ng</a>
           <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Giá»›i thiá»‡u</a>
           <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">LiÃªn há»‡</a>
@@ -546,12 +552,12 @@
 
       function getTagLabel(tag) {
         const tags = {
-          bestseller: { text: 'BÃ¡n cháº¡y', bgColor: 'bg-primary-600', textColor: 'text-paper' },
-          new: { text: 'Má»›i', bgColor: 'bg-accent-700', textColor: 'text-paper' },
-          sale: { text: 'Giáº£m giÃ¡', bgColor: 'bg-secondary-600', textColor: 'text-paper' },
-          spicy: { text: 'Cay', bgColor: 'bg-ink', textColor: 'text-paper' }
+          bestseller: { text: 'Bán chạy', badgeCls: 'mne-badge-hot' },
+          new: { text: 'Mới', badgeCls: 'mne-badge-new' },
+          sale: { text: 'Giảm giá', badgeCls: 'mne-badge-seasonal' },
+          spicy: { text: 'Cay', badgeCls: 'mne-badge-hot' }
         };
-        return tags[tag] || { text: tag, bgColor: 'bg-ink-soft', textColor: 'text-paper' };
+        return tags[tag] || { text: tag, badgeCls: 'mne-badge-new' };
       }
 
       function renderStarRating(rating) {
@@ -573,14 +579,14 @@
       function renderProductCard(product, id) {
         const tagInfo = product.tags && product.tags.length > 0 ? getTagLabel(product.tags[0]) : null;
         const tagHtml = tagInfo
-          ? `<div class="absolute top-3 left-3 ${tagInfo.bgColor} ${tagInfo.textColor} editorial-kicker text-[10px] px-2.5 py-1 rounded-[2px]">${tagInfo.text}</div>`
+          ? `<div class="absolute top-3 left-3 mne-badge ${tagInfo.badgeCls || ''}">${tagInfo.text}</div>`
           : '';
         const isHighlighted = highlightId === id;
-        const ringClass = isHighlighted ? ' ring-2 ring-primary-600 shadow-ink-offset' : ' border-ink/20 hover:border-ink hover:shadow-ink-offset-sm';
+        const ringClass = isHighlighted ? ' ring-2 ring-primary-600 shadow-ink-offset' : ' border-ink/20';
 
         return `
-          <article id="menu-card-${id}" class="bg-paper-card border rounded-[2px] overflow-hidden transition-all duration-300 group flex flex-col animate-scale-in${ringClass}">
-            <div class="relative skeleton image-wrapper border-b border-ink/10">
+          <article id="menu-card-${id}" class="mne-card-minimal mne-tilt-card bg-paper-card border rounded-[2px] overflow-hidden transition-all duration-300 group flex flex-col animate-scale-in${ringClass}">
+            <div class="relative skeleton image-wrapper mne-img-zoom border-b border-ink/10">
               <a href="product.html?id=${id}" class="block overflow-hidden">
                 <img
                   src="${product.image}"
@@ -608,7 +614,7 @@
                 <p class="text-sm text-ink-muted mt-1.5 line-clamp-2 leading-relaxed">${product.description}</p>
               </div>
               <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10 gap-2">
-                <span class="font-mono font-bold text-base sm:text-lg text-primary-600 tabular-nums whitespace-nowrap">${formatCurrency(product.price)}</span>
+                <span class="mne-price-current tabular-nums whitespace-nowrap">${formatCurrency(product.price)}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" data-quick-view="${id}" aria-label="Xem nhanh ${product.name}" title="Xem nhanh" class="p-2 border border-ink/20 hover:border-ink bg-paper text-ink rounded-[2px] transition-colors flex items-center justify-center">
                     <i data-lucide="eye" class="h-4 w-4"></i>
@@ -821,6 +827,39 @@
         renderPagination(totalPages);
         lucide.createIcons();
         if (window.initSafeImages) window.initSafeImages(productsGrid);
+
+        // === "Đã đặt" badge: mark products the user has ordered before ===
+        try {
+          const _ordHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+          const _orderedIds = new Set();
+          if (Array.isArray(_ordHistory)) {
+            _ordHistory.forEach((order) => {
+              const items = order && (order.items || order.cart || []);
+              if (Array.isArray(items)) items.forEach((item) => { if (item && item.id) _orderedIds.add(String(item.id)); });
+            });
+          }
+          try {
+            const _last = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+            if (_last) {
+              const _li = _last.items || _last.cart || [];
+              if (Array.isArray(_li)) _li.forEach((item) => { if (item && item.id) _orderedIds.add(String(item.id)); });
+            }
+          } catch (_e) {}
+          if (_orderedIds.size > 0) {
+            pageItems.forEach((product) => {
+              if (!_orderedIds.has(String(product.id))) return;
+              const _card = document.getElementById('menu-card-' + product.id);
+              if (!_card) return;
+              const _wrap = _card.querySelector('.image-wrapper, .relative');
+              if (!_wrap || _wrap.querySelector('.mne-ordered-badge')) return;
+              const _badge = document.createElement('div');
+              _badge.className = 'mne-ordered-badge absolute bottom-3 left-3 editorial-kicker text-[10px] px-2.5 py-1 rounded-[2px] z-10 pointer-events-none';
+              _badge.style.cssText = 'background-color:#1E4D3B;color:#FAF6F0;';
+              _badge.textContent = '\u2713 \u0110\u00e3 \u0111\u1eb7t';
+              _wrap.appendChild(_badge);
+            });
+          }
+        } catch (_e) {}
 
         document.querySelectorAll('.add-to-cart-btn').forEach((button) => {
           button.addEventListener('click', () => addToCart(button.getAttribute('data-id')));

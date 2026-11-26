@@ -573,6 +573,43 @@
     );
   }
 
+  const _activeMaps = new Set();
+  const _activeIntervals = new Set();
+
+  function registerMap(mapInstance) {
+    if (mapInstance && typeof mapInstance.remove === "function") {
+      _activeMaps.add(mapInstance);
+    }
+    return mapInstance;
+  }
+
+  function registerInterval(id) {
+    if (id !== null && id !== undefined) {
+      _activeIntervals.add(id);
+    }
+    return id;
+  }
+
+  function cleanupAll() {
+    _activeIntervals.forEach((id) => {
+      try {
+        clearInterval(id);
+      } catch (_) {}
+    });
+    _activeIntervals.clear();
+
+    _activeMaps.forEach((map) => {
+      try {
+        if (map && typeof map.remove === "function") {
+          map.remove();
+        }
+      } catch (_) {}
+    });
+    _activeMaps.clear();
+  }
+
+  window.addEventListener("beforeunload", cleanupAll);
+
   window.MNE_DELIVERY = {
     KITCHENS: KITCHENS,
     PRESETS: PRESETS,
@@ -594,6 +631,9 @@
     getActiveOrder: getActiveOrder,
     upsertOrder: upsertOrder,
     createDemoOrder: createDemoOrder,
-    getDriverAutoReply: getDriverAutoReply
+    getDriverAutoReply: getDriverAutoReply,
+    registerMap: registerMap,
+    registerInterval: registerInterval,
+    cleanupAll: cleanupAll
   };
 })();

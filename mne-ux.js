@@ -33,6 +33,24 @@
   const catName = (code) =>
     window.getCategoryName ? window.getCategoryName(code) : code || "Món ăn";
 
+  function debounce(fn, ms) {
+    let timerId = null;
+    const debounced = function (...args) {
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        timerId = null;
+        fn.apply(this, args);
+      }, ms);
+    };
+    debounced.cancel = () => {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+    return debounced;
+  }
+
   function normalizeVi(str) {
     return String(str || "")
       .normalize("NFD")
@@ -669,7 +687,12 @@
     wrap.querySelector("#mne-search-backdrop").addEventListener("click", closeSearch);
     wrap.querySelector("#mne-search-close").addEventListener("click", closeSearch);
 
+    const debouncedRenderSearchResults = debounce(() => {
+      renderSearchResults();
+    }, 300);
+
     clearBtn.addEventListener("click", () => {
+      debouncedRenderSearchResults.cancel();
       input.value = "";
       searchSelectedIdx = 0;
       clearBtn.classList.add("hidden");
@@ -680,7 +703,7 @@
     input.addEventListener("input", () => {
       searchSelectedIdx = 0;
       clearBtn.classList.toggle("hidden", !input.value.trim());
-      renderSearchResults();
+      debouncedRenderSearchResults();
     });
 
     input.addEventListener("keydown", (e) => {
@@ -983,13 +1006,44 @@
   let quickViewEl = null;
   let qvState = null;
 
-  function isWishlistItem(id) {
+  function getWishlistIds() {
     try {
       const list = JSON.parse(localStorage.getItem("wishlist") || "[]");
-      return Array.isArray(list) && list.includes(id);
+      return Array.isArray(list) ? list : [];
     } catch {
-      return false;
+      return [];
     }
+  }
+
+  function isWishlistItem(id) {
+    return getWishlistIds().includes(id);
+  }
+
+  function toggleWishlistItem(id, explicitName) {
+    if (!id) return false;
+    let wishlist = getWishlistIds();
+    const exists = wishlist.includes(id);
+    wishlist = exists
+      ? wishlist.filter((x) => x !== id)
+      : [...wishlist, id];
+    try {
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    } catch {}
+    const nextFav = !exists;
+    syncPageWishlistButtons(id, nextFav);
+    if (window.showToast) {
+      const prod = !explicitName ? getCatalogById(id) : null;
+      const label = explicitName || (prod && prod.name) || "Món ăn";
+      window.showToast(
+        nextFav ? "Đã yêu thích!" : "Đã bỏ yêu thích",
+        nextFav
+          ? `${label} đã lưu vào yêu thích.`
+          : `${label} đã gỡ khỏi yêu thích.`,
+        nextFav ? "heart" : "heart-off",
+        nextFav ? "success" : "info"
+      );
+    }
+    return nextFav;
   }
 
   function syncPageWishlistButtons(id, isFav) {
@@ -1063,19 +1117,10 @@
 
       const wishBtn = e.target.closest("#mne-qv-wishlist");
       if (wishBtn) {
-        let wishlist = [];
-        try {
-          wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
-          if (!Array.isArray(wishlist)) wishlist = [];
-        } catch {
-          wishlist = [];
-        }
-        const exists = wishlist.includes(qvState.id);
-        wishlist = exists
-          ? wishlist.filter((x) => x !== qvState.id)
-          : [...wishlist, qvState.id];
-        localStorage.setItem("wishlist", JSON.stringify(wishlist));
-        const nextFav = !exists;
+        const nextFav = toggleWishlistItem(
+          qvState.id,
+          qvState.prod && qvState.prod.name
+        );
         wishBtn.setAttribute("aria-pressed", nextFav ? "true" : "false");
         wishBtn.classList.toggle("text-primary-600", nextFav);
         wishBtn.classList.toggle("border-primary-600", nextFav);
@@ -1083,17 +1128,6 @@
         if (icon) {
           icon.classList.toggle("fill-primary-600", nextFav);
           icon.classList.toggle("text-primary-600", nextFav);
-        }
-        syncPageWishlistButtons(qvState.id, nextFav);
-        if (window.showToast) {
-          window.showToast(
-            nextFav ? "Đã yêu thích!" : "Đã bỏ yêu thích",
-            nextFav
-              ? `${qvState.prod.name} đã lưu vào yêu thích.`
-              : `${qvState.prod.name} đã gỡ khỏi yêu thích.`,
-            "heart",
-            nextFav ? "success" : "info"
-          );
         }
         return;
       }
@@ -1892,7 +1926,53 @@
   /* ========================================================================
    * Global Event Wiring & Initialization
    * ====================================================================== */
+  let pendingWishlistClick = null;
+  document.addEventListener(
+    "click",
+    (e) => {
+      const favBtn =
+        e.target && e.target.closest
+          ? e.target.closest("[data-wishlist-id], .favorite-btn[data-id]")
+          : null;
+      if (!favBtn) {
+        pendingWishlistClick = null;
+        return;
+      }
+      let raw = null;
+      try {
+        raw = localStorage.getItem("wishlist");
+      } catch {}
+      pendingWishlistClick = { event: e, raw };
+    },
+    true
+  );
+
   document.addEventListener("click", (e) => {
+    const favBtn = e.target.closest("[data-wishlist-id], .favorite-btn[data-id]");
+    if (favBtn) {
+      const id =
+        favBtn.getAttribute("data-wishlist-id") ||
+        favBtn.getAttribute("data-id");
+      if (id) {
+        let currentRaw = null;
+        try {
+          currentRaw = localStorage.getItem("wishlist");
+        } catch {}
+        const alreadyHandledByPage =
+          pendingWishlistClick &&
+          pendingWishlistClick.event === e &&
+          pendingWishlistClick.raw !== currentRaw;
+        pendingWishlistClick = null;
+        if (alreadyHandledByPage) {
+          syncPageWishlistButtons(id, isWishlistItem(id));
+        } else {
+          e.preventDefault();
+          toggleWishlistItem(id);
+        }
+        return;
+      }
+    }
+
     const themeBtn = e.target.closest("[data-theme-toggle]");
     if (themeBtn && window.MNE_THEME) {
       e.preventDefault();
@@ -2346,6 +2426,13 @@
     }
     renderRecentlyViewedStrip();
     renderLiveOrderPill();
+    document
+      .querySelectorAll("[data-wishlist-id], .favorite-btn[data-id]")
+      .forEach((btn) => {
+        const id =
+          btn.getAttribute("data-wishlist-id") || btn.getAttribute("data-id");
+        if (id) syncPageWishlistButtons(id, isWishlistItem(id));
+      });
     if (window.updateCartCount) window.updateCartCount();
     if (window.lucide) window.lucide.createIcons();
   });

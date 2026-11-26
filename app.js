@@ -109,7 +109,6 @@
     GIAM20: { name: "Giảm 20%", discount: 0.2, type: "percent" },
     GIAMGIA30K: { name: "Giảm 30K", discount: 30000, type: "fixed" },
     "12A4": { name: "Giảm 43%", discount: 0.43, type: "percent" },
-    TANBAYCU: { name: "Giảm 100%", discount: 1.0, type: "percent" },
   };
 
   window.calculateVoucherDiscount = function (
@@ -263,7 +262,43 @@
             };
           })
         : [];
-      localStorage.setItem("cart", JSON.stringify(normalized));
+      const payload = JSON.stringify(normalized);
+      try {
+        localStorage.setItem("cart", payload);
+      } catch (_quotaErr) {
+        try {
+          const evictCandidates = [
+            "mne_recent_searches",
+            RECENT_DISHES_KEY,
+            "mne_newsletter_emails",
+          ];
+          let evicted = false;
+          for (const key of evictCandidates) {
+            if (localStorage.getItem(key) !== null) {
+              localStorage.removeItem(key);
+              evicted = true;
+              break;
+            }
+          }
+          if (!evicted) {
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (
+                k &&
+                k !== "cart" &&
+                k !== "monngon_users" &&
+                k !== "monngon_current_user"
+              ) {
+                localStorage.removeItem(k);
+                break;
+              }
+            }
+          }
+          localStorage.setItem("cart", payload);
+        } catch (_retryErr) {
+          // Storage full or unavailable; continue updating UI state
+        }
+      }
       window.updateCartCount();
       window.dispatchEvent(
         new CustomEvent("mne:cart-updated", { detail: { cart: normalized } })
@@ -338,7 +373,26 @@
     },
   };
 
+  /* =========================================================
+   * Toast system — with stacking (max 3) and success-persistent (5s)
+   * ======================================================= */
+  const MNE_TOAST_MAX = 3;
+  let _toastStack = [];
   let activeToastTimer = null;
+
+  function _dismissToast(el, timer) {
+    if (timer) clearTimeout(timer);
+    el.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    el.classList.remove("translate-y-0", "opacity-100");
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
+    _toastStack = _toastStack.filter((t) => t.el !== el);
+    _repoStack();
+  }
+
+  function _repoStack() {
+    _toastStack.forEach((t, i) => { t.el.style.bottom = `${24 + i * 72}px`; });
+  }
+
   window.showToast = function (
     titleOrMessage,
     messageArg,
@@ -346,7 +400,48 @@
     type = "success"
   ) {
     const toast = document.getElementById("toast");
-    if (!toast) return;
+    if (!toast) {
+      // Dynamic stacking path (pages without #toast element)
+      const hasSep = messageArg !== undefined && messageArg !== null;
+      const title = hasSep ? titleOrMessage : "Thành công!";
+      const message = hasSep ? messageArg : titleOrMessage;
+      while (_toastStack.length >= MNE_TOAST_MAX) {
+        const oldest = _toastStack.shift();
+        _dismissToast(oldest.el, oldest.timer);
+      }
+      const el = document.createElement("div");
+      el.className = "fixed bottom-6 right-6 z-[9999] bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset flex items-start gap-3 max-w-sm w-full translate-y-20 opacity-0 pointer-events-none transition-all duration-300";
+      el.setAttribute("role", "alert");
+      const safeTitle = window.escapeHtml(title);
+      const safeMessage = window.escapeHtml(message);
+      const safeIcon = window.escapeHtml(icon || "check");
+      const iconBgCls =
+        type === "error"
+          ? "bg-primary-100"
+          : type === "warning" || type === "info"
+          ? "bg-secondary-100"
+          : "bg-accent-100";
+      const iconTextCls =
+        type === "error"
+          ? "text-primary-600"
+          : type === "warning" || type === "info"
+          ? "text-secondary-700"
+          : "text-accent-700";
+      el.innerHTML =
+        `<div class="flex-shrink-0 w-9 h-9 rounded-[2px] flex items-center justify-center ${iconBgCls}">` +
+        `<i data-lucide="${safeIcon}" class="h-4 w-4 ${iconTextCls}"></i></div>` +
+        `<div class="flex-1 min-w-0"><p class="font-mono font-bold text-sm">${safeTitle}</p>` +
+        `<p class="text-xs text-ink-muted mt-0.5 leading-snug line-clamp-2">${safeMessage}</p></div>` +
+        `<button type="button" class="mne-toast-close flex-shrink-0 p-1" aria-label="Đóng"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>`;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => { requestAnimationFrame(() => { el.classList.remove("translate-y-20","opacity-0","pointer-events-none"); el.classList.add("translate-y-0","opacity-100"); if (window.lucide) window.lucide.createIcons({nodes:[el]}); }); });
+      const dur = type === "success-persistent" ? 5000 : 3000;
+      const timer = setTimeout(() => _dismissToast(el, null), dur);
+      _toastStack.push({el, timer});
+      _repoStack();
+      el.querySelector(".mne-toast-close").addEventListener("click", () => _dismissToast(el, timer));
+      return;
+    }
 
     const toastTitle = document.getElementById("toast-title");
     const toastMessage = document.getElementById("toast-message");
@@ -415,7 +510,8 @@
     if (activeToastTimer) {
       clearTimeout(activeToastTimer);
     }
-    activeToastTimer = setTimeout(hideToast, 4000);
+    const toastDuration = type === "success-persistent" ? 5000 : 4000;
+    activeToastTimer = setTimeout(hideToast, toastDuration);
 
     if (closeToast && !closeToast.dataset.bound) {
       closeToast.dataset.bound = "true";
@@ -635,11 +731,14 @@
       });
     }
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
-        closeMenu();
-      }
-    });
+    if (!document.body.dataset.mobileMenuEscBound) {
+      document.body.dataset.mobileMenuEscBound = "true";
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+          closeMenu();
+        }
+      });
+    }
   }
 
   function initBackToTop() {
@@ -706,14 +805,17 @@
         });
       }
 
-      document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          !giftTooltip.classList.contains("invisible")
-        ) {
-          window.toggleGiftModal();
-        }
-      });
+      if (!document.body.dataset.giftEscBound) {
+        document.body.dataset.giftEscBound = "true";
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "Escape" &&
+            !giftTooltip.classList.contains("invisible")
+          ) {
+            window.toggleGiftModal();
+          }
+        });
+      }
     }
   }
 
@@ -750,7 +852,9 @@
         }
         if (!saved.includes(email)) {
           saved.push(email);
-          localStorage.setItem("mne_newsletter_emails", JSON.stringify(saved));
+          try {
+            localStorage.setItem("mne_newsletter_emails", JSON.stringify(saved));
+          } catch {}
         }
 
         input.value = "";

@@ -1,8 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C8232C">
   <title>Há»“ sÆ¡ cá»§a tÃ´i - MÃ³n Ngon Express</title>
   <meta name="description" content="Quáº£n lÃ½ thÃ´ng tin tÃ i khoáº£n, lá»‹ch sá»­ Ä‘Æ¡n hÃ ng vÃ  sá»• Ä‘á»‹a chá»‰ giao hÃ ng cá»§a báº¡n táº¡i MÃ³n Ngon Express.">
   <meta property="og:type" content="website">
@@ -14,17 +16,23 @@
   <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind-config.js"></script>
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -136,19 +144,19 @@
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label for="edit-name" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Há» vÃ  tÃªn</label>
-                  <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="text" id="edit-name" autocomplete="name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
                 <div>
                   <label for="edit-phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Sá»‘ Ä‘iá»‡n thoáº¡i</label>
-                  <input type="tel" id="edit-phone" placeholder="0901234567" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="tel" id="edit-phone" autocomplete="tel" placeholder="0901234567" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
                 <div>
                   <label for="edit-email" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Email</label>
-                  <input type="email" id="edit-email" disabled class="w-full px-3.5 py-2.5 border border-ink/15 bg-paper-alt text-ink-muted rounded-[2px] text-sm cursor-not-allowed">
+                  <input type="email" id="edit-email" autocomplete="email" disabled class="w-full px-3.5 py-2.5 border border-ink/15 bg-paper-alt text-ink-muted rounded-[2px] text-sm cursor-not-allowed">
                 </div>
                 <div>
                   <label for="edit-dob" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">NgÃ y sinh</label>
-                  <input type="date" id="edit-dob" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="date" id="edit-dob" autocomplete="bday" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
               </div>
               <div class="flex items-center gap-3 pt-2">
@@ -194,12 +202,12 @@
               </div>
               <div>
                 <label for="addr-phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Sá»‘ Ä‘iá»‡n thoáº¡i</label>
-                <input type="tel" id="addr-phone" placeholder="0901234567" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
+                <input type="tel" id="addr-phone" autocomplete="tel" placeholder="0901234567" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
               </div>
             </div>
             <div>
               <label for="addr-detail" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Äá»‹a chá»‰ chi tiáº¿t</label>
-              <input type="text" id="addr-detail" placeholder="Sá»‘ nhÃ , Ä‘Æ°á»ng, phÆ°á»ng/xÃ£, quáº­n/huyá»‡n, thÃ nh phá»‘" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
+              <input type="text" id="addr-detail" autocomplete="street-address" placeholder="Sá»‘ nhÃ , Ä‘Æ°á»ng, phÆ°á»ng/xÃ£, quáº­n/huyá»‡n, thÃ nh phá»‘" required class="w-full px-3.5 py-2.5 border border-ink/25 rounded-[2px] text-sm bg-paper-card focus:outline-none focus:border-ink">
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <label class="inline-flex items-center gap-2 text-xs font-medium text-ink-soft cursor-pointer">
@@ -274,6 +282,9 @@
 
       function renderOrderCard(order, idx) {
         const esc = window.escapeHtml || ((v) => String(v == null ? '' : v));
+        const fmtMoney = typeof window.formatCurrency === 'function'
+          ? window.formatCurrency
+          : (n => Number(n || 0).toLocaleString('vi-VN') + '\u20ab');
         const dateStr = order.date
           ? new Date(order.date).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })
           : 'Vá»«a Ä‘áº·t';
@@ -300,7 +311,7 @@
                 <button type="button" data-reorder-idx="${idx}" class="px-2.5 py-1.5 border border-ink/25 hover:border-primary-600 hover:bg-primary-600 hover:text-paper text-ink rounded-[2px] text-[11px] uppercase tracking-wider font-semibold transition-colors">
                   Äáº·t láº¡i
                 </button>
-                <span class="font-bold text-base text-primary-600 tabular-nums">${window.formatCurrency(order.total || 0)}</span>
+                <span class="font-bold text-base text-primary-600 tabular-nums">${fmtMoney(order.total || 0)}</span>
               </div>
             </div>
           </div>
@@ -536,15 +547,24 @@
       addAddrForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const label = document.getElementById('addr-label').value.trim();
-        const phone = document.getElementById('addr-phone').value.trim();
+        const phone = document.getElementById('addr-phone').value.trim().replace(/[\s.-]/g, '');
         const detail = document.getElementById('addr-detail').value.trim();
         const isDefault = document.getElementById('addr-default').checked;
 
+        if (!/^0\d{9,10}$/.test(phone)) {
+          if (typeof window.showToast === 'function') {
+            window.showToast('Số điện thoại không hợp lệ', 'Vui lòng nhập số điện thoại Việt Nam bắt đầu bằng 0 (10–11 chữ số).', 'alert-circle', 'error');
+          }
+          document.getElementById('addr-phone').focus();
+          return;
+        }
+
         let list = loadAddresses();
-        if (isDefault || list.length === 0) {
+        const willBeDefault = isDefault || list.length === 0;
+        if (willBeDefault) {
           list = list.map(a => ({ ...a, isDefault: false }));
         }
-        list.push({ label, phone, detail, isDefault: isDefault || list.length === 0 });
+        list.push({ label, phone, detail, isDefault: willBeDefault });
         saveAddresses(list);
 
         addAddrForm.reset();
@@ -556,7 +576,7 @@
       populateUser();
       renderOrders();
       renderAddresses();
-      window.initSafeImages(document);
+      if (typeof window.initSafeImages === 'function') window.initSafeImages(document);
     });
   </script>
 

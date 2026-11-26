@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -19,7 +19,7 @@
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <!-- Editorial Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,10 +28,16 @@
 
   <!-- Skeleton, PWA Manifest, Lenis & Shared Editorial Styles -->
   <meta name="theme-color" content="#C8232C">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="skeleton.css">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -78,7 +84,7 @@
         <nav class="hidden md:flex items-center gap-8" aria-label="Äiá»u hÆ°á»›ng chÃ­nh">
           <a href="index.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Trang chá»§</a>
           <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Thá»±c Ä‘Æ¡n</a>
-          <a href="shop.html" class="editorial-link text-sm font-semibold text-primary-600 border-b border-primary-600 pb-0.5">Cá»­a hÃ ng</a>
+          <a href="shop.html" class="editorial-link text-sm font-semibold text-primary-600">Cá»­a hÃ ng</a>
           <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Giá»›i thiá»‡u</a>
           <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">LiÃªn há»‡</a>
         </nav>
@@ -540,15 +546,15 @@
 
       function getTagLabel(tag) {
         const tags = {
-          bestseller: { text: 'BÃ¡n cháº¡y', bgColor: 'bg-primary-600', textColor: 'text-paper' },
-          new: { text: 'Má»›i', bgColor: 'bg-accent-700', textColor: 'text-paper' },
-          sale: { text: 'Giáº£m giÃ¡', bgColor: 'bg-secondary-600', textColor: 'text-paper' },
-          musttry: { text: 'Pháº£i thá»­', bgColor: 'bg-primary-700', textColor: 'text-paper' },
-          traditional: { text: 'Truyá»n thá»‘ng', bgColor: 'bg-secondary-700', textColor: 'text-paper' },
-          spicy: { text: 'Cay', bgColor: 'bg-ink', textColor: 'text-paper' },
-          vegetarian: { text: 'Chay', bgColor: 'bg-accent-800', textColor: 'text-paper' }
+          bestseller: { text: 'Bán chạy', badgeCls: 'mne-badge-hot' },
+          new: { text: 'Mới', badgeCls: 'mne-badge-new' },
+          sale: { text: 'Giảm giá', badgeCls: 'mne-badge-seasonal' },
+          musttry: { text: 'Phải thử', badgeCls: 'mne-badge-hot' },
+          traditional: { text: 'Truyền thống', badgeCls: 'mne-badge-new' },
+          spicy: { text: 'Cay', badgeCls: 'mne-badge-hot' },
+          vegetarian: { text: 'Chay', badgeCls: 'mne-badge-seasonal' }
         };
-        return tags[tag] || { text: tag, bgColor: 'bg-ink-soft', textColor: 'text-paper' };
+        return tags[tag] || { text: tag, badgeCls: 'mne-badge-new' };
       }
 
       function renderStarRating(rating) {
@@ -568,19 +574,14 @@
       }
 
       function renderProductCard(product, id) {
-        let tagsHtml = '';
-        if (product.tags && product.tags.length > 0) {
-          tagsHtml = '<div class="absolute top-3 left-3 flex flex-col gap-1">';
-          product.tags.slice(0, 2).forEach((tag) => {
-            const tagInfo = getTagLabel(tag);
-            tagsHtml += `<div class="${tagInfo.bgColor} ${tagInfo.textColor} editorial-kicker text-[10px] px-2.5 py-1 rounded-[2px]">${tagInfo.text}</div>`;
-          });
-          tagsHtml += '</div>';
-        }
+        const tagInfo = product.tags && product.tags.length > 0 ? getTagLabel(product.tags[0]) : null;
+        const tagsHtml = tagInfo
+          ? `<div class="absolute top-3 left-3 mne-badge ${tagInfo.badgeCls || ''}">${tagInfo.text}</div>`
+          : '';
 
         return `
-          <article class="bg-paper-card border border-ink/20 hover:border-ink rounded-[2px] overflow-hidden hover:shadow-ink-offset-sm transition-all duration-300 group flex flex-col h-full animate-scale-in">
-            <div class="relative skeleton image-wrapper border-b border-ink/10">
+          <article class="mne-card-minimal mne-tilt-card bg-paper-card border border-ink/20 rounded-[2px] overflow-hidden transition-all duration-300 group flex flex-col h-full animate-scale-in">
+            <div class="relative skeleton image-wrapper mne-img-zoom border-b border-ink/10">
               <a href="product.html?id=${id}" class="block overflow-hidden">
                 <img
                   src="${product.image}"
@@ -589,7 +590,7 @@
                 >
               </a>
               ${tagsHtml}
-              ${product.stock < 20 ? `<div class="absolute bottom-3 left-3 bg-primary-600 text-paper editorial-kicker text-[10px] px-2 py-1 rounded-[2px]">CÃ²n ${product.stock} SP</div>` : ''}
+              ${product.stock < 20 ? `<div class="absolute bottom-3 left-3 mne-badge mne-badge-hot">Còn ${product.stock} SP</div>` : ''}
               <button type="button" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 rounded-[2px] flex items-center justify-center text-gray-700 hover:text-primary-600 hover:border-ink transition-colors favorite-btn" data-id="${id}" aria-label="ThÃªm ${product.name} vÃ o yÃªu thÃ­ch">
                 <i data-lucide="heart" class="h-4 w-4"></i>
               </button>
@@ -609,7 +610,7 @@
                 <p class="text-sm text-ink-muted mt-1.5 line-clamp-2 leading-relaxed">${product.description}</p>
               </div>
               <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10 gap-2">
-                <span class="font-mono font-bold text-primary-600 text-base sm:text-lg tabular-nums whitespace-nowrap">${formatCurrency(product.price)}</span>
+                <span class="mne-price-current tabular-nums whitespace-nowrap">${formatCurrency(product.price)}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" data-quick-view="${id}" aria-label="Xem nhanh ${product.name}" title="Xem nhanh" class="p-2 border border-ink/20 hover:border-ink bg-paper text-ink rounded-[2px] transition-colors flex items-center justify-center">
                     <i data-lucide="eye" class="h-4 w-4"></i>

@@ -4,6 +4,8 @@ const products = {
   "com-suon": {
     name: "Cơm tấm sườn nướng",
     price: 55000,
+    originalPrice: 65000,
+    badge: "hot",
     image: "https://i.postimg.cc/HxjtFcGM/image.png",
     category: "com",
     description:
@@ -21,7 +23,7 @@ const products = {
     longDescription: `
       <p class="mb-4"><strong>Cơm tấm sườn nướng</strong> là món ăn đặc sản "huyền thoại" của Sài Gòn, mang hương vị đậm đà khó quên.</p>
       <p class="mb-4">Tại Món Ngon Express, chúng tôi nâng tầm món ăn bình dân này thành một trải nghiệm ẩm thực trọn vẹn:</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Sườn nướng:</strong> Chúng tôi chọn loại sườn cốt lết có tỉ lệ nạc mỡ hoàn hảo. Sườn được đập mềm, ướp với mật ong rừng, sả băm, tỏi và nước tương thượng hạng trong 12 tiếng. Khi nướng trên than hoa hồng rực, miếng sườn chuyển màu nâu cánh gián, bóng bẩy và tỏa hương thơm nức mũi.</li>
         <li><strong>Cơm tấm:</strong> Nấu từ hạt gạo tấm mẳn (gạo vỡ) đặc trưng, được hấp cách thủy (thổi) để hạt cơm tơi xốp, khô ráo nhưng vẫn giữ được độ ngọt và dẻo.</li>
         <li><strong>Nước mắm:</strong> "Linh hồn" của đĩa cơm là chén nước mắm kẹo, pha chua ngọt cay nồng, rưới lên cơm tạo nên sự hòa quyện tuyệt vời.</li>
@@ -55,6 +57,8 @@ const products = {
   "com-ga": {
     name: "Cơm gà xối mỡ",
     price: 50000,
+    originalPrice: 58000,
+    badge: "new",
     image:
       "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop",
     category: "com",
@@ -72,7 +76,7 @@ const products = {
     longDescription: `
       <p class="mb-4"><strong>Cơm gà xối mỡ</strong> - Một kiệt tác của nghệ thuật chiên giòn.</p>
       <p class="mb-4">Điểm làm nên thương hiệu của món ăn này chính là kỹ thuật "xối mỡ" độc đáo:</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Gà xối mỡ:</strong> Thay vì chiên ngập dầu thông thường, đùi gà được xối dòng mỡ nóng liên tục lên bề mặt da. Kết quả là lớp da gà phồng rộp, giòn tan như bánh đa, mỏng tang và không hề bị ngấm dầu, trong khi thịt gà bên trong vẫn chín tới, mềm ẩm và mọng nước.</li>
         <li><strong>Cơm chiên nghệ:</strong> Cơm được nấu cùng nước luộc gà và nghệ tươi giã nhuyễn, cho màu vàng ươm đẹp mắt và mùi thơm thoang thoảng. Hạt cơm sau đó được chiên áp chảo nhanh để se mặt, dẻo tơi từng hạt.</li>
         <li><strong>Nước chấm:</strong> Nước tương pha xì dầu tỏi ớt hoặc nước mắm gừng cay nồng là hai lựa chọn hoàn hảo để chấm thịt gà.</li>
@@ -104,6 +108,8 @@ const products = {
   "com-chien-hai-san": {
     name: "Cơm chiên hải sản",
     price: 65000,
+    originalPrice: 75000,
+    badge: "new",
     image: "images/com/com-chien-hai-san-1.jpg",
     category: "com",
     description: "Cơm chiên giòn hạt với tôm, mực, chả lụa và rau củ hạt lựu.",
@@ -118,7 +124,7 @@ const products = {
     ],
     longDescription: `
       <p class="mb-4"><strong>Cơm chiên hải sản</strong> - Mang hương vị tươi mát của đại dương vào trong từng bữa ăn.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Hạt cơm:</strong> Được chiên trên lửa lớn (wok hei) bằng chảo gang, giúp hạt cơm săn lại, nhảy múa trên chảo, thấm đều gia vị tiêu, tỏi nhưng không bị khô cứng.</li>
         <li><strong>Hải sản tươi sống:</strong> Tôm sú biển bóc vỏ, giữ lại phần đuôi đẹp mắt. Mực ống tươi được khứa vảy rồng, giòn sần sật. Chả cá thát lát dai ngon.</li>
         <li><strong>Rau củ đa sắc:</strong> Đậu hà lan xanh mướt, cà rốt cam tươi, bắp mỹ vàng óng... không chỉ tạo nên bức tranh màu sắc rực rỡ mà còn bổ sung chất xơ và vị ngọt tự nhiên cho món ăn.</li>
@@ -152,6 +158,8 @@ const products = {
   "pho-bo": {
     name: "Phở bò tái nạm",
     price: 65000,
+    originalPrice: 75000,
+    badge: "hot",
     image: "https://i.postimg.cc/0QZcXyrB/image.png",
     category: "pho",
     description: "Phở bò với nước dùng đậm đà, thịt bò tái và nạm mềm",
@@ -167,7 +175,7 @@ const products = {
     longDescription: `
       <p class="mb-4"><strong>Phở bò tái nạm</strong> - Tinh hoa ẩm thực Việt Nam, món ăn "chữa lành" tâm hồn.</p>
       <p class="mb-4">Bí quyết nằm ở nồi nước dùng "thần thánh":</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Nước dùng:</strong> Được hầm từ xương bò ống và sá sùng trong suốt 24 giờ để lấy hết vị ngọt tủy xương. Gia vị gồm quế, hồi, thảo quả, đinh hương được rang thơm và cho vào túi lọc, tạo nên hương thơm nồng nàn đặc trưng không thể nhầm lẫn.</li>
         <li><strong>Thịt bò:</strong> Phần thịt tái được thái mỏng tang, chần sơ qua nước sôi để giữ độ ngọt. Nạm bò có lẫn gân, được hầm mềm tới mức tan trong miệng nhưng vẫn còn chút độ giòn sần sật thú vị.</li>
         <li><strong>Bánh phở:</strong> Bánh phở tươi, trắng ngần, mềm mướt, độ dai vừa phải, không sử dụng hàn the hay chất bảo quản.</li>
@@ -202,6 +210,8 @@ const products = {
   "hu-tieu-nam-vang": {
     name: "Hủ tiếu Nam Vang",
     price: 55000,
+    originalPrice: 65000,
+    badge: null,
     image: "images/pho/hu-tieu-nam-vang-1.jpg",
     category: "pho",
     description:
@@ -212,7 +222,7 @@ const products = {
     dietary: ["meat", "seafood"],
     longDescription: `
       <p class="mb-4"><strong>Hủ tiếu Nam Vang</strong> - Món ngon trứ danh miền Tây Nam Bộ.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Nước dùng:</strong> Hầm từ xương ống, tôm khô và mực khô nướng, tạo nên vị ngọt thanh tao, sâu lắng, khác hẳn vị ngọt của phở.</li>
         <li><strong>Sợi hủ tiếu:</strong> Loại hủ tiếu bột lọc dai dai, trong suốt, không bị bở nát dù để lâu trong nước nóng.</li>
         <li><strong>Topping phong phú:</strong> Một tô đầy đủ bao gồm tôm sú đỏ tía, thịt bằm xào thơm lừng, gan heo bùi bùi, tim heo giòn, trứng cút béo ngậy và tôm khô đậm đà.</li>
@@ -252,6 +262,8 @@ const products = {
   "bun-cha": {
     name: "Bún chả Hà Nội",
     price: 60000,
+    originalPrice: 70000,
+    badge: "hot",
     image: "images/bun-cha/bun-cha-1.jpg",
     category: "pho",
     description:
@@ -268,7 +280,7 @@ const products = {
     ],
     longDescription: `
       <p class="mb-4"><strong>Bún chả Hà Nội</strong> - Món ăn từng được Tổng thống Obama khen ngợi hết lời.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Thịt nướng:</strong> Được tẩm ướp cầu kỳ với hành tím, nước mắm ngon, nước hàng thắng từ đường, nướng trên than hoa đượm lửa. Thịt xém cạnh, thơm mùi khói nhưng bên trong vẫn mềm ngọt.</li>
         <li><strong>Nước mắm chấm:</strong> Được pha loãng, đun nóng, vị thanh dịu, chua ngọt hài hòa, đủ sức "đánh thức" vị giác. Trong bát nước chấm luôn có đu đủ xanh, cà rốt thái lát giòn sần sật.</li>
         <li><strong>Sự kết hợp:</strong> Gắp một đũa bún rối trắng tinh, nhúng vào bát nước chấm nóng hổi kèm miếng chả nướng thơm lừng, thêm chút rau sống tươi mát... đó là hương vị của mùa thu Hà Nội.</li>
@@ -305,6 +317,8 @@ const products = {
   "banh-mi-thit": {
     name: "Bánh mì thịt",
     price: 25000,
+    originalPrice: 30000,
+    badge: "hot",
     image: "images/banh-mi/banh-mi-thit-2.jpg",
     category: "banh-mi",
     description:
@@ -316,7 +330,7 @@ const products = {
     longDescription: `
       <p class="mb-4"><strong>Bánh mì thịt</strong> - Món ăn đường phố ngon nhất thế giới, niềm tự hào của người Việt.</p>
       <p class="mb-4">Ổ bánh mì Món Ngon Express có gì đặc biệt?</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Vỏ bánh:</strong> Được nướng mới liên tục 30 phút/lần. Vỏ bánh mỏng, giòn tan rôm rốp, ruột bánh mềm xốp, đặc ruột.</li>
         <li><strong>Nhân thịt:</strong> Sự kết hợp "thập cẩm" của các loại thịt nguội cao cấp: Chả lụa bì, Jambon thịt nguội, Thịt xá xíu quay lò... mỗi loại mang một hương vị riêng biệt.</li>
         <li><strong>Pate & Sốt:</strong> Pate gan heo được làm thủ công, béo ngậy, thơm lừng mùi gan và tiêu, không hề bị tanh. Sốt bơ trứng gà vàng óng ả làm dịu vị mặn của thịt.</li>
@@ -357,13 +371,15 @@ const products = {
   "banh-mi-cha-ca": {
     name: "Bánh mì chả cá",
     price: 30000,
+    originalPrice: 35000,
+    badge: "new",
     image: "images/banh-mi/banh-mi-cha-ca-1.jpg",
     category: "banh-mi",
     description:
       "Hương vị biển cả - Chả cá thu Nha Trang quết tay thủ công, chiên vàng ươm, kẹp cùng rau răm thơm nồng và nước sốt tỏi ớt chua ngọt.",
     longDescription: `
       <p class="mb-4"><strong>Bánh mì chả cá</strong> - Gió biển Nha Trang giữa lòng thành phố.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Chả cá:</strong> Được làm từ 100% cá thu tươi và các loại cá biển, quết tay thủ công để tạo độ dai tự nhiên, hoàn toàn không sử dụng hàn the. Chả được chiên vàng ươm, thơm nức mũi.</li>
         <li><strong>Nước sốt:</strong> Sốt tỏi ớt chua ngọt đặc biệt, được pha chế theo công thức riêng, hơi sệt, vị cay nồng kích thích vị giác mạnh mẽ.</li>
         <li><strong>Rau răm:</strong> Điểm nhấn không thể thiếu, rau răm cay nhẹ, thơm nồng giúp khử tanh và làm dậy mùi cá.</li>
@@ -401,6 +417,8 @@ const products = {
   "banh-mi-xiu-mai": {
     name: "Bánh mì xíu mại",
     price: 25000,
+    originalPrice: 30000,
+    badge: "new",
     image: "images/banh-mi/banh-mi-xiu-mai-1.jpg",
     category: "banh-mi",
     description:
@@ -411,7 +429,7 @@ const products = {
     dietary: ["meat"],
     longDescription: `
       <p class="mb-4"><strong>Bánh mì xíu mại</strong> - Sự kết hợp hoàn hảo giữa vị giòn của bánh mì và vị đậm đà của xíu mại.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Xíu mại:</strong> Viên xíu mại to tròn, được làm từ thịt heo nạc vai xay nhuyễn trộn với củ sắn cắt lựu, hấp chín tới để giữ độ ngọt. Sau đó được om trong sốt cà chua đỏ mọng.</li>
         <li><strong>Nước sốt:</strong> Sốt cà chua hương vị chua ngọt hài hòa, thêm chút cay nhẹ của ớt băm, đậm đà khó cưỡng khi chấm cùng bánh mì.</li>
         <li><strong>Rau ăn kèm:</strong> Dưa leo giòn tan, ngò rí thơm lừng và một chút ớt lát cay nồng tạo nên bản giao hưởng hương vị.</li>
@@ -448,6 +466,8 @@ const products = {
   "burger-ga": {
     name: "Burger gà giòn",
     price: 45000,
+    originalPrice: 55000,
+    badge: "hot",
     image: "https://i.postimg.cc/N0sXJ7TQ/image.png",
     category: "mon-an-nhanh",
     description:
@@ -455,7 +475,7 @@ const products = {
     longDescription: `
        <p class="mb-4"><strong>Lưu ý:</strong> Mua size Lớn tặng ngay 1 Coca tươi mát!</p>
        <p class="mb-4"><strong>Burger Gà Giòn</strong> - Bữa ăn nhanh gọn, đầy đủ dinh dưỡng.</p>
-       <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+       <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
          <li><strong>Vỏ bánh:</strong> Bánh mì tươi rắc mè, nướng nhẹ trước khi kẹp nhân để tạo độ giòn và thơm.</li>
          <li><strong>Nhân gà:</strong> Lườn gà tươi được tẩm ướp với 11 loại thảo mộc, áo lớp bột mỏng và chiên vàng. Thịt bên trong mềm ẩm, không bị khô.</li>
          <li><strong>Rau & Sốt:</strong> Xà lách Lolo xanh non, cà chua Đà Lạt tươi rói kết hợp cùng sốt Mayonnaise và tương cà chua ngọt.</li>
@@ -495,6 +515,8 @@ const products = {
   "pizza-hai-san": {
     name: "Pizza Hải Sản Nhiệt Đới",
     price: 129000,
+    originalPrice: 155000,
+    badge: "hot",
     image: "https://i.postimg.cc/tgBxLZtW/image.png",
     category: "mon-an-nhanh",
     description:
@@ -502,7 +524,7 @@ const products = {
     longDescription: `
       <p class="mb-4"><strong>Pizza Hải Sản</strong> - Bữa tiệc vị giác từ đại dương.</p>
       <p>Hương vị tươi ngon của hải sản kết hợp cùng sốt cà chua Ý và phô mai béo ngậy:</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Đế bánh:</strong> Ủ bột tươi mỗi ngày, nướng củi thơm lừng.</li>
         <li><strong>Topping:</strong> Tôm sú bóc vỏ, mực ống tươi, thanh cua và ớt chuông.</li>
         <li><strong>Phô mai:</strong> Lớp Mozzarella dày dặn, kéo sợi hấp dẫn.</li>
@@ -544,6 +566,8 @@ const products = {
   "ga-ran-sot-cay": {
     name: "Gà Rán Sốt Cay",
     price: 48000,
+    originalPrice: 58000,
+    badge: "hot",
     image: "images/fastfood/ga-ran-sot-cay-1.jpg",
     category: "mon-an-nhanh",
     description: "Gà rán giòn rụm phủ sốt cay nồng phong cách Hàn Quốc.",
@@ -553,7 +577,7 @@ const products = {
     dietary: ["meat", "spicy"],
     longDescription: `
       <p class="mb-4"><strong>Gà Rán Sốt Cay</strong> - Vị cay bùng nổ, giòn tan khó cưỡng.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Lớp vỏ:</strong> Bột chiên giòn rụm, giữ độ giòn lâu gấp đôi.</li>
         <li><strong>Sốt cay:</strong> Sốt ớt Gochujang Hàn Quốc cay nồng, ngọt nhẹ, kích thích vị giác.</li>
         <li><strong>Thịt gà:</strong> Tươi ngon, mọng nước, tẩm ướp đậm đà.</li>
@@ -591,13 +615,15 @@ const products = {
   "tra-sua": {
     name: "Trà Sữa Trân Châu Đường Đen",
     price: 35000,
+    originalPrice: 42000,
+    badge: "hot",
     image: "https://i.postimg.cc/6Qbcx5d2/image.png",
     category: "do-uong",
     description:
       "Trà đen ủ lạnh 12h kết hợp sữa tươi thanh trùng và trân châu đường đen dẻo dai.",
     longDescription: `
       <p class="mb-4"><strong>Trà Sữa Quốc Dân</strong> - Vị ngon khó cưỡng.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
          <li><strong>Trà:</strong> Sử dụng trà đen Ceylon ủ lạnh để giữ trọn hương thơm.</li>
          <li><strong>Sữa:</strong> Sữa tươi nguyên kem béo ngậy.</li>
          <li><strong>Trân châu:</strong> Nấu mới mỗi 4 tiếng, giữ độ dai dẻo hoàn hảo, thấm đẫm vị đường đen Hàn Quốc.</li>
@@ -649,13 +675,15 @@ const products = {
   "ca-phe-sua-da": {
     name: "Cà Phê Sữa Đá Sài Gòn",
     price: 29000,
+    originalPrice: 35000,
+    badge: "hot",
     image: "https://i.postimg.cc/63N33CVD/image.png",
     category: "do-uong",
     description:
       "Cà phê rang xay nguyên chất pha phin truyền thống, kết hợp cùng sữa đặc béo ngậy.",
     longDescription: `
       <p class="mb-4"><strong>Cà Phê Sữa Đá Sài Gòn</strong> - Hương vị đánh thức mọi giác quan.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
          <li><strong>Cà phê:</strong> Robusta & Arabica được tuyển chọn, rang mộc và pha phin chậm.</li>
          <li><strong>Sữa:</strong> Sữa đặc có đường cao cấp tạo độ béo mượt mà.</li>
          <li><strong>Hương vị:</strong> Đậm đà, đắng nhẹ hậu vị ngọt, thơm nồng nàn.</li>
@@ -696,6 +724,8 @@ const products = {
   "sinh-to-bo": {
     name: "Sinh tố bơ 034",
     price: 45000,
+    originalPrice: 52000,
+    badge: "seasonal",
     image: "images/drinks/sinh-to-bo-1.jpg",
     category: "do-uong",
     description: "Bơ sáp 034 dẻo quánh, xay cùng sữa đặc và sữa tươi.",
@@ -709,7 +739,7 @@ const products = {
     ],
     longDescription: `
       <p class="mb-4"><strong>Sinh tố bơ 034</strong> - "Nữ hoàng" của các loại sinh tố.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Chất lượng bơ:</strong> Sử dụng giống bơ 034 Đắk Lắk, cơm vàng, hạt lép, độ dẻo và béo vượt trội so với bơ thường.</li>
         <li><strong>Công thức:</strong> Xay cùng sữa đặc Ông Thọ và sữa tươi Vinamilk theo tỷ lệ vàng, tạo độ ngọt béo vừa phải.</li>
         <li><strong>Kết cấu:</strong> Dẻo mịn như kem, không bị dăm đá.</li>
@@ -738,6 +768,8 @@ const products = {
   "banh-flan": {
     name: "Bánh Flan Caramen",
     price: 18000,
+    originalPrice: 22000,
+    badge: "hot",
     image: "images/desserts/banh-flan-1.jpg",
     category: "trang-mieng",
     description:
@@ -752,7 +784,7 @@ const products = {
     ],
     longDescription: `
       <p class="mb-4"><strong>Bánh Flan Caramen</strong> - Món tráng miệng quốc dân vạn người mê.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Kết cấu:</strong> Mềm mịn mướt, tan ngay trong miệng, không bị rỗ.</li>
         <li><strong>Hương vị:</strong> Vị béo của trứng gà tươi và sữa, cân bằng bởi vị đắng nhẹ của caramen thắng tay thủ công.</li>
         <li><strong>Ăn kèm:</strong> Đá bào mát lạnh và cà phê đen đậm đà.</li>
@@ -780,6 +812,8 @@ const products = {
   "che-khuc-bach": {
     name: "Chè Khúc Bạch Hạnh Nhân",
     price: 35000,
+    originalPrice: 42000,
+    badge: "new",
     image: "images/desserts/che-khuc-bach-1.jpg",
     category: "trang-mieng",
     description:
@@ -794,7 +828,7 @@ const products = {
     ],
     longDescription: `
       <p class="mb-4"><strong>Chè Khúc Bạch</strong> - Khúc biến tấu thanh mát giải nhiệt mùa hè.</p>
-      <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+      <ul class="list-disc pl-5 mb-4 space-y-2 text-ink-soft">
         <li><strong>Khúc bạch:</strong> Làm từ phô mai và sữa tươi, cắt miếng vuông vức, dai dai béo nhẹ.</li>
         <li><strong>Nước chè:</strong> Nấu từ đường phèn lá dứa, ngọt thanh tao, không gắt cổ.</li>
         <li><strong>Topping:</strong> Nhãn lồng Hưng Yên dày cùi và hạnh nhân lát rang vàng giòn rụm.</li>

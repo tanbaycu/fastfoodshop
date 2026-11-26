@@ -1,8 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C8232C">
   <title>Thanh toÃ¡n - MÃ³n Ngon Express</title>
   <meta name="description" content="HoÃ n táº¥t thÃ´ng tin giao hÃ ng, phÆ°Æ¡ng thá»©c thanh toÃ¡n vÃ  mÃ£ khuyáº¿n mÃ£i táº¡i MÃ³n Ngon Express.">
   <meta property="og:title" content="Thanh toÃ¡n - MÃ³n Ngon Express">
@@ -29,11 +31,17 @@
 
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -253,33 +261,33 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="firstName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Há»</label>
-                    <input type="text" id="firstName" name="firstName" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="firstName" name="firstName" autocomplete="given-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                   </div>
                   <div>
                     <label for="lastName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">TÃªn</label>
-                    <input type="text" id="lastName" name="lastName" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="lastName" name="lastName" autocomplete="family-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                   </div>
                 </div>
 
                 <div>
                   <label for="address" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Äá»‹a chá»‰ cá»¥ thá»ƒ</label>
-                  <input type="text" id="address" name="address" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="text" id="address" name="address" autocomplete="street-address" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="city" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">ThÃ nh phá»‘</label>
-                    <input type="text" id="city" name="city" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="city" name="city" autocomplete="address-level1" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                   </div>
                   <div>
                     <label for="district" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Quáº­n/Huyá»‡n</label>
-                    <input type="text" id="district" name="district" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="district" name="district" autocomplete="address-level2" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                   </div>
                 </div>
 
                 <div>
                   <label for="phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Sá»‘ Ä‘iá»‡n thoáº¡i nháº­n hÃ ng</label>
-                  <input type="tel" id="phone" name="phone" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
 
                 <div>
@@ -301,12 +309,12 @@
               <div id="card-payment" class="space-y-4">
                 <div>
                   <label for="cardName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">TÃªn trÃªn tháº»</label>
-                  <input type="text" id="cardName" name="cardName" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
+                  <input type="text" id="cardName" name="cardName" autocomplete="cc-name" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
                 </div>
                 <div>
                   <label for="cardNumber" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Sá»‘ tháº»</label>
                   <div class="relative">
-                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="cardNumber" name="cardNumber" autocomplete="cc-number" placeholder="1234 5678 9012 3456" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
                     <div class="absolute right-3 top-1/2 -translate-y-1/2">
                       <i data-lucide="credit-card" class="h-4 w-4 text-ink-subtle"></i>
                     </div>
@@ -315,11 +323,11 @@
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label for="expiry" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">NgÃ y háº¿t háº¡n</label>
-                    <input type="text" id="expiry" name="expiry" placeholder="MM/YY" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" placeholder="MM/YY" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
                   </div>
                   <div>
                     <label for="cvc" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">MÃ£ báº£o máº­t</label>
-                    <input type="text" id="cvc" name="cvc" placeholder="123" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
+                    <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" placeholder="123" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
                   </div>
                 </div>
               </div>
@@ -451,7 +459,7 @@
           <h3 class="editorial-kicker text-secondary-300 mb-3">Báº£n tin</h3>
           <form class="relative js-newsletter-form" novalidate>
             <label for="footer-newsletter-email" class="sr-only">Email Ä‘Äƒng kÃ½ nháº­n tin</label>
-            <input id="footer-newsletter-email" type="email" placeholder="Email cá»§a báº¡n..." aria-label="Email Ä‘Äƒng kÃ½ nháº­n tin" class="w-full px-3.5 py-2.5 bg-paper/5 border border-paper/20 rounded-[2px] text-paper placeholder-paper/45 text-xs">
+            <input id="footer-newsletter-email" type="email" autocomplete="email" placeholder="Email cá»§a báº¡n..." aria-label="Email Ä‘Äƒng kÃ½ nháº­n tin" class="w-full px-3.5 py-2.5 bg-paper/5 border border-paper/20 rounded-[2px] text-paper placeholder-paper/45 text-xs">
             <button type="submit" class="absolute right-1 top-1 bottom-1 bg-primary-600 text-paper px-3 rounded-[2px] font-mono text-[10px] uppercase">Gá»­i</button>
           </form>
         </div>
@@ -515,7 +523,6 @@
   <script src="mne-delivery.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
-  <script src="init-lucide.js"></script>
 
   <!-- Checkout Interactive Logic -->
   <script>

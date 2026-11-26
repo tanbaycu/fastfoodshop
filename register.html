@@ -1,8 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C8232C">
   <title>ÄÄƒng kÃ½ - MÃ³n Ngon Express</title>
   <meta name="description" content="Táº¡o tÃ i khoáº£n MÃ³n Ngon Express miá»…n phÃ­ Ä‘á»ƒ Ä‘áº·t mÃ³n nhanh, lÆ°u mÃ³n yÃªu thÃ­ch vÃ  nháº­n Æ°u Ä‘Ã£i thÃ nh viÃªn.">
   <meta property="og:type" content="website">
@@ -18,12 +20,18 @@
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex flex-col justify-between p-4 py-8 sm:p-8 overflow-x-hidden overflow-y-auto">
   <a href="#main-content" class="skip-link">Bá» qua Ä‘áº¿n ná»™i dung chÃ­nh</a>
@@ -86,7 +94,7 @@
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
               <i data-lucide="user" class="h-4 w-4 text-ink-subtle"></i>
             </div>
-            <input type="text" id="name" name="name" required
+            <input type="text" id="name" name="name" autocomplete="name" required
               class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
               placeholder="Nguyá»…n VÄƒn A">
           </div>
@@ -98,7 +106,7 @@
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
               <i data-lucide="mail" class="h-4 w-4 text-ink-subtle"></i>
             </div>
-            <input type="email" id="email" name="email" required
+            <input type="email" id="email" name="email" autocomplete="email" required
               class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
               placeholder="email@example.com">
           </div>
@@ -111,9 +119,15 @@
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                 <i data-lucide="lock" class="h-4 w-4 text-ink-subtle"></i>
               </div>
-              <input type="password" id="password" name="password" required minlength="6"
+              <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8"
                 class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-                placeholder="Tá»‘i thiá»ƒu 6 kÃ½ tá»±">
+                placeholder="Tối thiểu 8 ký tự">
+            </div>
+            <div class="mt-2 space-y-1">
+              <div class="h-1.5 w-full bg-ink/10 rounded-[2px] overflow-hidden">
+                <div id="password-strength" class="h-full w-0 transition-all duration-300" style="background-color:#C8232C;"></div>
+              </div>
+              <p id="password-strength-label" class="font-mono text-[10px] text-ink-muted">Tối thiểu 8 ký tự</p>
             </div>
           </div>
 
@@ -123,7 +137,7 @@
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                 <i data-lucide="check-circle" class="h-4 w-4 text-ink-subtle"></i>
               </div>
-              <input type="password" id="confirm-password" name="confirm-password" required
+              <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required
                 class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
                 placeholder="Nháº­p láº¡i máº­t kháº©u">
             </div>
@@ -188,6 +202,46 @@
       policyBox.classList.add('hidden');
     });
 
+    const passwordInput = document.getElementById('password');
+    const strengthBar = document.getElementById('password-strength');
+    const strengthLabel = document.getElementById('password-strength-label');
+
+    function updatePasswordStrength(pw) {
+      if (!strengthBar || !strengthLabel) return;
+      if (!pw) {
+        strengthBar.style.width = '0%';
+        strengthBar.style.backgroundColor = '#C8232C';
+        strengthLabel.textContent = 'Tối thiểu 8 ký tự';
+        strengthLabel.style.color = '';
+        return;
+      }
+      let score = 0;
+      if (pw.length >= 8) score += 1;
+      if (pw.length >= 12) score += 1;
+      if (/[a-zA-Z]/.test(pw)) score += 1;
+      if (/\d/.test(pw)) score += 1;
+      if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+
+      const levels = [
+        { width: '20%', color: '#C8232C', text: 'Rất yếu (cần ít nhất 8 ký tự)' },
+        { width: '40%', color: '#B7791F', text: 'Yếu' },
+        { width: '65%', color: '#B7791F', text: 'Trung bình' },
+        { width: '85%', color: '#1E4D3B', text: 'Mạnh' },
+        { width: '100%', color: '#1E4D3B', text: 'Rất mạnh' },
+      ];
+      const tier = pw.length < 8
+        ? levels[0]
+        : levels[Math.min(Math.max(score - 1, 0), levels.length - 1)];
+      strengthBar.style.width = tier.width;
+      strengthBar.style.backgroundColor = tier.color;
+      strengthLabel.textContent = tier.text;
+      strengthLabel.style.color = tier.color;
+    }
+
+    if (passwordInput) {
+      passwordInput.addEventListener('input', (e) => updatePasswordStrength(e.target.value));
+    }
+
     document.getElementById('register-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('name').value;
@@ -195,6 +249,14 @@
       const password = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirm-password').value;
       const errorDiv = document.getElementById('error-message');
+
+      errorDiv.classList.add('hidden');
+
+      if (password.length < 8) {
+        errorDiv.querySelector('span').textContent = 'Mật khẩu phải có ít nhất 8 ký tự!';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
 
       if (password !== confirmPassword) {
         errorDiv.querySelector('span').textContent = 'Máº­t kháº©u xÃ¡c nháº­n khÃ´ng khá»›p!';

@@ -289,7 +289,7 @@ html[data-theme="dark"] .mne-filter-chip {
 
 html[data-theme="dark"] .mne-filter-chip:hover,
 html[data-theme="dark"] .mne-filter-chip.is-active {
-  background: rgb(244, 238, 229, 0.1);
+  background: rgba(244, 238, 229, 0.1);
   border-color: rgba(244, 238, 229, 0.4);
   color: var(--ink);
 }

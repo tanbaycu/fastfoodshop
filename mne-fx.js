@@ -297,7 +297,13 @@
         activeCard.style.transform = "";
       }
       activeCard = card;
-      if (!activeCard) return;
+      if (!activeCard) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        return;
+      }
       lastX = e.clientX;
       lastY = e.clientY;
       if (!rafId) {
@@ -306,6 +312,10 @@
     });
 
     document.addEventListener("pointerleave", function () {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       if (activeCard) {
         activeCard.style.transform = "";
         activeCard = null;
@@ -475,14 +485,16 @@
     if (window.location.pathname.indexOf("thank-you.html") !== -1) {
       setTimeout(function () {
         try {
-          const last = JSON.parse(localStorage.getItem("lastOrder") || "null");
-          if (last && last.id) {
-            const key = "mne_celebrated_" + last.id;
-            if (!sessionStorage.getItem(key)) {
-              sessionStorage.setItem(key, "1");
-              haptic("success");
-              confetti(document.getElementById("order-id-display"), { count: 40 });
-            }
+          const raw = localStorage.getItem("lastOrder");
+          if (!raw) return;
+          const last = JSON.parse(raw);
+          if (!last || typeof last !== "object" || !last.id) return;
+          const key = "mne_celebrated_" + last.id;
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, "1");
+            haptic("success");
+            const celebTarget = document.getElementById("order-id-display") || document.body;
+            confetti(celebTarget, { count: 40 });
           }
         } catch (_) {}
       }, 320);

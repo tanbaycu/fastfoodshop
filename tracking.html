@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C8232C">
   <title>Theo dÃµi giao hÃ ng trá»±c tiáº¿p - MÃ³n Ngon Express</title>
   <meta name="description" content="Theo dÃµi hÃ nh trÃ¬nh tÃ i xáº¿ giao Ä‘á»“ Äƒn theo thá»i gian thá»±c trÃªn báº£n Ä‘á»“ Ä‘Æ°á»ng phá»‘, trÃ² chuyá»‡n trá»±c tiáº¿p vÃ  nháº­n mÃ³n nÃ³ng há»•i cÃ¹ng MÃ³n Ngon Express.">
   <meta property="og:title" content="Theo dÃµi giao hÃ ng trá»±c tiáº¿p - MÃ³n Ngon Express">
@@ -10,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/banners/hero-banner.jpg">
 
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ›µ</text></svg>">
 
   <!-- Editorial Google Fonts -->
@@ -29,11 +30,17 @@
 
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mne-minimalism.css">
   <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js"></script>
+  <script src="mne-icons.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    }
+  </script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -589,7 +596,6 @@
   <script src="mne-delivery.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
-  <script src="init-lucide.js"></script>
 
   <!-- GrabFood Live Tracking Controller -->
   <script>

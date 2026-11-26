@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fastfoodshop.vercel.app/sitemap.xml
