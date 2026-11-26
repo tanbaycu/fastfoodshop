@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Cảm ơn &amp; Hóa đơn - Món Ngon Express</title>
-  <meta name="description" content="Xem hóa đơn điện tử và trạng thái chuẩn bị đơn hàng của bạn tại Món Ngon Express.">
+  <title>Cáº£m Æ¡n &amp; HÃ³a Ä‘Æ¡n - MÃ³n Ngon Express</title>
+  <meta name="description" content="Xem hÃ³a Ä‘Æ¡n Ä‘iá»‡n tá»­ vÃ  tráº¡ng thÃ¡i chuáº©n bá»‹ Ä‘Æ¡n hÃ ng cá»§a báº¡n táº¡i MÃ³n Ngon Express.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Đặt hàng thành công - Món Ngon Express">
-  <meta property="og:description" content="Hóa đơn điện tử và theo dõi trạng thái đơn hàng Món Ngon Express.">
+  <meta property="og:title" content="Äáº·t hÃ ng thÃ nh cÃ´ng - MÃ³n Ngon Express">
+  <meta property="og:description" content="HÃ³a Ä‘Æ¡n Ä‘iá»‡n tá»­ vÃ  theo dÃµi tráº¡ng thÃ¡i Ä‘Æ¡n hÃ ng MÃ³n Ngon Express.">
   <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
   <meta property="og:locale" content="vi_VN">
 
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">`n  <link rel="stylesheet" href="mne-minimalism.css">
 
   <style>
     .receipt-paper {
@@ -63,7 +63,7 @@
 </head>
 <body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex items-center justify-center p-4 py-12 overflow-x-hidden">
   <div id="scroll-progress" aria-hidden="true"></div>
-  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <a href="#main-content" class="skip-link">Bá» qua Ä‘áº¿n ná»™i dung chÃ­nh</a>
 
   <main id="main-content" class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
     <!-- Left 6 Cols: Crisp Culinary Paper Receipt -->
@@ -72,8 +72,8 @@
         <div class="w-12 h-12 bg-primary-600 text-paper rounded-[2px] flex items-center justify-center mx-auto mb-3 border border-ink">
           <i data-lucide="utensils" class="h-6 w-6"></i>
         </div>
-        <h2 class="font-display font-bold text-2xl tracking-wide text-ink">Món Ngon Express</h2>
-        <p class="editorial-kicker text-[10px] text-ink-muted mt-1">Hóa đơn thanh toán điện tử</p>
+        <h2 class="font-display font-bold text-2xl tracking-wide text-ink">MÃ³n Ngon Express</h2>
+        <p class="editorial-kicker text-[10px] text-ink-muted mt-1">HÃ³a Ä‘Æ¡n thanh toÃ¡n Ä‘iá»‡n tá»­</p>
         <div class="mt-4 text-xs font-mono text-ink-muted flex justify-between">
           <span id="receipt-date">--/--/----</span>
           <span id="receipt-time">--:--</span>
@@ -84,31 +84,31 @@
 
       <div class="border-t-2 border-dashed border-ink/25 pt-4 space-y-2 font-mono text-sm">
         <div class="flex justify-between text-ink-muted">
-          <span>Tạm tính</span>
-          <span id="receipt-subtotal">0₫</span>
+          <span>Táº¡m tÃ­nh</span>
+          <span id="receipt-subtotal">0â‚«</span>
         </div>
         <div class="flex justify-between text-ink-muted">
-          <span>Phí giao hàng</span>
-          <span id="receipt-shipping">0₫</span>
+          <span>PhÃ­ giao hÃ ng</span>
+          <span id="receipt-shipping">0â‚«</span>
         </div>
         <div class="flex justify-between text-ink-muted hidden" id="receipt-tip-row">
-          <span>Thưởng tài xế</span>
-          <span id="receipt-tip">0₫</span>
+          <span>ThÆ°á»Ÿng tÃ i xáº¿</span>
+          <span id="receipt-tip">0â‚«</span>
         </div>
         <div class="flex justify-between text-accent-700 hidden" id="receipt-discount-row">
-          <span>Giảm giá <span id="receipt-voucher-code" class="text-xs border border-accent-700 px-1.5 rounded-[2px]"></span></span>
-          <span id="receipt-discount">-0₫</span>
+          <span>Giáº£m giÃ¡ <span id="receipt-voucher-code" class="text-xs border border-accent-700 px-1.5 rounded-[2px]"></span></span>
+          <span id="receipt-discount">-0â‚«</span>
         </div>
         <div class="flex justify-between text-xl font-bold text-ink pt-3 border-t border-ink/20 mt-2">
-          <span>TỔNG CỘNG</span>
-          <span id="receipt-total" class="text-primary-600">0₫</span>
+          <span>Tá»”NG Cá»˜NG</span>
+          <span id="receipt-total" class="text-primary-600">0â‚«</span>
         </div>
       </div>
 
       <div class="mt-8 text-center space-y-3">
         <div class="barcode opacity-75"></div>
         <p class="text-xs text-ink-muted font-mono" id="order-id-display">ID: #DH-------</p>
-        <p class="font-display italic text-sm text-ink-soft">“Cảm ơn quý khách đã thưởng thức cùng Món Ngon Express!”</p>
+        <p class="font-display italic text-sm text-ink-soft">â€œCáº£m Æ¡n quÃ½ khÃ¡ch Ä‘Ã£ thÆ°á»Ÿng thá»©c cÃ¹ng MÃ³n Ngon Express!â€</p>
       </div>
     </div>
 
@@ -120,47 +120,47 @@
             <i data-lucide="check-circle-2" class="h-6 w-6"></i>
           </div>
           <div>
-            <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Xác nhận thành công</p>
-            <h1 class="font-display font-bold text-3xl text-paper">Đặt hàng thành công!</h1>
-            <p class="text-sm text-paper/75 mt-1">Đơn hàng <span class="font-mono font-bold text-paper" id="status-order-id">#---</span> đang được chế biến.</p>
+            <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">XÃ¡c nháº­n thÃ nh cÃ´ng</p>
+            <h1 class="font-display font-bold text-3xl text-paper">Äáº·t hÃ ng thÃ nh cÃ´ng!</h1>
+            <p class="text-sm text-paper/75 mt-1">ÄÆ¡n hÃ ng <span class="font-mono font-bold text-paper" id="status-order-id">#---</span> Ä‘ang Ä‘Æ°á»£c cháº¿ biáº¿n.</p>
           </div>
         </div>
 
-        <h2 class="sr-only">Tiến trình đơn hàng</h2>
+        <h2 class="sr-only">Tiáº¿n trÃ¬nh Ä‘Æ¡n hÃ ng</h2>
         <div class="relative pl-5 border-l border-paper/20 space-y-7 my-6">
           <div class="relative">
             <span class="w-3.5 h-3.5 bg-accent-500 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h3 class="font-semibold text-sm text-paper">Đã tiếp nhận đơn hàng</h3>
+            <h3 class="font-semibold text-sm text-paper">ÄÃ£ tiáº¿p nháº­n Ä‘Æ¡n hÃ ng</h3>
             <span class="font-mono text-xs text-paper/60" id="time-placed">--:--</span>
           </div>
 
           <div class="relative">
             <span class="w-3.5 h-3.5 bg-primary-500 border-2 border-paper rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h3 class="font-semibold text-sm text-secondary-300">Gian bếp đang chế biến</h3>
-            <p class="text-xs text-paper/70 mt-0.5">Đầu bếp đang chuẩn bị phần ăn nóng hổi cho bạn.</p>
+            <h3 class="font-semibold text-sm text-secondary-300">Gian báº¿p Ä‘ang cháº¿ biáº¿n</h3>
+            <p class="text-xs text-paper/70 mt-0.5">Äáº§u báº¿p Ä‘ang chuáº©n bá»‹ pháº§n Äƒn nÃ³ng há»•i cho báº¡n.</p>
           </div>
 
           <div class="relative opacity-65">
             <span class="w-3.5 h-3.5 bg-paper/30 border-2 border-ink rounded-[1px] absolute -left-[27px] top-1"></span>
-            <h3 class="font-semibold text-sm text-paper" id="delivery-step-title">Đang giao hàng</h3>
-            <p class="text-xs text-paper/70 mt-0.5" id="delivery-step-desc">Dự kiến giao trong 30 phút</p>
+            <h3 class="font-semibold text-sm text-paper" id="delivery-step-title">Äang giao hÃ ng</h3>
+            <p class="text-xs text-paper/70 mt-0.5" id="delivery-step-desc">Dá»± kiáº¿n giao trong 30 phÃºt</p>
           </div>
         </div>
 
         <!-- Live Map Tracking CTA -->
         <a id="track-order-cta" href="tracking.html" class="mb-5 w-full editorial-btn-primary py-3.5 px-5 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
           <i data-lucide="navigation" class="h-4 w-4"></i>
-          Theo dõi tài xế trên bản đồ trực tiếp →
+          Theo dÃµi tÃ i xáº¿ trÃªn báº£n Ä‘á»“ trá»±c tiáº¿p â†’
         </a>
 
         <!-- Dessert Upsell Card -->
         <div id="dessert-suggestion" class="bg-paper text-ink border border-paper rounded-[2px] p-4 flex items-center gap-4">
-          <img src="images/desserts/banh-flan-1.jpg" alt="Bánh Flan Caramen" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
+          <img src="images/desserts/banh-flan-1.jpg" alt="BÃ¡nh Flan Caramen" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
           <div>
-            <h3 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h3>
-            <p class="text-xs text-ink-muted">Bánh Flan Caramen – Ngọt thanh tan nhẹ.</p>
+            <h3 class="font-display font-bold text-sm text-ink">TrÃ¡ng miá»‡ng khÃ´ng?</h3>
+            <p class="text-xs text-ink-muted">BÃ¡nh Flan Caramen â€“ Ngá»t thanh tan nháº¹.</p>
           </div>
-          <a href="menu.html?highlight=banh-flan" class="ml-auto editorial-btn-primary p-2" aria-label="Xem món tráng miệng">
+          <a href="menu.html?highlight=banh-flan" class="ml-auto editorial-btn-primary p-2" aria-label="Xem mÃ³n trÃ¡ng miá»‡ng">
             <i data-lucide="plus" class="h-4 w-4"></i>
           </a>
         </div>
@@ -169,27 +169,27 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button type="button" id="print-receipt-btn" class="editorial-btn-outline bg-paper-card py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
           <i data-lucide="printer" class="h-4 w-4"></i>
-          In hóa đơn
+          In hÃ³a Ä‘Æ¡n
         </button>
         <a href="index.html" class="editorial-btn-outline bg-paper-card py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
           <i data-lucide="home" class="h-4 w-4"></i>
-          Trang chủ
+          Trang chá»§
         </a>
         <a href="menu.html" class="editorial-btn-primary py-4 font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
           <i data-lucide="shopping-bag" class="h-4 w-4"></i>
-          Tiếp tục đặt
+          Tiáº¿p tá»¥c Ä‘áº·t
         </a>
       </div>
 
       <p class="text-center font-mono text-ink-muted text-xs pt-2">
-        © 2026 Món Ngon Express. Thiết kế bởi <span class="font-semibold text-ink">tanbaycu</span>.
+        Â© 2026 MÃ³n Ngon Express. Thiáº¿t káº¿ bá»Ÿi <span class="font-semibold text-ink">tanbaycu</span>.
       </p>
     </div>
   </main>
 
   <!-- Fixed Floating Gift Button -->
   <div class="fixed bottom-6 left-6 z-50">
-    <button type="button" id="gift-toggle" class="p-3 bg-paper-card border border-ink rounded-[2px] shadow-ink-offset-sm hover:bg-primary-600 hover:text-paper text-primary-600 transition-colors animate-bounce-slow" aria-label="Mở hộp quà ưu đãi">
+    <button type="button" id="gift-toggle" class="p-3 bg-paper-card border border-ink rounded-[2px] shadow-ink-offset-sm hover:bg-primary-600 hover:text-paper text-primary-600 transition-colors animate-bounce-slow" aria-label="Má»Ÿ há»™p quÃ  Æ°u Ä‘Ã£i">
       <i data-lucide="gift" class="h-5 w-5"></i>
     </button>
   </div>
@@ -198,23 +198,23 @@
   <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
     <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
     <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
-      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà ưu đãi">
+      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="ÄÃ³ng há»™p quÃ  Æ°u Ä‘Ã£i">
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
       <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
-        <img src="images/banners/hero-banner.jpg" alt="Quà tặng đặc biệt" class="absolute inset-0 w-full h-full object-cover">
+        <img src="images/banners/hero-banner.jpg" alt="QuÃ  táº·ng Ä‘áº·c biá»‡t" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
         <div class="absolute bottom-5 left-5 text-paper z-10">
-          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Dành riêng cho bạn</p>
-          <p class="font-display font-bold text-2xl leading-tight">Món ngon<br>Mỗi ngày</p>
+          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">DÃ nh riÃªng cho báº¡n</p>
+          <p class="font-display font-bold text-2xl leading-tight">MÃ³n ngon<br>Má»—i ngÃ y</p>
         </div>
       </div>
       <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
-        <h3 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h3>
-        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng tiếp theo.</p>
-        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
+        <h3 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">QuÃ  gáº·p máº·t xá»‹n xÃ²!</h3>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nháº­n ngay Æ°u Ä‘Ã£i <strong class="text-primary-600">giáº£m 43%</strong> cho Ä‘Æ¡n hÃ ng tiáº¿p theo.</p>
+        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 cursor-pointer" aria-label="Sao chÃ©p mÃ£ giáº£m giÃ¡ 12A4">
           <div class="flex-1 p-4 flex flex-col justify-center">
-            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">Mã giảm giá</span>
+            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">MÃ£ giáº£m giÃ¡</span>
             <span class="text-3xl font-black text-primary-600 font-mono tracking-wider">12A4</span>
           </div>
           <div class="bg-paper-card border-l-2 border-dashed border-ink/25 flex flex-col items-center justify-center px-6">
@@ -222,11 +222,11 @@
             <span class="font-mono text-[10px] font-bold mt-1 uppercase">Copy</span>
           </div>
           <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20">
-            <span class="font-mono font-bold text-sm uppercase tracking-wider">Đã lưu mã!</span>
+            <span class="font-mono font-bold text-sm uppercase tracking-wider">ÄÃ£ lÆ°u mÃ£!</span>
           </div>
         </button>
         <a href="menu.html" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
-          <span>Dùng ngay kẻo lỡ</span>
+          <span>DÃ¹ng ngay káº»o lá»¡</span>
           <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
       </div>
@@ -239,10 +239,10 @@
       <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
     </div>
     <div class="flex-1 min-w-0">
-      <p class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</p>
+      <p class="font-display font-bold text-sm text-ink" id="toast-title">ThÃ nh cÃ´ng!</p>
       <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
     </div>
-    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
+    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="ÄÃ³ng thÃ´ng bÃ¡o">
       <i data-lucide="x" class="h-4 w-4"></i>
     </button>
   </div>
@@ -283,7 +283,7 @@
               <span class="font-bold">${Number(item.quantity) || 1}x</span>
               <span>${esc(item.name)}</span>
               ${extrasStr ? `<div class="text-xs text-ink-muted pl-4">+ ${extrasStr}</div>` : ''}
-              ${item.notes ? `<div class="text-xs text-accent-700 italic pl-4">Ghi chú: ${esc(item.notes)}</div>` : ''}
+              ${item.notes ? `<div class="text-xs text-accent-700 italic pl-4">Ghi chÃº: ${esc(item.notes)}</div>` : ''}
             </div>
             <span class="font-mono tabular-nums">${window.formatCurrency(item.totalPrice)}</span>
           `;
@@ -298,7 +298,7 @@
         document.getElementById('receipt-subtotal').textContent = window.formatCurrency(subtotal);
         const shipEl = document.getElementById('receipt-shipping');
         if (lastOrder.deliveryMethod === 'delivery' && shippingFee === 0) {
-          shipEl.textContent = 'Miễn phí';
+          shipEl.textContent = 'Miá»…n phÃ­';
           shipEl.className = 'font-mono font-semibold text-accent-700 tabular-nums';
         } else {
           shipEl.textContent = window.formatCurrency(shippingFee);
@@ -317,11 +317,11 @@
         }
 
         if (lastOrder.deliveryMethod === 'pickup') {
-          document.getElementById('delivery-step-title').textContent = 'Sẵn sàng nhận tại quán';
-          document.getElementById('delivery-step-desc').textContent = 'Dự kiến hoàn thành trong 15-20 phút';
+          document.getElementById('delivery-step-title').textContent = 'Sáºµn sÃ ng nháº­n táº¡i quÃ¡n';
+          document.getElementById('delivery-step-desc').textContent = 'Dá»± kiáº¿n hoÃ n thÃ nh trong 15-20 phÃºt';
           if (trackCta) trackCta.classList.add('hidden');
         } else if (lastOrder.etaMinutes) {
-          document.getElementById('delivery-step-desc').textContent = 'Dự kiến giao tận nơi trong ' + lastOrder.etaMinutes + ' phút';
+          document.getElementById('delivery-step-desc').textContent = 'Dá»± kiáº¿n giao táº­n nÆ¡i trong ' + lastOrder.etaMinutes + ' phÃºt';
         }
 
         if (discount > 0) {
@@ -332,21 +332,21 @@
 
         document.getElementById('receipt-total').textContent = window.formatCurrency(lastOrder.total);
       } else {
-        document.getElementById('receipt-items').innerHTML = '<div class="text-center text-ink-muted italic">Chưa có dữ liệu đơn hàng gần nhất</div>';
+        document.getElementById('receipt-items').innerHTML = '<div class="text-center text-ink-muted italic">ChÆ°a cÃ³ dá»¯ liá»‡u Ä‘Æ¡n hÃ ng gáº§n nháº¥t</div>';
       }
 
       const desserts = [
         {
           id: 'banh-flan',
-          name: 'Bánh Flan Caramen',
+          name: 'BÃ¡nh Flan Caramen',
           image: 'images/desserts/banh-flan-1.jpg',
-          desc: 'Giảm 10% khi đặt ngay.'
+          desc: 'Giáº£m 10% khi Ä‘áº·t ngay.'
         },
         {
           id: 'che-khuc-bach',
-          name: 'Chè Khúc Bạch Hạnh Nhân',
+          name: 'ChÃ¨ KhÃºc Báº¡ch Háº¡nh NhÃ¢n',
           image: 'images/desserts/che-khuc-bach-1.jpg',
-          desc: 'Mát lạnh giải nhiệt ngày hè.'
+          desc: 'MÃ¡t láº¡nh giáº£i nhiá»‡t ngÃ y hÃ¨.'
         }
       ];
 
@@ -356,7 +356,7 @@
         suggestionBox.innerHTML = `
           <img src="${randomDessert.image}" alt="${randomDessert.name}" class="w-12 h-12 object-cover rounded-[2px] border border-ink/20">
           <div>
-            <h3 class="font-display font-bold text-sm text-ink">Tráng miệng không?</h3>
+            <h3 class="font-display font-bold text-sm text-ink">TrÃ¡ng miá»‡ng khÃ´ng?</h3>
             <p class="text-xs text-ink-muted">${randomDessert.name} - ${randomDessert.desc}</p>
           </div>
           <a href="menu.html?highlight=${randomDessert.id}" class="ml-auto editorial-btn-primary p-2" aria-label="Xem ${randomDessert.name}">
@@ -390,6 +390,30 @@
         });
       }, 220);
     });
+  </script>
+
+  <!-- MNE Header Scroll State -->
+  <script>
+    (function () {
+      var h = document.querySelector('header');
+      if (h) {
+        var fn = function () { h.classList.toggle('is-scrolled', window.scrollY > 12); };
+        window.addEventListener('scroll', fn, { passive: true });
+        fn();
+      }
+      document.querySelectorAll('[data-reveal-group]').forEach(function (g) {
+        if (!('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-revealed'); } });
+        }, { threshold: 0.1 }).observe(g);
+      });
+      document.querySelectorAll('.category-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.category-btn').forEach(function (b) { b.setAttribute('data-active', 'false'); });
+          btn.setAttribute('data-active', 'true');
+        });
+      });
+    })();
   </script>
 </body>
 </html>
