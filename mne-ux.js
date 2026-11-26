@@ -196,6 +196,14 @@
     if (except !== "confirm" && activeOverlay === "confirm") {
       hideConfirmDomOnly(false);
     }
+    if (except !== "filter" && activeOverlay === "filter" && filterSheetEl) {
+      filterSheetEl.classList.remove("is-open");
+      filterSheetEl.setAttribute("aria-hidden", "true");
+      filterSheetEl.classList.add("hidden");
+      if (filterBoxOriginalParent && filterBoxRef && filterBoxRef.parentNode !== filterBoxOriginalParent) {
+        moveFilterBoxTo(filterBoxOriginalParent, false);
+      }
+    }
   }
 
   /* ========================================================================
@@ -277,6 +285,9 @@
 
     wrap.querySelector("#mne-cart-close").addEventListener("click", closeCartDrawer);
     wrap.querySelector("#mne-cart-backdrop").addEventListener("click", closeCartDrawer);
+    if (window.MNE_FX && typeof window.MNE_FX.enableSwipeSheet === "function") {
+      window.MNE_FX.enableSwipeSheet(wrap, wrap.querySelector("#mne-cart-panel"), closeCartDrawer);
+    }
 
     wrap.addEventListener("click", (e) => {
       const qtyBtn = e.target.closest("[data-drawer-qty]");
@@ -334,6 +345,8 @@
     return wrap;
   }
 
+  let prevFreeshipUnlocked = null;
+
   function renderCartDrawer() {
     const wrap = ensureDrawerDom();
     const cart = window.MNE_CART ? window.MNE_CART.get() : [];
@@ -357,6 +370,13 @@
     const pct = cart.length ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
     const remaining = Math.max(0, threshold - subtotal);
     const unlocked = cart.length > 0 && subtotal >= threshold;
+
+    if (prevFreeshipUnlocked === false && unlocked) {
+      try {
+        window.dispatchEvent(new CustomEvent("mne:freeship-unlocked"));
+      } catch (_) {}
+    }
+    prevFreeshipUnlocked = unlocked;
 
     wrap.querySelector("#mne-drawer-count").textContent = String(totalCount);
 
@@ -1010,6 +1030,9 @@
 
     wrap.querySelector("#mne-qv-close").addEventListener("click", closeQuickView);
     wrap.querySelector("#mne-qv-backdrop").addEventListener("click", closeQuickView);
+    if (window.MNE_FX && typeof window.MNE_FX.enableSwipeSheet === "function") {
+      window.MNE_FX.enableSwipeSheet(wrap, wrap.querySelector(".mne-modal-panel"), closeQuickView);
+    }
 
     wrap.addEventListener("click", (e) => {
       if (!qvState) return;
@@ -1496,7 +1519,10 @@
       </button>
       <a href="${accountHref}" class="${tabCls(isProfile)}">
         ${bar(isProfile)}
-        <i data-lucide="user" class="h-4 w-4"></i>
+        <span class="relative inline-flex items-center justify-center">
+          <i data-lucide="user" class="h-4 w-4"></i>
+          <span id="mne-mobile-live-dot" class="hidden -top-1 -right-1.5 absolute w-2 h-2 rounded-full bg-accent-500 border border-paper"></span>
+        </span>
         <span>Tài khoản</span>
       </a>
     `;
@@ -1668,6 +1694,9 @@
 
     wrap.querySelector("#mne-voucher-backdrop").addEventListener("click", () => closeVoucherWallet(true));
     wrap.querySelector("#mne-voucher-close").addEventListener("click", () => closeVoucherWallet(true));
+    if (window.MNE_FX && typeof window.MNE_FX.enableSwipeSheet === "function") {
+      window.MNE_FX.enableSwipeSheet(wrap, wrap.querySelector(".mne-modal-panel"), () => closeVoucherWallet(true));
+    }
 
     wrap.querySelector("#mne-voucher-clear-btn").addEventListener("click", () => {
       localStorage.removeItem("appliedVoucher");
@@ -1942,6 +1971,7 @@
       else if (activeOverlay === "quickview") closeQuickView();
       else if (activeOverlay === "search") closeSearch();
       else if (activeOverlay === "cart") closeCartDrawer();
+      else if (activeOverlay === "filter") closeFilterSheet();
     }
   });
 
@@ -1962,6 +1992,260 @@
       renderCartDrawer();
     }
   });
+
+  /* ========================================================================
+   * 6. Mobile Filter Bottom Sheet (menu.html & shop.html)
+   * ====================================================================== */
+  let filterSheetEl = null;
+  let filterBoxOriginalParent = null;
+  let filterBoxRef = null;
+
+  function moveFilterBoxTo(targetContainer, inSheet) {
+    if (!filterBoxRef || !targetContainer) return;
+    targetContainer.appendChild(filterBoxRef);
+    filterBoxRef.classList.toggle("sticky", !inSheet);
+    filterBoxRef.classList.toggle("top-24", !inSheet);
+    filterBoxRef.classList.toggle("border-0", inSheet);
+    filterBoxRef.classList.toggle("p-0", inSheet);
+    filterBoxRef.classList.toggle("p-6", !inSheet);
+    filterBoxRef.classList.toggle("border", !inSheet);
+    filterBoxRef.classList.toggle("bg-transparent", inSheet);
+    filterBoxRef.classList.toggle("bg-paper-card", !inSheet);
+  }
+
+  function closeFilterSheet() {
+    if (!filterSheetEl) return;
+    filterSheetEl.classList.remove("is-open");
+    filterSheetEl.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (activeOverlay !== "filter" && filterSheetEl) {
+        filterSheetEl.classList.add("hidden");
+        if (filterBoxOriginalParent && filterBoxRef && filterBoxRef.parentNode !== filterBoxOriginalParent) {
+          moveFilterBoxTo(filterBoxOriginalParent, false);
+        }
+      }
+    }, 280);
+    if (activeOverlay === "filter") {
+      releaseBodyIfNoOverlay();
+    }
+  }
+
+  function openFilterSheet() {
+    if (!filterSheetEl || !filterBoxRef) return;
+    closeOtherOverlays("filter");
+    const bodyEl = filterSheetEl.querySelector("#mne-filter-sheet-body");
+    moveFilterBoxTo(bodyEl, true);
+    filterSheetEl.classList.remove("hidden");
+    filterSheetEl.setAttribute("aria-hidden", "false");
+    lockBodyForOverlay("filter");
+    requestAnimationFrame(() => {
+      filterSheetEl.classList.add("is-open");
+      const closeBtn = filterSheetEl.querySelector("#mne-filter-close");
+      if (closeBtn) closeBtn.focus();
+    });
+  }
+
+  function initMobileFilterSheet() {
+    if (CURRENT_FILE !== "menu.html" && CURRENT_FILE !== "shop.html") return;
+    const aside = document.querySelector("main aside");
+    const mainCol = document.querySelector("main .lg\\:col-span-9");
+    if (!aside || !aside.firstElementChild || !mainCol) return;
+
+    filterBoxOriginalParent = aside;
+    filterBoxRef = aside.firstElementChild;
+    aside.classList.add("hidden", "lg:block");
+
+    // Build mobile filter trigger bar + scrollable quick category pills
+    const bar = document.createElement("div");
+    bar.id = "mne-mobile-filter-bar";
+    bar.className = "lg:hidden mb-6 space-y-3";
+
+    const realCatBtns = Array.from(filterBoxRef.querySelectorAll(".category-btn"));
+    const pillsHtml = realCatBtns
+      .map((btn) => {
+        const cat = btn.getAttribute("data-category") || "all";
+        const span = btn.querySelector("span");
+        const label = span ? span.textContent.trim() : btn.textContent.trim();
+        return `<button type="button" data-mobile-cat="${esc(cat)}" class="mne-mobile-sheet-trigger px-3.5 min-h-[44px] border border-ink/25 bg-paper-card text-ink rounded-[2px] font-mono text-xs font-medium whitespace-nowrap shrink-0 transition-colors">${esc(label)}</button>`;
+      })
+      .join("");
+
+    bar.innerHTML = `
+      <div class="flex items-center justify-between gap-2.5">
+        <button type="button" id="mne-open-filter-sheet" class="inline-flex items-center gap-2 px-4 min-h-[44px] bg-paper-card border border-ink rounded-[2px] font-mono text-xs uppercase tracking-wider font-semibold text-ink shadow-ink-offset-sm">
+          <i data-lucide="sliders" class="h-4 w-4 text-primary-600"></i>
+          <span>Bộ lọc &amp; Danh mục</span>
+          <span id="mne-filter-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-[2px] bg-primary-600 text-paper text-[10px] font-bold inline-flex items-center justify-center">0</span>
+        </button>
+        <span id="mne-mobile-filter-hint" class="font-mono text-[11px] text-ink-muted">Chạm để lọc</span>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="mne-mobile-cat-pills" role="region" aria-label="Chọn nhanh danh mục">
+        ${pillsHtml}
+      </div>
+    `;
+    mainCol.insertBefore(bar, mainCol.firstChild);
+
+    // Build draggable Filter Bottom Sheet
+    const sheet = document.createElement("div");
+    sheet.id = "mne-filter-sheet";
+    sheet.className = "fixed inset-0 z-[82] hidden flex items-end justify-center lg:hidden";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-labelledby", "mne-filter-sheet-title");
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.innerHTML = `
+      <div id="mne-filter-backdrop" class="absolute inset-0 bg-ink/75"></div>
+      <div id="mne-filter-panel" class="relative z-10 w-full bg-paper border-t-2 border-ink shadow-editorial-lg flex flex-col max-h-[86dvh] overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-ink/15 bg-paper-card flex items-center justify-between gap-3 shrink-0">
+          <div>
+            <p class="editorial-kicker text-[10px] text-primary-600 mb-0.5">Tùy chỉnh hiển thị</p>
+            <h2 id="mne-filter-sheet-title" class="font-display font-bold text-xl text-ink leading-none">Bộ lọc &amp; Danh mục</h2>
+          </div>
+          <button type="button" id="mne-filter-close" class="w-11 h-11 border border-ink/20 hover:border-ink rounded-[2px] flex items-center justify-center text-ink transition-colors" aria-label="Đóng bộ lọc">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <div id="mne-filter-sheet-body" class="flex-1 overflow-y-auto p-5" data-lenis-prevent></div>
+        <div class="px-5 py-3.5 border-t border-ink/20 bg-paper-card grid grid-cols-2 gap-3 shrink-0">
+          <button type="button" id="mne-filter-reset-btn" class="editorial-btn-outline min-h-[44px] font-mono text-xs uppercase tracking-wider font-semibold">
+            Đặt lại
+          </button>
+          <button type="button" id="mne-filter-apply-btn" class="editorial-btn-primary min-h-[44px] font-mono text-xs uppercase tracking-wider font-semibold">
+            Xem kết quả
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(sheet);
+    filterSheetEl = sheet;
+
+    if (window.MNE_FX && typeof window.MNE_FX.enableSwipeSheet === "function") {
+      window.MNE_FX.enableSwipeSheet(sheet, sheet.querySelector("#mne-filter-panel"), closeFilterSheet);
+    }
+
+    function syncFilterBarState() {
+      const checkedCount = filterBoxRef.querySelectorAll('input[type="checkbox"]:checked').length;
+      const activeBtn = filterBoxRef.querySelector(".category-btn.bg-ink, .category-btn.bg-accent-800");
+      const activeCat = activeBtn ? activeBtn.getAttribute("data-category") || "all" : "all";
+      const totalActive = checkedCount + (activeCat !== "all" ? 1 : 0);
+
+      const badge = bar.querySelector("#mne-filter-badge");
+      if (badge) {
+        badge.textContent = String(totalActive);
+        badge.classList.toggle("hidden", totalActive === 0);
+      }
+
+      bar.querySelectorAll("[data-mobile-cat]").forEach((pill) => {
+        const isAct = pill.getAttribute("data-mobile-cat") === activeCat;
+        pill.className = isAct
+          ? "mne-mobile-sheet-trigger px-3.5 min-h-[44px] border border-ink bg-ink text-paper rounded-[2px] font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+          : "mne-mobile-sheet-trigger px-3.5 min-h-[44px] border border-ink/25 bg-paper-card text-ink rounded-[2px] font-mono text-xs font-medium whitespace-nowrap shrink-0 transition-colors";
+      });
+    }
+
+    bar.querySelector("#mne-open-filter-sheet").addEventListener("click", openFilterSheet);
+    sheet.querySelector("#mne-filter-close").addEventListener("click", closeFilterSheet);
+    sheet.querySelector("#mne-filter-backdrop").addEventListener("click", closeFilterSheet);
+    sheet.querySelector("#mne-filter-apply-btn").addEventListener("click", closeFilterSheet);
+
+    sheet.querySelector("#mne-filter-reset-btn").addEventListener("click", () => {
+      filterBoxRef.querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
+        cb.checked = false;
+        cb.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      const allBtn = filterBoxRef.querySelector('.category-btn[data-category="all"]');
+      if (allBtn) allBtn.click();
+      syncFilterBarState();
+    });
+
+    bar.querySelector("#mne-mobile-cat-pills").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-mobile-cat]");
+      if (!pill) return;
+      const cat = pill.getAttribute("data-mobile-cat");
+      const target = filterBoxRef.querySelector(`.category-btn[data-category="${cat}"]`);
+      if (target) target.click();
+      setTimeout(syncFilterBarState, 30);
+    });
+
+    filterBoxRef.addEventListener("change", syncFilterBarState);
+    filterBoxRef.addEventListener("click", (e) => {
+      if (e.target.closest(".category-btn")) {
+        setTimeout(syncFilterBarState, 30);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024 && activeOverlay === "filter") {
+        closeFilterSheet();
+      }
+    });
+
+    syncFilterBarState();
+    if (window.MNE_ICONS) window.MNE_ICONS.render(bar);
+    if (window.MNE_ICONS) window.MNE_ICONS.render(sheet);
+  }
+
+  /* ========================================================================
+   * 7. Sticky Mobile Product Action Bar (product.html)
+   * ====================================================================== */
+  function initMobileProductStickyBar() {
+    if (CURRENT_FILE !== "product.html") return;
+    const addBtn = document.getElementById("add-to-cart");
+    const priceEl = document.getElementById("product-price");
+    const nameEl = document.getElementById("product-name");
+    if (!addBtn || !priceEl || document.getElementById("mne-product-sticky-bar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "mne-product-sticky-bar";
+    bar.className =
+      "md:hidden fixed left-0 right-0 z-[39] bg-paper-card/95 backdrop-blur-md border-t-2 border-ink px-4 py-2.5 flex items-center justify-between gap-3";
+    bar.innerHTML = `
+      <div class="min-w-0 flex-1">
+        <p id="mne-sticky-name" class="font-display font-bold text-sm text-ink truncate">${esc(nameEl ? nameEl.textContent.trim() : "Món ăn")}</p>
+        <p id="mne-sticky-price" class="font-mono font-bold text-sm text-primary-600 tabular-nums">${esc(priceEl.textContent.trim())}</p>
+      </div>
+      <button type="button" id="mne-sticky-add-btn" class="editorial-btn-primary px-4 min-h-[44px] font-mono text-xs uppercase tracking-wider font-semibold flex items-center gap-2 shrink-0">
+        <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+        <span>Thêm giỏ</span>
+      </button>
+    `;
+    document.body.appendChild(bar);
+
+    function syncProductStickyText() {
+      const sName = bar.querySelector("#mne-sticky-name");
+      const sPrice = bar.querySelector("#mne-sticky-price");
+      if (sName && nameEl) sName.textContent = nameEl.textContent.trim();
+      if (sPrice && priceEl) sPrice.textContent = priceEl.textContent.trim();
+    }
+
+    const textObs = new MutationObserver(syncProductStickyText);
+    textObs.observe(priceEl, { childList: true, characterData: true, subtree: true });
+    if (nameEl) {
+      textObs.observe(nameEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    bar.querySelector("#mne-sticky-add-btn").addEventListener("click", (e) => {
+      if (window.MNE_FX && typeof window.MNE_FX.flyToCart === "function") {
+        window.MNE_FX.flyToCart(e.currentTarget);
+      }
+      addBtn.click();
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const shouldShow = entry && !entry.isIntersecting && !activeOverlay;
+          bar.classList.toggle("is-visible", Boolean(shouldShow));
+          document.body.classList.toggle("mne-sticky-bar-visible", Boolean(shouldShow));
+        },
+        { threshold: 0.1 }
+      );
+      io.observe(addBtn);
+    }
+
+    if (window.MNE_ICONS) window.MNE_ICONS.render(bar);
+  }
 
   function getLatestActiveTrackingOrder() {
     let list = [];
@@ -1988,14 +2272,12 @@
 
   function renderLiveOrderPill() {
     const excluded = new Set(["tracking.html", "checkout.html", "login.html", "register.html"]);
-    const existing = document.getElementById("mne-live-order-pill");
-    if (excluded.has(CURRENT_FILE)) {
-      if (existing) existing.remove();
-      return;
-    }
-
     const active = getLatestActiveTrackingOrder();
-    if (!active) {
+    const liveDot = document.getElementById("mne-mobile-live-dot");
+    if (liveDot) liveDot.classList.toggle("hidden", !active);
+
+    const existing = document.getElementById("mne-live-order-pill");
+    if (excluded.has(CURRENT_FILE) || !active) {
       if (existing) existing.remove();
       return;
     }
@@ -2037,6 +2319,8 @@
     closeQuickView,
     openVoucherWallet,
     closeVoucherWallet,
+    openFilterSheet,
+    closeFilterSheet,
     ensureCatalog,
     renderLiveOrderPill,
   };
@@ -2045,12 +2329,16 @@
     confirm: openConfirmModal,
     openVoucherWallet,
     closeVoucherWallet,
+    openFilterSheet,
+    closeFilterSheet,
     renderLiveOrderPill,
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     injectHeaderSearchTrigger();
     injectMobileBottomNav();
+    initMobileFilterSheet();
+    initMobileProductStickyBar();
     if (window.MNE_THEME) window.MNE_THEME.set(window.MNE_THEME.get(), true);
     if (CURRENT_FILE === "product.html" && window.MNE_RECENT) {
       const pid = new URLSearchParams(window.location.search).get("id");

@@ -846,6 +846,238 @@ html[data-theme="dark"] #tracking-cancelled-banner {
   #mne-live-order-pill {
     bottom: 4.9rem;
   }
+
+  #back-to-top {
+    bottom: calc(4.9rem + env(safe-area-inset-bottom)) !important;
+    right: 1rem !important;
+  }
+
+  body.mne-sticky-bar-visible #mne-live-order-pill,
+  body.mne-sticky-bar-visible #back-to-top {
+    bottom: calc(9.2rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* ==========================================================================
+   Phosphor Icons Duotone Sizing, Mobile Sheets, App Dock & 60fps Effects
+   ========================================================================== */
+:root {
+  --ph-duotone-opacity: 0.24;
+}
+
+.mne-ph-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.mne-icon-xs { font-size: 0.8rem; }
+.mne-icon-sm { font-size: 0.92rem; }
+.mne-icon-base { font-size: 1.08rem; }
+.mne-icon-md { font-size: 1.28rem; }
+.mne-icon-lg { font-size: 1.55rem; }
+.mne-icon-xl { font-size: 1.8rem; }
+.mne-icon-2xl { font-size: 2.05rem; }
+.mne-icon-3xl { font-size: 2.5rem; }
+
+/* Draggable Sheet Handle (Mobile & Tablet) */
+.mne-sheet-handle {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mne-sheet-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 8px 0 4px;
+    cursor: grab;
+    touch-action: none;
+    flex-shrink: 0;
+  }
+
+  .mne-sheet-handle > span {
+    width: 42px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: rgb(var(--color-ink) / 0.28);
+  }
+}
+
+/* Native-Feel Bottom Sheets on Mobile (< 768px) */
+@media (max-width: 767px) {
+  #mobile-menu-button,
+  #gift-toggle,
+  header a[href="cart.html"],
+  #mne-cart-close,
+  #mne-qv-close,
+  #mne-voucher-close,
+  #close-mobile-menu,
+  #decrease-quantity,
+  #increase-quantity {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #mne-cart-drawer #mne-cart-panel,
+  #mne-quickview-modal .mne-modal-panel,
+  #mne-voucher-modal .mne-modal-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 2px solid rgb(var(--color-ink));
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #mne-cart-drawer.is-open #mne-cart-panel,
+  #mne-quickview-modal.is-open .mne-modal-panel,
+  #mne-voucher-modal.is-open .mne-modal-panel {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Filter Bottom Sheet on Mobile/Tablet (< 1024px) */
+#mne-filter-sheet {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#mne-filter-sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#mne-filter-panel {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 16px 16px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+#mne-filter-sheet.is-open #mne-filter-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Upgraded Mobile App Dock & Product Sticky Action Bar */
+#mne-mobile-bottom-nav {
+  background-color: rgb(var(--color-paper-card) / 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: calc(64px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 20px rgba(24, 20, 18, 0.08);
+}
+
+html[data-theme="dark"] #mne-mobile-bottom-nav {
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.42);
+}
+
+#mne-product-sticky-bar {
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  transform: translate3d(0, 120%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+#mne-product-sticky-bar.is-visible {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 60fps Micro-Interactions: Fly-to-Cart, Bounce, Ripple & 3D Card Spotlight */
+.mne-fly-pill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 2px solid #c8232c;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 125;
+  box-shadow: 0 10px 24px rgba(24, 20, 18, 0.25);
+  will-change: transform, opacity;
+}
+
+@keyframes mneCartBounce {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.22) translateY(-2px); }
+  60% { transform: scale(0.94); }
+  80% { transform: scale(1.06); }
+}
+
+.mne-cart-bounce {
+  animation: mneCartBounce 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mneRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.mne-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: currentColor;
+  pointer-events: none;
+  animation: mneRipple 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mne-tilt-card {
+  position: relative;
+  transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.mne-tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(
+    260px circle at var(--mne-spot-x, 50%) var(--mne-spot-y, 50%),
+    rgba(200, 35, 44, 0.08),
+    transparent 65%
+  );
+}
+
+html[data-theme="dark"] .mne-tilt-card::after {
+  background: radial-gradient(
+    260px circle at var(--mne-spot-x, 50%) var(--mne-spot-y, 50%),
+    rgba(234, 189, 89, 0.10),
+    transparent 65%
+  );
+}
+
+.mne-tilt-card:hover::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -863,14 +1095,20 @@ html[data-theme="dark"] #tracking-cancelled-banner {
   }
 
   .mne-badge-pop,
-  .mne-radar-ping {
+  .mne-radar-ping,
+  .mne-cart-bounce,
+  .mne-ripple-wave {
     animation: none !important;
   }
 
   #mne-cart-panel,
+  #mne-filter-panel,
+  #mne-product-sticky-bar,
   .mne-modal-panel,
-  .mne-freeship-bar-fill {
+  .mne-freeship-bar-fill,
+  .mne-tilt-card {
     transition: none !important;
+    transform: none !important;
   }
 
   html.editorial-js [data-reveal] {

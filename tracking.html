@@ -30,9 +30,10 @@
   <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <script src="mne-icons.js"></script>
 </head>
 <body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -584,6 +585,7 @@
   <!-- Core Scripts -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
+  <script src="mne-fx.js"></script>
   <script src="mne-delivery.js"></script>
   <script src="mne-ux.js"></script>
   <script src="auth.js"></script>
@@ -1048,6 +1050,9 @@
             renderOrderUI(currentOrder);
             drawMapForOrder(currentOrder, false);
             stopSimulation();
+            try {
+              window.dispatchEvent(new CustomEvent("mne:order-delivered", { detail: currentOrder }));
+            } catch (_) {}
             if (window.showToast) {
               window.showToast("Giao thành công!", "Tài xế " + currentOrder.driver.name + " đã giao món tận nơi.", "success");
             }
@@ -1182,7 +1187,14 @@
         renderOrderUI(currentOrder);
         drawMapForOrder(currentOrder, false);
         if (next === 3) startStage3Simulation();
-        else stopSimulation();
+        else {
+          stopSimulation();
+          if (next === 4) {
+            try {
+              window.dispatchEvent(new CustomEvent("mne:order-delivered", { detail: currentOrder }));
+            } catch (_) {}
+          }
+        }
       });
 
       // Chat handlers
