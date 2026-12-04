@@ -349,7 +349,21 @@ const Auth = {
 
   updateUI: function () {
     const user = this.getCurrentUser();
+    const quickContainer = document.getElementById("user-menu-container");
+    const mobileLoginLink = document.getElementById("mobile-login-link");
+    if (
+      !user &&
+      quickContainer &&
+      quickContainer.getAttribute("data-guest-ready") === "1" &&
+      (!mobileLoginLink ||
+        (mobileLoginLink.dataset.authState !== "user" &&
+          mobileLoginLink.getAttribute("href") === "login.html"))
+    ) {
+      return;
+    }
+
     const headers = document.querySelectorAll("header");
+    const iconRoots = [];
 
     headers.forEach((header) => {
       let container = header.querySelector("#user-menu-container");
@@ -368,6 +382,7 @@ const Auth = {
       if (!container) return;
 
       if (user) {
+        container.removeAttribute("data-guest-ready");
         const safeName = escapeHtml(user.name);
         const avatarSrc = getSafeAvatarUrl(user.avatar, user.name);
 
@@ -459,20 +474,22 @@ const Auth = {
           logoutBtn.addEventListener("click", () => Auth.logout());
         }
       } else {
-        container.innerHTML = `
-          <a
-            href="login.html"
-            aria-label="Đăng nhập"
-            class="inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors outline-none"
-          >
-            <i data-lucide="user" class="h-4 w-4 sm:hidden shrink-0"></i>
-            <span class="hidden sm:inline whitespace-nowrap">Đăng nhập</span>
-          </a>
-        `;
+        const guestLink = document.createElement("a");
+        guestLink.href = "login.html";
+        guestLink.setAttribute("aria-label", "Đăng nhập");
+        guestLink.className =
+          "inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors outline-none";
+        guestLink.innerHTML =
+          '<i data-lucide="user" class="h-4 w-4 sm:hidden shrink-0"></i>' +
+          '<span class="hidden sm:inline whitespace-nowrap">Đăng nhập</span>';
+        if (window.MNE_ICONS) window.MNE_ICONS.render(guestLink);
+        container.replaceChildren(guestLink);
+        container.setAttribute("data-guest-ready", "1");
+        return;
       }
+      iconRoots.push(container);
     });
 
-    const mobileLoginLink = document.getElementById("mobile-login-link");
     if (mobileLoginLink) {
       const existingLogout = document.getElementById("mobile-logout-link");
       if (existingLogout) existingLogout.remove();
@@ -482,6 +499,7 @@ const Auth = {
         const avatarSrc = getSafeAvatarUrl(user.avatar, user.name);
 
         mobileLoginLink.href = "profile.html";
+        mobileLoginLink.dataset.authState = "user";
         mobileLoginLink.innerHTML = `
           <img src="${avatarSrc}" alt="" class="size-6 rounded-full ring-1 ring-border-strong object-cover">
           <span class="truncate">${safeName}</span>
@@ -496,19 +514,22 @@ const Auth = {
           <i data-lucide="log-out" class="h-4 w-4"></i>
           Đăng xuất
         `;
+        if (window.MNE_ICONS) window.MNE_ICONS.render(logoutLink);
         logoutLink.addEventListener("click", () => Auth.logout());
         mobileLoginLink.after(logoutLink);
-      } else {
+      } else if (mobileLoginLink.dataset.authState === "user" || mobileLoginLink.getAttribute("href") !== "login.html") {
         mobileLoginLink.href = "login.html";
+        mobileLoginLink.dataset.authState = "guest";
         mobileLoginLink.innerHTML = `
           <i data-lucide="user" class="h-4 w-4 text-muted"></i>
           <span>Đăng nhập</span>
         `;
+        iconRoots.push(mobileLoginLink);
       }
     }
 
-    if (window.lucide) {
-      window.lucide.createIcons();
+    if (window.lucide && iconRoots.length) {
+      window.lucide.createIcons({ nodes: iconRoots });
     }
   },
 };
@@ -516,7 +537,9 @@ const Auth = {
 window.Auth = Auth;
 
 document.addEventListener("DOMContentLoaded", () => {
-  Auth.updateUI();
+  setTimeout(() => {
+    Auth.updateUI();
+  }, 0);
   window.addEventListener("auth-changed", () => {
     Auth.updateUI();
   });

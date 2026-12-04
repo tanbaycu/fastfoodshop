@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Món Ngon Express">
+  <title>Món Ngon Express</title>
+  <!-- Full-bleed ink circular badge tuned for 16px-32px tabs -->
+  <circle cx="32" cy="32" r="32" fill="#1D1D1F"/>
+  <g transform="translate(32 32) scale(1.06) translate(-32 -32)">
+    <!-- 4-point editorial star -->
+    <path fill="#FAF6F0" d="M16.2 13.5c.5 4 2 5.5 6.1 6.1-4.1.6-5.6 2.1-6.1 6.1-.5-4-2-5.5-6.1-6.1 4.1-.6 5.6-2.1 6.1-6.1Z"/>
+
+    <!-- Rising culinary flame -->
+    <path fill="#C8232C" d="M31.1 33.4c-6.6-.4-9.5-5.5-8.3-11.2 1-4.8 5.3-8.3 8.8-12.7 1.3 4.2 3.8 6.3 5.8 9.7 2.2 3.7 2.2 9-.8 12.1-1.5 1.6-3.4 2.2-5.5 2.1Z"/>
+    <path fill="#FAF6F0" d="M31.2 30.8c-2.2-.4-3-2.5-2.2-4.6.6-1.6 1.6-2.8 2.5-4.3.8 1.9 2.1 3.4 2.4 5.5.2 2-.9 3.6-2.7 3.4Z"/>
+
+    <!-- Bold chopsticks with clear gap from flame -->
+    <path fill="#FAF6F0" d="M49.5 13.7q1.6-.7 2.3.9.5.9-.1 1.7l-9.2 10.6q-.8.7-1.6 0-.6-.6.1-1.4Z"/>
+    <path fill="#FAF6F0" d="M53.0 21.0q1.5-.6 2.1 1 .5 1.1-.5 1.8l-11.0 8.2q-.9.6-1.6-.2-.5-.8.4-1.5Z"/>
+
+    <!-- Sculpted bowl + foot -->
+    <path fill="#FAF6F0" d="M13.8 35.4h36.4c1.3 0 2 1.1 1.7 2.4-1.9 8.2-9.7 13.6-19.9 13.6S14 46 12.1 37.8c-.3-1.3.4-2.4 1.7-2.4Z"/>
+    <rect x="17" y="39.1" width="30" height="2.8" rx="1.4" fill="#C8232C"/>
+    <path fill="#FAF6F0" d="M23.8 52.3h16.4c.8 0 1.3.8 1 1.5l-.7 1.5c-.3.6-.9.9-1.6.9H25.1c-.7 0-1.3-.3-1.6-.9l-.7-1.5c-.3-.7.2-1.5 1-1.5Z"/>
+  </g>
+</svg>

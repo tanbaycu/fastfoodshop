@@ -3,37 +3,24 @@
  * Stale-while-revalidate for static assets; network-first with offline fallback for navigation.
  */
 
-const CACHE_NAME = 'mne-v5';
+const CACHE_NAME = 'mne-v15';
 const STATIC_ASSETS = [
   '/index.html',
   '/menu.html',
   '/shop.html',
   '/product.html',
-  '/cart.html',
-  '/checkout.html',
-  '/thank-you.html',
-  '/tracking.html',
-  '/profile.html',
-  '/wishlist.html',
-  '/login.html',
-  '/register.html',
-  '/gioithieu.html',
-  '/lienhe.html',
   '/app.js',
-  '/auth.js',
   '/mne-ux.js',
-  '/mne-fx.js',
-  '/mne-delivery.js',
   '/mne-icons.js',
   '/products.js',
-  '/shop-products.js',
-  '/tailwind-config.js',
-  '/styles.css',
-  '/mne-minimalism.css',
-  '/mne-editorial.css',
-  '/skeleton.css',
+  '/styles-index.min.css',
+  '/styles-catalog.min.css',
+  '/styles-product.min.css',
+  '/styles-overlays.min.css',
+  '/mne-header.css',
+  '/mne-hero.css',
+  '/mne-mobile.css',
   '/manifest.json',
-  '/menu-hero.png',
   '/images/ui/fallback-food.svg',
 ];
 

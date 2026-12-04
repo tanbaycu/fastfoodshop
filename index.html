@@ -3,96 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Món Ngon Express - Đặt đồ ăn trực tuyến | MNE Teams</title>
-
-  <!-- Primary Meta Tags -->
-  <meta name="title" content="Món Ngon Express - Đặt đồ ăn trực tuyến | MNE Teams">
-  <meta name="description" content="Đặt đồ ăn Việt Nam nóng hổi, giao nhanh trong 30 phút tận nhà với Món Ngon Express từ MNE Teams.">
-  <meta name="keywords" content="món ngon, đồ ăn ngon, đặt đồ ăn online, món ngon express, đồ ăn việt nam, cơm tấm, phở, bánh mì">
-  <meta name="author" content="Món Ngon Express">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="language" content="Vietnamese">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fastfoodshop.vercel.app/">
-  <meta property="og:title" content="Món Ngon Express - Đặt đồ ăn trực tuyến">
-  <meta property="og:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express từ MNE Teams.">
-  <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <meta property="og:locale" content="vi_VN">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://fastfoodshop.vercel.app/">
-  <meta name="twitter:title" content="Món Ngon Express - Đặt đồ ăn trực tuyến">
-  <meta name="twitter:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express.">
-  <meta name="twitter:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-
-  <!-- Canonical & Favicon -->
-  <link rel="canonical" href="https://fastfoodshop.vercel.app/">
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-
-  <!-- Structured Data / JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Món Ngon Express by tanbaycu",
-    "image": "https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png",
-    "url": "https://fastfoodshop.vercel.app",
-    "telephone": "+84 1900 123 456",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "123 Nguyễn Văn Linh, Quận 7",
-      "addressLocality": "TP. Hồ Chí Minh",
-      "addressRegion": "TP. Hồ Chí Minh",
-      "postalCode": "700000",
-      "addressCountry": "VN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 10.7769,
-      "longitude": 106.7009
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "07:00",
-      "closes": "22:00"
-    },
-    "servesCuisine": ["Vietnamese", "Asian", "Fast Food"],
-    "priceRange": "$$",
-    "paymentAccepted": "Cash, Credit Card, Mobile Payment",
-    "founder": "tanbaycu",
-    "foundingDate": "2015"
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="tailwind-config.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-  <script src="mne-icons.js" defer></script>
-
   <meta name="theme-color" content="#C8232C">
-  <link rel="manifest" href="manifest.json">
+  <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
+  <link rel="preload" as="image" href="images/banners/editorial-home-feast-sm.jpg" imagesrcset="images/banners/editorial-home-feast-sm.jpg 800w, images/banners/editorial-home-feast.jpg 1600w" imagesizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" fetchpriority="high">
+  <link rel="stylesheet" href="styles-index.min.css">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400i-vietnamese.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400i-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="mne-header.css">
+  <link rel="stylesheet" href="mne-hero.css">
+  <link rel="stylesheet" href="mne-mobile.css" media="(max-width: 767px)">
 
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="mne-minimalism.css">
-  <link rel="stylesheet" href="mne-editorial.css">
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+  <title>Món Ngon Express | Đặt Đồ Ăn Việt Nóng Hổi Giao 30 Phút</title>
+  <meta name="description" content="Đặt cơm tấm sườn nướng, phở bò hầm xương 24 giờ, bún chả và bánh mì giòn giao nóng tận cửa trong 30 phút tại TP.HCM. Nhập mã 12A4 giảm 43% đơn đầu tiên.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://fastfoodshop.vercel.app/">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Món Ngon Express">
+  <meta property="og:title" content="Món Ngon Express | Đặt Đồ Ăn Việt Nóng Hổi Giao 30 Phút">
+  <meta property="og:description" content="Đặt cơm tấm sườn nướng, phở bò hầm xương 24 giờ, bún chả và bánh mì giòn giao nóng tận cửa trong 30 phút tại TP.HCM. Nhập mã 12A4 giảm 43% đơn đầu tiên.">
+  <meta property="og:url" content="https://fastfoodshop.vercel.app/">
+  <meta property="og:image" content="https://fastfoodshop.vercel.app/images/brand/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Món Ngon Express - Bếp Việt giao nóng tận cửa trong 30 phút">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Món Ngon Express | Đặt Đồ Ăn Việt Nóng Hổi Giao 30 Phút">
+  <meta name="twitter:description" content="Đặt cơm tấm sườn nướng, phở bò hầm xương 24 giờ, bún chả và bánh mì giòn giao nóng tận cửa trong 30 phút tại TP.HCM. Nhập mã 12A4 giảm 43% đơn đầu tiên.">
+  <meta name="twitter:image" content="https://fastfoodshop.vercel.app/images/brand/og-banner.jpg">
+
+  <!-- Brand Icons & PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fastfoodshop.vercel.app/#organization",
+      "name": "Món Ngon Express",
+      "url": "https://fastfoodshop.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fastfoodshop.vercel.app/images/brand/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": "tanbaycu",
+      "foundingDate": "2015",
+      "telephone": "+84-1900-123-456"
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://fastfoodshop.vercel.app/#restaurant",
+      "name": "Món Ngon Express",
+      "image": "https://fastfoodshop.vercel.app/images/brand/og-banner.jpg",
+      "url": "https://fastfoodshop.vercel.app/",
+      "telephone": "+84-1900-123-456",
+      "priceRange": "$$",
+      "servesCuisine": [
+        "Vietnamese",
+        "Asian",
+        "Street Food"
+      ],
+      "acceptsReservations": "True",
+      "hasMenu": "https://fastfoodshop.vercel.app/menu.html",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Nguyễn Văn Linh, Quận 7",
+        "addressLocality": "TP. Hồ Chí Minh",
+        "addressRegion": "TP. Hồ Chí Minh",
+        "postalCode": "700000",
+        "addressCountry": "VN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 10.7769,
+        "longitude": 106.7009
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "22:00"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "520"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fastfoodshop.vercel.app/#website",
+      "name": "Món Ngon Express",
+      "url": "https://fastfoodshop.vercel.app/",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://fastfoodshop.vercel.app/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://fastfoodshop.vercel.app/menu.html?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     }
+  ]
+}
   </script>
+  <script src="mne-icons.js" defer></script>
 </head>
-<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col">
+<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col has-mobile-bottom-nav">
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
   <!-- Shared Topbar Header -->
@@ -100,11 +137,11 @@
     <div class="ed-header-bar mx-auto flex w-full max-w-[1720px] items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
         <button type="button" id="mobile-menu-button" class="lg:hidden shrink-0 inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground hover:bg-button-hover transition-colors" aria-label="Mở menu">
-          <i data-lucide="menu" class="h-5 w-5"></i>
+          <i data-lucide="menu" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="list|0" data-mne-rendered="menu|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></i>
         </button>
         <a href="index.html" class="ed-brand flex items-center gap-2.5 shrink-0" aria-label="Món Ngon Express, về trang chủ">
           <span class="ed-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 4.4 1 7.1 8 8-7 .9-7.7 3.6-8 8-.3-4.4-1-7.1-8-8 7-.9 7.7-3.6 8-8Z"/></svg>
+            <svg viewBox="8 8 48 48" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 14.2c.4 3.6 1.8 5 5.6 5.6-3.8.6-5.2 2-5.6 5.6-.4-3.6-1.8-5-5.6-5.6 3.8-.6 5.2-2 5.6-5.6Z"/><path fill-rule="evenodd" d="M31.2 33.2c-6.3-.4-9.2-5.2-8-10.6 1-4.6 5.2-8 8.4-12.2 1.2 4 3.7 6 5.6 9.2 2.1 3.6 2.1 8.6-.8 11.6-1.4 1.5-3.2 2.1-5.2 2Zm0-2.3c-2.4-.4-3.2-2.8-2.4-5.1.7-1.8 1.8-3.1 2.7-4.7.9 2 2.2 3.7 2.5 6 .3 2.3-1 4-2.8 3.8Z"/><path d="M49.2 14.3q1.3-.6 2 .8.4.7-.1 1.3l-9.1 10.6q-.7.6-1.3 0-.5-.5.1-1.2Zm3.3 7q1.2-.5 1.8.8.4.9-.4 1.5l-10.9 8.1q-.8.5-1.3-.2-.4-.6.3-1.2Z"/><path fill-rule="evenodd" d="M14.5 35.5h35c1.2 0 1.9 1 1.6 2.2-1.8 7.9-9.3 13.1-19.1 13.1S14.7 45.6 12.9 37.7c-.3-1.2.4-2.2 1.6-2.2ZM18.7 39a1.2 1.2 0 0 0 0 2.4h26.6a1.2 1.2 0 0 0 0-2.4Z"/><path d="M24.4 51.8h15.2c.7 0 1.2.7.9 1.4l-.7 1.4c-.3.5-.8.8-1.4.8H25.6c-.6 0-1.1-.3-1.4-.8l-.7-1.4c-.3-.7.2-1.4.9-1.4Z"/></svg>
           </span>
           <span class="ed-serif hidden min-[420px]:inline text-xl sm:text-[1.4rem] leading-none whitespace-nowrap">Món Ngon<span class="hidden xl:inline ed-italic"> Express</span></span>
         </a>
@@ -120,14 +157,35 @@
       </nav>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" data-header-actions>
+        <button type="button" id="mne-header-search-btn" data-open-search="true" aria-label="Tìm kiếm món ăn (Ctrl+K)" title="Tìm kiếm (Ctrl+K)" class="inline-flex size-9 items-center justify-center rounded-lg text-sm text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors cursor-pointer outline-none shrink-0"><i data-lucide="search" class="h-4 w-4 shrink-0 mne-ph-icon mne-icon-base" data-mne-icon="magnifying-glass|0" data-mne-rendered="search|h-4 w-4 shrink-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></i></button>
+        <div class="relative shrink-0" id="mne-theme-menu-wrap">
+          <button type="button" id="mne-theme-toggle" data-theme-toggle="true" aria-haspopup="menu" aria-expanded="false" aria-label="Đổi giao diện Sáng / Tối / Hệ thống" title="Giao diện" class="inline-flex size-9 items-center justify-center rounded-lg text-sm text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors cursor-pointer outline-none"><i data-lucide="sun" class="h-4 w-4 shrink-0 mne-ph-icon mne-icon-base" data-mne-icon="sun|0" data-mne-rendered="sun|h-4 w-4 shrink-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></i></button>
+          <div id="mne-theme-popover" role="menu" class="ui-dropdown-menu fixed z-50 flex flex-col gap-1 w-44 rounded-2xl border border-border bg-surface-overlay p-1 shadow-popover">
+            <button type="button" role="menuitemradio" data-theme-option="light" aria-checked="false" class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors cursor-pointer outline-none">
+              <i data-lucide="sun" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="sun|0" data-mne-rendered="sun|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></i>
+              <span class="flex-1 text-left">Sáng</span>
+              <i data-lucide="check" data-theme-check class="h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" data-mne-icon="check|0" data-mne-rendered="check|h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-10"/></svg></i>
+            </button>
+            <button type="button" role="menuitemradio" data-theme-option="dark" aria-checked="false" class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors cursor-pointer outline-none">
+              <i data-lucide="moon" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="moon-stars|0" data-mne-rendered="moon|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"/></svg></i>
+              <span class="flex-1 text-left">Tối</span>
+              <i data-lucide="check" data-theme-check class="h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" data-mne-icon="check|0" data-mne-rendered="check|h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-10"/></svg></i>
+            </button>
+            <button type="button" role="menuitemradio" data-theme-option="system" aria-checked="false" class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors cursor-pointer outline-none">
+              <i data-lucide="monitor" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="monitor|0" data-mne-rendered="monitor|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></i>
+              <span class="flex-1 text-left">Hệ thống</span>
+              <i data-lucide="check" data-theme-check class="h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" data-mne-icon="check|0" data-mne-rendered="check|h-4 w-4 text-primary opacity-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-10"/></svg></i>
+            </button>
+          </div>
+        </div>
         <button type="button" id="gift-toggle" class="inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Xem mã ưu đãi" aria-expanded="false">
-          <i data-lucide="gift" class="h-[18px] w-[18px]"></i>
+          <i data-lucide="gift" class="h-[18px] w-[18px] mne-ph-icon mne-icon-base" data-mne-icon="gift|0" data-mne-rendered="gift|h-[18px] w-[18px] mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C10.8 3.6 12 6 12 8Z"/><path d="M12 8h3.5a2.2 2.2 0 1 0 0-4.4C13.2 3.6 12 6 12 8Z"/></svg></i>
         </button>
         <a href="cart.html" class="ed-icon-btn relative inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Giỏ hàng">
-          <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
+          <i data-lucide="shopping-bag" class="h-[18px] w-[18px] mne-ph-icon mne-icon-base" data-mne-icon="bag|0" data-mne-rendered="shopping-bag|h-[18px] w-[18px] mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1 12H4.5l1-12Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i>
           <span id="cart-count" class="hidden absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground tabular-nums">0</span>
         </a>
-        <div id="user-menu-container" class="relative"></div>
+        <div id="user-menu-container" class="relative" data-guest-ready="1"><a href="login.html" aria-label="Đăng nhập" class="inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors outline-none"><i data-lucide="user" class="h-4 w-4 sm:hidden shrink-0 mne-ph-icon mne-icon-base" data-mne-icon="user-circle|0" data-mne-rendered="user|h-4 w-4 sm:hidden shrink-0 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i><span class="hidden sm:inline whitespace-nowrap">Đăng nhập</span></a></div>
         <a href="menu.html" class="ed-pill ed-pill-ink hidden md:inline-flex !min-h-10 !pl-4 !pr-1.5 ml-1">
           <span>Đặt món</span>
           <span class="ed-pill-dot !border-0 bg-background text-foreground size-7" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
@@ -141,34 +199,60 @@
     <div id="mobile-menu-container" class="fixed inset-y-0 left-0 w-72 bg-surface-overlay border-r border-border shadow-modal -translate-x-full flex flex-col">
       <button type="button" id="close-mobile-menu" class="sr-only">Đóng menu</button>
       <div class="flex h-14 items-center gap-2.5 border-b border-border px-4 shrink-0">
-        <span class="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <i data-lucide="utensils" class="h-4 w-4"></i>
+        <span class="inline-flex size-8 items-center justify-center rounded-full bg-foreground text-background" aria-hidden="true">
+          <svg viewBox="8 8 48 48" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 14.2c.4 3.6 1.8 5 5.6 5.6-3.8.6-5.2 2-5.6 5.6-.4-3.6-1.8-5-5.6-5.6 3.8-.6 5.2-2 5.6-5.6Z"/><path fill-rule="evenodd" d="M31.2 33.2c-6.3-.4-9.2-5.2-8-10.6 1-4.6 5.2-8 8.4-12.2 1.2 4 3.7 6 5.6 9.2 2.1 3.6 2.1 8.6-.8 11.6-1.4 1.5-3.2 2.1-5.2 2Zm0-2.3c-2.4-.4-3.2-2.8-2.4-5.1.7-1.8 1.8-3.1 2.7-4.7.9 2 2.2 3.7 2.5 6 .3 2.3-1 4-2.8 3.8Z"/><path d="M49.2 14.3q1.3-.6 2 .8.4.7-.1 1.3l-9.1 10.6q-.7.6-1.3 0-.5-.5.1-1.2Zm3.3 7q1.2-.5 1.8.8.4.9-.4 1.5l-10.9 8.1q-.8.5-1.3-.2-.4-.6.3-1.2Z"/><path fill-rule="evenodd" d="M14.5 35.5h35c1.2 0 1.9 1 1.6 2.2-1.8 7.9-9.3 13.1-19.1 13.1S14.7 45.6 12.9 37.7c-.3-1.2.4-2.2 1.6-2.2ZM18.7 39a1.2 1.2 0 0 0 0 2.4h26.6a1.2 1.2 0 0 0 0-2.4Z"/><path d="M24.4 51.8h15.2c.7 0 1.2.7.9 1.4l-.7 1.4c-.3.5-.8.8-1.4.8H25.6c-.6 0-1.1-.3-1.4-.8l-.7-1.4c-.3-.7.2-1.4.9-1.4Z"/></svg>
         </span>
         <span class="text-base font-semibold text-foreground">Món Ngon Express</span>
       </div>
       <div class="flex-1 overflow-y-auto p-3" data-lenis-prevent>
         <nav class="flex flex-col gap-1" aria-label="Điều hướng di động">
-          <a href="index.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-primary-light px-3 py-2.5 text-sm font-medium text-primary"><i data-lucide="home" class="h-4 w-4"></i>Trang chủ</a>
-          <a href="menu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="utensils" class="h-4 w-4 text-muted"></i>Thực đơn</a>
-          <a href="shop.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="store" class="h-4 w-4 text-muted"></i>Cửa hàng</a>
-          <a href="tracking.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="navigation" class="h-4 w-4 text-muted"></i>Theo dõi đơn</a>
-          <a href="wishlist.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="heart" class="h-4 w-4 text-muted"></i>Món yêu thích</a>
-          <a href="gioithieu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="info" class="h-4 w-4 text-muted"></i>Giới thiệu</a>
-          <a href="lienhe.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="phone" class="h-4 w-4 text-muted"></i>Liên hệ</a>
+          <a href="index.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-primary-light px-3 py-2.5 text-sm font-medium text-primary"><i data-lucide="home" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="house|0" data-mne-rendered="home|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></i>Trang chủ</a>
+          <a href="menu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="utensils" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="fork-knife|0" data-mne-rendered="utensils|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v7a2.5 2.5 0 0 0 5 0v-7M9 3.5v17"/><path d="M17.5 3.5v17M17.5 3.5c2 1.2 2.8 3.6 2.8 6.5h-2.8"/></svg></i>Thực đơn</a>
+          <a href="shop.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="store" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="storefront|0" data-mne-rendered="store|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5 5 4h14l2 5.5a2.5 2.5 0 0 1-4.5 1.4 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 9.5Z"/><path d="M9.5 20v-5.5h5V20"/></svg></i>Cửa hàng</a>
+          <a href="tracking.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="navigation" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="navigation-arrow|0" data-mne-rendered="navigation|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11 16.5-7-7 16.5-2.2-7.3L3.5 11Z"/></svg></i>Theo dõi đơn</a>
+          <a href="wishlist.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="heart" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="heart|0" data-mne-rendered="heart|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.2-9.1C1.7 8.4 3.5 5 6.8 4.6c2-.2 3.8.8 5.2 2.5 1.4-1.7 3.2-2.7 5.2-2.5 3.3.4 5.1 3.8 4 6.8-1.7 4.4-9.2 9.1-9.2 9.1Z"/></svg></i>Món yêu thích</a>
+          <a href="gioithieu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="info" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="info|0" data-mne-rendered="info|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg></i>Giới thiệu</a>
+          <a href="lienhe.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="phone" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="phone|0" data-mne-rendered="phone|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.8a11 11 0 0 0 5.7 5.7l1.8-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></i>Liên hệ</a>
         </nav>
       </div>
     </div>
   </div>
 
   <main id="main-content" class="flex-1 w-full">
+    <!-- Editorial Promo Campaign Strip -->
+    <div class="mx-auto w-full max-w-[1720px] px-3 sm:px-6 pt-3">
+      <div class="tk-ribbon" role="region" aria-label="Ưu đãi đơn đầu tiên">
+        <div class="tk-stub" aria-hidden="true"><span class="tk-minus">−</span><span class="tk-num">43</span><span class="tk-pct">%</span></div>
+        <div class="tk-body">
+          <p class="tk-title">Đơn đầu tiên, <span class="ed-italic">bếp mời</span> bớt gần nửa</p>
+          <p class="tk-sub">Freeship đơn từ 200.000₫ · Giao trung bình 22 phút</p>
+        </div>
+        <button type="button" class="tk-code" data-open-gift="true" aria-label="Nhận mã 12A4">
+          <span class="tk-code-label">Mã</span>
+          <span class="tk-code-val">12A4</span>
+        </button>
+        <a href="menu.html" class="tk-go">Đặt món ngay<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
     <!-- 1. Editorial Hero: display serif with inline photo capsules -->
     <section class="px-3 sm:px-6 pt-4 sm:pt-6" data-enter>
-      <div class="ed-sheet mx-auto w-full max-w-[1720px] px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16">
+      <div class="ed-sheet hx-sheet mx-auto w-full max-w-[1720px] px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16">
+        <span class="hx-stamp" aria-hidden="true">Bếp mở 07:00 – 22:00 · Sài Gòn · Bếp mở 07:00 – 22:00 · Sài Gòn ·</span>
+        <figure class="hx-snap hx-snap-a" aria-hidden="true"><img src="images/external/tra-sua.jpg" alt="Trà sữa trân châu đường đen" width="200" height="240" loading="lazy" decoding="async"></figure>
+        <figure class="hx-snap hx-snap-b" aria-hidden="true"><img src="images/external/ca-phe-sua-da.jpg" alt="Cà phê sữa đá Sài Gòn" width="200" height="240" loading="lazy" decoding="async"></figure>
+        <a href="tracking.html" class="hx-ticket" aria-label="Xem cách theo dõi đơn hàng">
+          <span class="hx-ticket-head"><span>Phiếu bếp</span><span>#MNE</span></span>
+          <span class="hx-ticket-row"><span>Cơm tấm sườn</span><span>×2</span></span>
+          <span class="hx-ticket-row"><span>Phở bò tái nạm</span><span>×1</span></span>
+          <span class="hx-ticket-bar"><i></i></span>
+          <span class="hx-ticket-foot"><span>Đang nướng than</span><span>~22 phút</span></span>
+        </a>
         <h1 class="ed-hero-title">
           <span class="ed-line ed-rise">
             <span>Món Việt</span>
             <span class="ed-capsule" aria-hidden="true">
-              <img src="images/external/pho-bo.jpg" alt="Phở bò Hà Nội" width="180" height="300">
+              <img src="images/external/pho-bo-sm.jpg" alt="Phở bò Hà Nội" width="240" height="400" fetchpriority="high" decoding="async">
               <span class="ed-capsule-chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M5 12H2m20 0h-3M12 22v-3"/><circle cx="12" cy="12" r="4"/></svg>
               </span>
@@ -177,7 +261,7 @@
           </span>
           <span class="ed-line ed-rise">
             <span class="ed-capsule" aria-hidden="true">
-              <img src="images/external/com-suon.jpg" alt="Cơm tấm sườn nướng" width="180" height="300">
+              <img src="images/external/com-suon-sm.jpg" alt="Cơm tấm sườn nướng" width="240" height="400" decoding="async">
               <span class="ed-capsule-chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12H3m18 0h-4M7 12l3-3m-3 3 3 3m7-3-3-3m3 3-3 3"/></svg>
               </span>
@@ -209,6 +293,39 @@
             </a>
             <a href="lienhe.html#branches" class="ed-pill ed-pill-line">Tìm chi nhánh gần bạn</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Editorial Featured Feast & Welcome Offer Banner -->
+    <section class="mx-auto w-full max-w-[1720px] px-3 sm:px-6 pt-8 sm:pt-12" aria-label="Ưu đãi mâm cơm Sài Gòn">
+      <div class="ed-banner ed-banner-invert">
+        <div class="ed-banner-body">
+          <div class="ed-banner-copy">
+            <span class="ed-banner-tag">Ưu đãi đơn đầu tiên · Giảm 43%</span>
+            <h2 class="ed-banner-title">Mâm cơm Sài Gòn <span class="ed-italic">nóng hổi</span> giao tận bàn</h2>
+            <p class="ed-banner-desc">Cơm tấm sườn mật ong nướng than, phở bò hầm xương 24 giờ và bánh mì giòn rụm. Đóng hộp giữ nhiệt cẩn thận, giao nhanh trong 30 phút.</p>
+            <div class="ed-banner-actions">
+              <a href="menu.html" class="ed-pill ed-pill-ink">
+                <span>Đặt mâm ngay</span>
+                <span class="ed-pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+              <button type="button" class="ed-banner-code" data-open-gift="true">
+                <span>Mã:</span>
+                <code>12A4</code>
+                <span class="ed-banner-code-hint">Nhấn nhận mã</span>
+              </button>
+            </div>
+          </div>
+          <div class="ed-banner-meta">
+            <span>Giao trung bình 22 phút</span>
+            <span>Freeship đơn từ 200K</span>
+            <span>Bếp mở 07:00 - 22:00</span>
+          </div>
+        </div>
+        <div class="ed-banner-media">
+          <img src="images/banners/editorial-home-feast.jpg" srcset="images/banners/editorial-home-feast-sm.jpg 800w, images/banners/editorial-home-feast.jpg 1600w" sizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" alt="Mâm cơm Việt nóng hổi gồm cơm tấm sườn nướng, phở bò, bánh mì giòn và cà phê sữa đá" width="1600" height="700" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -300,13 +417,13 @@
             <p class="ed-serif text-2xl tabular-nums shrink-0">55.000₫</p>
           </div>
           <div class="mt-5 flex items-center gap-2">
-            <button type="button" data-quick-add="com-suon" class="ed-pill ed-pill-ink" aria-label="Thêm Cơm tấm sườn nướng vào giỏ hàng">
+            <button type="button" data-quick-add="com-suon" class="ed-pill ed-pill-ink" aria-label="Thêm vào giỏ Cơm tấm sườn nướng">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               <span>Thêm vào giỏ</span>
             </button>
             <button type="button" data-quick-view="com-suon" class="ed-pill ed-pill-line" aria-label="Xem nhanh Cơm tấm sườn nướng">Xem nhanh</button>
             <button type="button" data-wishlist-id="com-suon" aria-label="Lưu Cơm tấm sườn nướng vào yêu thích" class="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-border-strong text-muted hover:text-primary transition-colors">
-              <i data-lucide="heart" class="h-4 w-4"></i>
+              <i data-lucide="heart" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="heart|0" data-mne-rendered="heart|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.2-9.1C1.7 8.4 3.5 5 6.8 4.6c2-.2 3.8.8 5.2 2.5 1.4-1.7 3.2-2.7 5.2-2.5 3.3.4 5.1 3.8 4 6.8-1.7 4.4-9.2 9.1-9.2 9.1Z"/></svg></i>
             </button>
           </div>
         </article>
@@ -322,8 +439,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">65.000₫</span>
-                <button type="button" data-quick-view="pho-bo" aria-label="Xem nhanh Phở bò tái nạm" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="pho-bo" aria-label="Thêm Phở bò tái nạm vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="pho-bo" aria-label="Xem nhanh Phở bò tái nạm" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="pho-bo" aria-label="Thêm Phở bò tái nạm vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -337,8 +454,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">60.000₫</span>
-                <button type="button" data-quick-view="bun-cha" aria-label="Xem nhanh Bún chả Hà Nội" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="bun-cha" aria-label="Thêm Bún chả Hà Nội vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="bun-cha" aria-label="Xem nhanh Bún chả Hà Nội" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="bun-cha" aria-label="Thêm Bún chả Hà Nội vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -352,8 +469,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">25.000₫</span>
-                <button type="button" data-quick-view="banh-mi-thit" aria-label="Xem nhanh Bánh mì thịt" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="banh-mi-thit" aria-label="Thêm Bánh mì thịt vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="banh-mi-thit" aria-label="Xem nhanh Bánh mì thịt" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="banh-mi-thit" aria-label="Thêm Bánh mì thịt vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -367,8 +484,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">50.000₫</span>
-                <button type="button" data-quick-view="com-ga" aria-label="Xem nhanh Cơm gà xối mỡ" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="com-ga" aria-label="Thêm Cơm gà xối mỡ vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="com-ga" aria-label="Xem nhanh Cơm gà xối mỡ" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="com-ga" aria-label="Thêm Cơm gà xối mỡ vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -382,8 +499,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">30.000₫</span>
-                <button type="button" data-quick-view="banh-mi-cha-ca" aria-label="Xem nhanh Bánh mì chả cá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="banh-mi-cha-ca" aria-label="Thêm Bánh mì chả cá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="banh-mi-cha-ca" aria-label="Xem nhanh Bánh mì chả cá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="banh-mi-cha-ca" aria-label="Thêm Bánh mì chả cá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -397,8 +514,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">35.000₫</span>
-                <button type="button" data-quick-view="tra-sua" aria-label="Xem nhanh Trà sữa trân châu" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="tra-sua" aria-label="Thêm Trà sữa trân châu vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="tra-sua" aria-label="Xem nhanh Trà sữa trân châu" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="tra-sua" aria-label="Thêm Trà sữa trân châu vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -412,8 +529,8 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="ed-serif text-xl tabular-nums mr-2">29.000₫</span>
-                <button type="button" data-quick-view="ca-phe-sua-da" aria-label="Xem nhanh Cà phê sữa đá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
-                <button type="button" data-quick-add="ca-phe-sua-da" aria-label="Thêm Cà phê sữa đá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-view="ca-phe-sua-da" aria-label="Xem nhanh Cà phê sữa đá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="eye|0" data-mne-rendered="eye|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i></button>
+                <button type="button" data-quick-add="ca-phe-sua-da" aria-label="Thêm Cà phê sữa đá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="plus|0" data-mne-rendered="plus|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>
               </div>
             </div>
           </article>
@@ -431,17 +548,17 @@
           <li class="border-t border-background/25 pt-6">
             <span class="ed-numeral !text-background">01</span>
             <h3 class="mt-5 text-lg font-semibold">Chọn món theo khẩu vị</h3>
-            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Chọn cỡ phần, thêm trứng hay sườn, ghi chú riêng cho bếp.</p>
+            <p class="mt-2 text-sm text-background/80 text-pretty max-w-[36ch]">Chọn cỡ phần, thêm trứng hay sườn, ghi chú riêng cho bếp.</p>
           </li>
           <li class="border-t border-background/25 pt-6">
             <span class="ed-numeral !text-background">02</span>
             <h3 class="mt-5 text-lg font-semibold">Áp mã và thanh toán</h3>
-            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Dùng mã <span class="font-mono text-background">12A4</span> hoặc <span class="font-mono text-background">FREESHIP</span>, trả thẻ hoặc tiền mặt khi nhận.</p>
+            <p class="mt-2 text-sm text-background/80 text-pretty max-w-[36ch]">Dùng mã <span class="font-mono text-background">12A4</span> hoặc <span class="font-mono text-background">FREESHIP</span>, trả thẻ hoặc tiền mặt khi nhận.</p>
           </li>
           <li class="border-t border-background/25 pt-6">
             <span class="ed-numeral !text-background">03</span>
             <h3 class="mt-5 text-lg font-semibold">Xem tài xế trên bản đồ</h3>
-            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Theo dõi từng chặng, nhắn tin trực tiếp với tài xế tới khi nhận món.</p>
+            <p class="mt-2 text-sm text-background/80 text-pretty max-w-[36ch]">Theo dõi từng chặng, nhắn tin trực tiếp với tài xế tới khi nhận món.</p>
           </li>
         </ol>
         <a href="tracking.html" class="ed-pill mt-12 bg-background text-foreground hover:bg-primary hover:text-primary-foreground">
@@ -479,7 +596,7 @@
     </section>
 
     <!-- 7. Newsletter + app, set as a split editorial band -->
-    <section class="px-3 sm:px-6 pb-4">
+    <section class="ed-below-fold px-3 sm:px-6 pb-4">
       <div class="ed-sheet mx-auto w-full max-w-[1720px] grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 sm:px-12 py-14 sm:py-20 items-end">
         <div class="lg:col-span-7">
           <span class="ui-badge ui-badge-neutral">Ứng dụng di động · Sắp ra mắt</span>
@@ -488,11 +605,11 @@
           </h2>
           <div class="mt-8 flex flex-wrap gap-2.5">
             <button type="button" class="js-app-download ed-pill ed-pill-line">
-              <i data-lucide="smartphone" class="h-4 w-4"></i>
+              <i data-lucide="smartphone" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="device-mobile|0" data-mne-rendered="smartphone|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.2"/><path d="M11 18h2"/></svg></i>
               <span>Báo tôi khi có App Store</span>
             </button>
             <button type="button" class="js-app-download ed-pill ed-pill-line">
-              <i data-lucide="play" class="h-4 w-4"></i>
+              <i data-lucide="play" class="h-4 w-4 mne-ph-icon mne-icon-base" data-mne-icon="play|0" data-mne-rendered="play|h-4 w-4 mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.2v13.6L18.5 12 7 5.2Z"/></svg></i>
               <span>Báo tôi khi có Google Play</span>
             </button>
           </div>
@@ -528,7 +645,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-background/15">
         <div class="lg:col-span-6">
           <p class="ed-serif text-4xl sm:text-6xl leading-[1.02] text-balance">
-            Đói bụng rồi? <span class="ed-italic text-primary">Bếp</span> đang đỏ lửa tới 22:00.
+            Đói bụng rồi? <span class="ed-italic text-[#ff7b74] dark:text-[#b81d25]">Bếp</span> đang đỏ lửa tới 22:00.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="menu.html" class="ed-pill bg-background text-foreground hover:bg-primary hover:text-primary-foreground">
@@ -540,7 +657,7 @@
         </div>
         <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
           <div>
-            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thực đơn</h2>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/75 mb-4">Thực đơn</h2>
             <ul class="space-y-0.5">
               <li><a href="menu.html?category=com" class="ed-foot-link">Cơm và Cơm tấm</a></li>
               <li><a href="menu.html?category=pho" class="ed-foot-link">Phở và Bún</a></li>
@@ -549,7 +666,7 @@
             </ul>
           </div>
           <div>
-            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Khám phá</h2>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/75 mb-4">Khám phá</h2>
             <ul class="space-y-0.5">
               <li><a href="shop.html" class="ed-foot-link">Cửa hàng đặc sản</a></li>
               <li><a href="gioithieu.html" class="ed-foot-link">Về chúng tôi</a></li>
@@ -558,32 +675,61 @@
             </ul>
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thư mỗi thứ Sáu</h2>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/75 mb-4">Thư mỗi thứ Sáu</h2>
             <form class="js-newsletter-form flex items-center gap-1 rounded-full border border-background/25 p-1 focus-within:border-background" novalidate>
               <label for="footer-newsletter" class="sr-only">Email nhận ưu đãi</label>
-              <input id="footer-newsletter" type="email" required placeholder="Email của bạn" class="min-w-0 flex-1 bg-transparent px-3 h-9 text-sm text-background placeholder:text-background/45 outline-none">
+              <input id="footer-newsletter" type="email" required placeholder="Email của bạn" class="min-w-0 flex-1 bg-transparent px-3 h-9 text-sm text-background placeholder:text-background placeholder:opacity-75 outline-none">
               <button type="submit" class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-colors" aria-label="Đăng ký nhận tin"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
             </form>
-            <p class="mt-4 text-background/60"><a href="mailto:cskh@monngonexpress.example" class="ed-foot-link">cskh@monngonexpress.example</a></p>
+            <p class="mt-4 text-background/80"><a href="mailto:cskh@monngonexpress.example" class="ed-foot-link">cskh@monngonexpress.example</a></p>
           </div>
         </div>
       </div>
 
       <p class="ed-wordmark ed-serif" aria-hidden="true">Món Ngon<span class="ed-italic">.</span></p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-background/15 text-xs text-background/55">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-background/15 text-xs text-background/75">
         <p>© 2026 Món Ngon Express · MNE Teams</p>
         <div class="flex items-center gap-4">
-          <img src="images/ui/visa.svg" class="h-4 opacity-80" alt="Visa" loading="lazy">
-          <img src="images/ui/mastercard.svg" class="h-5 opacity-80" alt="Mastercard" loading="lazy">
-          <img src="images/ui/paypal.svg" class="h-4 opacity-80" alt="PayPal" loading="lazy">
+          <img src="images/ui/visa.svg" class="h-4 w-auto opacity-85" alt="Visa" width="48" height="16" loading="lazy" decoding="async">
+          <img src="images/ui/mastercard.svg" class="h-5 w-auto opacity-85" alt="Mastercard" width="32" height="20" loading="lazy" decoding="async">
+          <img src="images/ui/paypal.svg" class="h-4 w-auto opacity-85" alt="PayPal" width="55" height="16" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </footer>
 
+  <nav id="mne-mobile-bottom-nav" aria-label="Điều hướng di động" class="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-5">
+    <a href="index.html" class="relative flex flex-col items-center justify-center gap-1 text-xs transition-colors outline-none font-medium text-primary" aria-current="page">
+      <i data-lucide="home" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="house|0" data-mne-rendered="home|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></i>
+      <span>Trang chủ</span>
+    </a>
+    <a href="menu.html" class="relative flex flex-col items-center justify-center gap-1 text-xs transition-colors outline-none text-muted hover:text-foreground">
+      <i data-lucide="utensils" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="fork-knife|0" data-mne-rendered="utensils|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v7a2.5 2.5 0 0 0 5 0v-7M9 3.5v17"/><path d="M17.5 3.5v17M17.5 3.5c2 1.2 2.8 3.6 2.8 6.5h-2.8"/></svg></i>
+      <span>Thực đơn</span>
+    </a>
+    <a href="tracking.html" class="relative flex flex-col items-center justify-center gap-1 text-xs transition-colors outline-none text-muted hover:text-foreground">
+      <span class="relative inline-flex items-center justify-center">
+        <i data-lucide="navigation" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="navigation-arrow|0" data-mne-rendered="navigation|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11 16.5-7-7 16.5-2.2-7.3L3.5 11Z"/></svg></i>
+        <span id="mne-mobile-live-dot" class="hidden absolute -right-1 -top-0.5 size-2 rounded-full bg-success"></span>
+      </span>
+      <span>Theo dõi</span>
+    </a>
+    <button type="button" id="mne-tab-cart" class="relative flex flex-col items-center justify-center gap-1 text-xs transition-colors outline-none text-muted hover:text-foreground cursor-pointer" aria-label="Mở giỏ hàng">
+      <span class="relative inline-flex items-center justify-center">
+        <i data-lucide="shopping-bag" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="bag|0" data-mne-rendered="shopping-bag|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1 12H4.5l1-12Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i>
+        <span id="mne-mobile-cart-badge" data-cart-badge class="hidden absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground tabular-nums">0</span>
+      </span>
+      <span>Giỏ hàng</span>
+    </button>
+    <a href="login.html" data-mobile-account class="relative flex flex-col items-center justify-center gap-1 text-xs transition-colors outline-none text-muted hover:text-foreground">
+      <i data-lucide="user" class="h-5 w-5 mne-ph-icon mne-icon-md" data-mne-icon="user-circle|0" data-mne-rendered="user|h-5 w-5 mne-ph-icon mne-icon-md" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i>
+      <span>Tài khoản</span>
+    </a>
+  </nav>
+
   <!-- Gift Voucher Modal (overlay.md) -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-6 invisible opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+  <div id="gift-tooltip" class="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-6 invisible opacity-0 pointer-events-none transition-opacity duration-200 overflow-hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
     <div class="js-gift-backdrop fixed inset-0 bg-black/45"></div>
     <div class="mne-gift-panel gf-ticket relative z-10 transform scale-95 opacity-0">
       <div class="gf-stub">
@@ -596,7 +742,7 @@
         <button type="button" class="js-gift-close gf-close" aria-label="Đóng hộp quà"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <h3 id="gift-modal-title" class="ed-serif gf-title">Bữa đầu tiên, <span class="ed-italic">bếp mời</span> bớt gần nửa.</h3>
         <p class="gf-sub">Áp mã ở bước thanh toán. Mỗi tài khoản dùng một lần.</p>
-        <button type="button" id="coupon-box" aria-label="Sao chép mã giảm giá 12A4" class="gf-code">
+        <button type="button" id="coupon-box" class="gf-code">
           <span class="gf-code-label">Mã của bạn</span>
           <span class="gf-code-value">12A4</span>
           <span class="gf-code-hint">Chạm để sao chép</span>
@@ -611,16 +757,15 @@
   </div>
 
   <!-- Core Scripts -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="products.js"></script>
-  <script src="app.js"></script>
-  <script src="mne-fx.js"></script>
-  <script src="mne-ux.js"></script>
-  <script src="auth.js"></script>
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="mne-fx.js" defer></script>
+  <script src="mne-ux.js" defer></script>
+  <script src="auth.js" defer></script>
 
   <!-- Homepage Actions (Quick Add, Wishlist, App Download) -->
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('[data-quick-add]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-quick-add');
@@ -689,9 +834,18 @@
         });
       });
 
-      syncWishlistIcons();
-      if (window.initSafeImages) window.initSafeImages(document);
-    })();
+      document.querySelectorAll('[data-open-gift]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const giftToggle = document.getElementById('gift-toggle');
+          if (giftToggle) giftToggle.click();
+        });
+      });
+
+      setTimeout(function () {
+        syncWishlistIcons();
+        if (window.initSafeImages) window.initSafeImages(document);
+      }, 0);
+    });
   </script>
 </body>
 </html>

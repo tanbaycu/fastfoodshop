@@ -6,10 +6,17 @@
 
 ## Định hướng giao diện (Editorial Art Direction)
 - **Kiểu chữ:** `Fraunces` (serif quang học có đầy đủ dấu tiếng Việt, thẳng và nghiêng) cho tiêu đề hiển thị, giá món, số thứ tự và lời trích dẫn; `Inter` cho văn bản giao diện và mô tả; `JetBrains Mono` cho mã đơn hàng và mã ưu đãi.
+- **Nhận diện thương hiệu (`images/brand/`):** Biểu tượng bếp Việt độc quyền kết hợp tô nóng, ngọn lửa ẩm thực, đôi đũa và ngôi sao 4 cánh (`logo-mark.svg`, `favicon.svg`, `logo-lockup.svg`, bộ biểu tượng PWA `192/512/180/32` và ảnh chia sẻ xã hội `og-banner.jpg` `1200x630`), tích hợp dạng inline SVG sắc nét vào `.ed-brand-mark`, ngăn kéo di động và trang đăng nhập/đăng ký.
 - **Khung vỏ dùng chung (`mne-editorial.css`):**
-  - Thanh đầu trang nổi dạng viên thuốc (`.ed-header-bar`) với biểu tượng ngôi sao 4 cánh xoay nhẹ (`.ed-brand-mark`), cụm điều hướng viên thuốc (`.ed-nav`), các nút biểu tượng tròn đồng bộ và nút gọi món chính `.ed-pill-ink`.
-  - Chân trang dạng tờ giấy mực bo tròn (`.ed-footer-sheet`) với tiêu đề mời bữa cỡ lớn, form nhận thư mỗi thứ Sáu và chữ thương hiệu viền nét khổng lồ *"Món Ngon."*.
+  - Thanh đầu trang nổi dạng viên thuốc (`.ed-header-bar`) với biểu tượng thương hiệu xoay nhẹ (`.ed-brand-mark`), cụm điều hướng viên thuốc (`.ed-nav`), các nút biểu tượng tròn đồng bộ và nút gọi món chính `.ed-pill-ink`.
+  - Chân trang dạng tờ giấy mực bo tròn (`.ed-footer-sheet`) đạt chuẩn tương phản WCAG AA với tiêu đề mời bữa cỡ lớn, form nhận thư mỗi thứ Sáu và chữ thương hiệu viền nét khổng lồ *"Món Ngon."*.
   - Hỗ trợ 3 chế độ hiển thị **Sáng / Tối / Hệ thống** đồng bộ toàn bộ màu nền giấy ấm (`--ed-cream`), tấm đảo màu mực (`.ed-invert`) và bản đồ Leaflet.
+- **Banner biên tập nổi bật (`images/banners/editorial-*.jpg`):**
+  - Dải thông báo ưu đãi đầu trang `.ed-promo-ribbon` cùng 3 banner chia đôi đặc trưng (`.ed-banner`, `.ed-banner-invert`, `.ed-banner-arch`) trên `index.html` (ưu đãi 43% mã `12A4`), `menu.html` (combo trưa Freeship 200K + sao chép mã `GIAM10`), và `shop.html` (tủ gia vị và quà biếu thủ công).
+- **Kỹ thuật SEO & Hiệu năng Lighthouse 100/100:**
+  - Tách 3 tệp CSS đồng bộ siêu gọn theo màn cửa hàng chính (`styles-index.min.css`, `styles-catalog.min.css`, `styles-product.min.css`) kết hợp nạp trễ tệp lớp phủ hộp thoại `styles-overlays.min.css` chỉ khi có tương tác người dùng hoặc mở hộp thoại (triệt tiêu hoàn toàn `styleLayout` sau FCP) và `tailwind.generated.css` cho 10 trang phụ; dựng sẵn SVG biểu tượng tĩnh, cụm nút đầu trang khách, thanh điều hướng đáy di động `#mne-mobile-bottom-nav` và thanh lọc di động `#mne-mobile-filter-bar` trực tiếp trong HTML (`0ms` hydration, `0.000` CLS), chia nhịp dựng thẻ món 1 món/lượt với ủy quyền sự kiện duy nhất, trì hoãn phần đánh giá và món liên quan trên `product.html` bằng `IntersectionObserver` và nạp Lenis theo nhu cầu khi cuộn chuột trên máy tính.
+  - Tự lưu trữ 4 tệp phông chữ tĩnh `.woff2` (`Fraunces` thường/nghiêng `font-display: optional` hỗ trợ tiếng Việt, tổng 52.6 KB, `0.000` CLS) trong `fonts/` kết hợp system UI sans cho nội dung thân bài (0 KB tải thêm), vẽ toàn bộ biểu tượng bằng inline SVG trong `mne-icons.js` (cô lập `contain: layout style size`, 0 KB CSS/font biểu tượng ngoài), dùng ảnh đáp ứng `srcset`/`sizes` (`680w`/`800w`/`1600w`) và ảnh thu nhỏ `120x120` `< 6 KB` cùng `fetchpriority="high"` cho ảnh LCP.
+  - Đầy đủ thẻ `canonical`, `robots`, Open Graph, Twitter Card và dữ liệu có cấu trúc JSON-LD (`Restaurant`/`Organization`/`WebSite`, `Menu`, `CollectionPage`, `Product` động, `AboutPage`, `ContactPage`/`LocalBusiness`, `BreadcrumbList`), đồng bộ `sitemap.xml`, `robots.txt` và bộ nhớ đệm Service Worker `mne-v12`.
 - **Màu thương hiệu:** Đỏ son `#c8232c` (sáng) và `#ef5350` (tối), mực than `#1d1d1f` và giấy ấm `#f3ede3`; tuyệt đối không dùng tông tím/violet.
 - **Ngôn ngữ tạo hình nổi bật:**
   - Tiêu đề serif chèn ảnh dạng viên thuốc (`.ed-capsule`), dấu sao 4 cánh (`.ed-star`) và con dấu tròn xoay (`.ed-seal`).
