@@ -12,13 +12,11 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/banners/hero-banner.jpg">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
-  <!-- Editorial Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS & Unified Config -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,396 +27,337 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>if (window.L && typeof window.L.map === 'function') window.MNE_LEAFLET = window.L;</script>
 
-  <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mne-minimalism.css">
-  <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
+  <link rel="stylesheet" href="mne-editorial.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <script src="mne-icons.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function(){});
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   </script>
 </head>
-<body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col">
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <!-- Top Dateline Bar -->
-  <div class="bg-ink text-paper text-[11px] font-mono tracking-[0.14em] uppercase border-b border-ink-soft">
-    <div class="container mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 truncate">
-        <span class="inline-block w-1.5 h-1.5 bg-accent-400 shrink-0"></span>
-        <span>THANH TOÁN AN TOÀN · XÁC NHẬN ĐƠN HÀNG</span>
+  <!-- Shared Topbar Header -->
+  <header class="ed-header sticky top-0 z-40 w-full">
+    <div class="ed-header-bar mx-auto flex w-full max-w-[1720px] items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+        <button type="button" id="mobile-menu-button" class="lg:hidden shrink-0 inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground hover:bg-button-hover transition-colors" aria-label="Mở menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+        <a href="index.html" class="ed-brand flex items-center gap-2.5 shrink-0" aria-label="Món Ngon Express, về trang chủ">
+          <span class="ed-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 4.4 1 7.1 8 8-7 .9-7.7 3.6-8 8-.3-4.4-1-7.1-8-8 7-.9 7.7-3.6 8-8Z"/></svg>
+          </span>
+          <span class="ed-serif hidden min-[420px]:inline text-xl sm:text-[1.4rem] leading-none whitespace-nowrap">Món Ngon<span class="hidden xl:inline ed-italic"> Express</span></span>
+        </a>
       </div>
-      <div class="hidden sm:flex items-center gap-5 text-paper/80 shrink-0">
-        <span>Giao tận nơi hoặc tự đến lấy</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Editorial Masthead Header -->
-  <header class="sticky top-0 z-50 w-full bg-paper/95 backdrop-blur-sm border-b border-ink/15 transition-colors duration-300">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-[2px] border border-ink/20 hover:border-ink hover:bg-paper-alt transition-colors" aria-label="Mở menu">
-            <i data-lucide="menu" class="h-5 w-5 text-ink"></i>
-            <span class="sr-only">Mở menu</span>
-          </button>
+      <nav class="hidden lg:flex items-center gap-1 ed-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="ed-nav-link">Trang chủ</a>
+        <a href="menu.html" class="ed-nav-link">Thực đơn</a>
+        <a href="shop.html" class="ed-nav-link">Cửa hàng</a>
+        <a href="tracking.html" class="ed-nav-link">Theo dõi</a>
+        <a href="gioithieu.html" class="ed-nav-link">Giới thiệu</a>
+        <a href="lienhe.html" class="ed-nav-link">Liên hệ</a>
+      </nav>
 
-          <a href="index.html" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 flex items-center justify-center bg-ink text-paper rounded-[2px] border border-ink group-hover:bg-primary-600 group-hover:border-primary-600 transition-colors">
-              <i data-lucide="utensils" class="h-5 w-5"></i>
-            </div>
-            <div class="flex flex-col leading-none">
-              <span class="font-display font-bold text-2xl tracking-tight text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
-              <span class="editorial-kicker text-[9px] text-ink-muted mt-0.5">Checkout Desk</span>
-            </div>
-          </a>
-        </div>
-
-        <nav class="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
-          <a href="index.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Trang chủ</a>
-          <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Thực đơn</a>
-          <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Cửa hàng</a>
-          <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Giới thiệu</a>
-          <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">Liên hệ</a>
-        </nav>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-          <div class="relative" id="gift-container">
-            <button type="button" id="gift-toggle" class="relative p-2.5 rounded-[2px] border border-primary-600/30 bg-primary-50 hover:bg-primary-600 text-primary-600 hover:text-white transition-colors" aria-label="Xem ưu đãi độc quyền" aria-expanded="false" aria-controls="gift-tooltip">
-              <i data-lucide="gift" class="h-5 w-5"></i>
-              <span class="absolute -top-1 -right-1 h-2.5 w-2.5 bg-primary-600 border border-paper rounded-[1px]"></span>
-            </button>
-          </div>
-
-          <div class="relative" id="user-menu-container">
-            <a href="login.html" class="flex items-center gap-2 px-3 py-2 rounded-[2px] border border-ink/15 hover:border-ink hover:bg-paper-alt transition-colors text-ink" aria-label="Đăng nhập">
-              <i data-lucide="user" class="h-4 w-4"></i>
-              <span class="hidden sm:inline text-xs font-mono uppercase tracking-wider font-medium">Tài khoản</span>
-            </a>
-          </div>
-
-          <a href="cart.html" class="relative p-2.5 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink hover:bg-ink hover:text-paper text-ink transition-colors group" aria-label="Giỏ hàng">
-            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
-            <span id="cart-count" class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 flex items-center justify-center text-[11px] font-mono font-bold text-paper bg-primary-600 border border-paper rounded-[2px]">0</span>
-            <span class="sr-only">Giỏ hàng</span>
-          </a>
-        </div>
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" data-header-actions>
+        <button type="button" id="gift-toggle" class="inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Xem mã ưu đãi" aria-expanded="false">
+          <i data-lucide="gift" class="h-[18px] w-[18px]"></i>
+        </button>
+        <a href="cart.html" class="ed-icon-btn relative inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
+          <span id="cart-count" class="hidden absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground tabular-nums">0</span>
+        </a>
+        <div id="user-menu-container" class="relative"></div>
+        <a href="menu.html" class="ed-pill ed-pill-ink hidden md:inline-flex !min-h-10 !pl-4 !pr-1.5 ml-1">
+          <span>Đặt món</span>
+          <span class="ed-pill-dot !border-0 bg-background text-foreground size-7" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs hidden" aria-hidden="true">
-    <div class="fixed inset-y-0 left-0 w-[300px] bg-paper border-r border-ink shadow-editorial-lg transform transition-transform duration-300 -translate-x-full flex flex-col" id="mobile-menu-container">
-      <div class="flex justify-between items-center p-5 border-b border-ink/15 shrink-0">
-        <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl">
-          <span class="w-8 h-8 flex items-center justify-center bg-ink text-paper rounded-[2px]"><i data-lucide="utensils" class="h-4 w-4"></i></span>
-          <span class="text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
-        </a>
-        <button type="button" id="close-mobile-menu" class="p-2 rounded-[2px] border border-ink/15 hover:bg-paper-alt transition-colors" aria-label="Đóng menu">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/15 opacity-0 transition-opacity duration-300 hidden" aria-hidden="true">
+    <div id="mobile-menu-container" class="fixed inset-y-0 left-0 w-72 bg-surface-overlay border-r border-border shadow-modal -translate-x-full flex flex-col">
+      <button type="button" id="close-mobile-menu" class="sr-only">Đóng menu</button>
+      <div class="flex h-14 items-center gap-2.5 border-b border-border px-4 shrink-0">
+        <span class="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <i data-lucide="utensils" class="h-4 w-4"></i>
+        </span>
+        <span class="text-base font-semibold text-foreground">Món Ngon Express</span>
       </div>
-      <div class="flex-1 overflow-y-auto" data-lenis-prevent>
-        <nav class="flex flex-col p-4 divide-y divide-ink/10">
-          <a href="index.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="home" class="h-4 w-4"></i> Trang chủ</a>
-          <a href="menu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="utensils" class="h-4 w-4"></i> Thực đơn</a>
-          <a href="shop.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="store" class="h-4 w-4"></i> Cửa hàng</a>
-          <a href="gioithieu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="info" class="h-4 w-4"></i> Giới thiệu</a>
-          <a href="lienhe.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4"></i> Liên hệ</a>
-          <a href="login.html" id="mobile-login-link" class="py-3.5 px-2 text-ink font-medium hover:text-primary-600 flex items-center gap-3"><i data-lucide="user" class="h-4 w-4 text-primary-600"></i> Đăng nhập</a>
+      <div class="flex-1 overflow-y-auto p-3" data-lenis-prevent>
+        <nav class="flex flex-col gap-1" aria-label="Điều hướng di động">
+          <a href="index.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="home" class="h-4 w-4 text-muted"></i>Trang chủ</a>
+          <a href="menu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="utensils" class="h-4 w-4 text-muted"></i>Thực đơn</a>
+          <a href="shop.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="store" class="h-4 w-4 text-muted"></i>Cửa hàng</a>
+          <a href="tracking.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="navigation" class="h-4 w-4 text-muted"></i>Theo dõi đơn</a>
+          <a href="wishlist.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="heart" class="h-4 w-4 text-muted"></i>Món yêu thích</a>
+          <a href="gioithieu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="info" class="h-4 w-4 text-muted"></i>Giới thiệu</a>
+          <a href="lienhe.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="phone" class="h-4 w-4 text-muted"></i>Liên hệ</a>
         </nav>
       </div>
     </div>
   </div>
 
-  <main id="main-content" class="flex-1">
-    <div class="container mx-auto py-10 lg:py-14 px-4 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-ink/15">
-        <a href="cart.html" class="editorial-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted hover:text-primary-600 transition-colors">
-          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-          Quay lại giỏ hàng
-        </a>
-        <span class="editorial-kicker text-ink-subtle">Hồ sơ xác nhận đơn</span>
+  <main id="main-content" class="ed-checkout flex-1 mx-auto w-full max-w-[1720px] px-4 sm:px-6 py-8">
+    <nav aria-label="Đường dẫn" class="mb-3 flex items-center gap-1.5 text-sm text-muted">
+      <a href="index.html" class="inline-flex min-h-8 items-center hover:text-foreground transition-colors">Trang chủ</a>
+      <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-muted/70"></i>
+      <a href="cart.html" class="inline-flex min-h-8 items-center hover:text-foreground transition-colors">Giỏ hàng</a>
+    </nav>
+
+    <div class="mb-6">
+      <h1 class="ed-page-title">Gần xong <svg class="ed-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.4 10.6 12 12-10.6 1.4-11.6 5.4-12 12-.4-6.6-1.4-10.6-12-12C10.6 10.6 11.6 6.6 12 0Z"/></svg> <span class="ed-italic">rồi đó</span></h1>
+      <p class="mt-3 text-base text-muted max-w-[48ch]">Ba bước: cách nhận món, điểm giao, cách trả tiền.</p>
+    </div>
+
+    <div id="checkout-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Form Column (7 Cols) -->
+      <div class="lg:col-span-7">
+        <form id="checkout-form" class="space-y-6">
+          <!-- 1. Delivery Method -->
+          <section class="rounded-2xl border border-border bg-surface p-6 space-y-4">
+            <h2 class="text-base font-semibold text-foreground">Phương thức nhận món</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 rounded-xl border border-border-strong bg-background p-4 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary-light/40 transition-colors">
+                <input type="radio" name="delivery-method" value="delivery" aria-label="Giao hàng tận nơi" class="ui-radio mt-0.5" checked>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium text-foreground">Giao hàng tận nơi</span>
+                  <span class="block text-xs text-muted mt-0.5">Phí 15.000₫ · 15-30 phút</span>
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 rounded-xl border border-border-strong bg-background p-4 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary-light/40 transition-colors">
+                <input type="radio" name="delivery-method" value="pickup" aria-label="Tự đến lấy tại quán" class="ui-radio mt-0.5">
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium text-foreground">Tự đến lấy tại bếp</span>
+                  <span class="block text-xs text-muted mt-0.5">0₫ phí giao · 15-20 phút</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 2. Delivery Address & Interactive Map -->
+          <section id="delivery-address-section" class="rounded-2xl border border-border bg-surface p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-base font-semibold text-foreground">Địa chỉ giao hàng</h2>
+              <button type="button" id="btn-use-gps" class="ui-btn ui-btn-outline ui-btn-sm">
+                <i data-lucide="locate-fixed" class="h-4 w-4"></i>
+                <span>Vị trí của tôi</span>
+              </button>
+            </div>
+
+            <div id="saved-address-picker" class="hidden rounded-xl bg-background p-3.5"></div>
+
+            <!-- Interactive Map Box -->
+            <div class="overflow-hidden rounded-xl border border-border-strong bg-background">
+              <div class="px-3.5 py-2.5 border-b border-border bg-surface flex flex-wrap gap-1.5" role="group" aria-label="Chọn nhanh điểm giao hàng TP.HCM">
+                <button type="button" data-landmark-id="nguyen-hue" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-primary/40 bg-primary-light px-2.5 text-xs font-medium text-primary transition-colors">Phố đi bộ Nguyễn Huệ</button>
+                <button type="button" data-landmark-id="ben-thanh" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors">Chợ Bến Thành</button>
+                <button type="button" data-landmark-id="landmark-81" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors">Landmark 81</button>
+                <button type="button" data-landmark-id="bach-khoa" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors">ĐH Bách Khoa Q.10</button>
+                <button type="button" data-landmark-id="crescent-mall" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors">Crescent Mall Q.7</button>
+              </div>
+
+              <div id="checkout-map" data-lenis-prevent role="region" aria-label="Bản đồ chọn điểm giao hàng" class="w-full h-[240px] bg-background"></div>
+
+              <div class="px-4 py-2.5 bg-surface border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-muted">Bếp điều phối: <strong id="checkout-kitchen-name" class="text-success font-medium">Bếp Trung tâm Quận 1</strong></span>
+                <div class="flex items-center gap-2.5 text-muted tabular-nums">
+                  <span><strong id="checkout-distance-km" class="text-foreground font-medium">0.6 km</strong></span>
+                  <span>·</span>
+                  <span>Dự kiến <strong id="checkout-eta-min" class="text-primary font-medium">12 phút</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Priority & Driver Tip -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-background p-4 space-y-2.5">
+                <p class="text-xs font-medium text-muted">Tốc độ giao hàng</p>
+                <label class="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary-light/30 transition-colors">
+                  <span class="flex items-center gap-2.5 text-sm font-medium text-foreground">
+                    <input type="radio" name="delivery-priority" value="standard" aria-label="Giao tiêu chuẩn" checked class="ui-radio">
+                    <span>Tiêu chuẩn</span>
+                  </span>
+                  <span class="text-xs text-muted tabular-nums">0₫</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary-light/30 transition-colors">
+                  <span class="flex items-center gap-2.5 text-sm font-medium text-foreground">
+                    <input type="radio" name="delivery-priority" value="express" aria-label="Giao hỏa tốc ưu tiên" class="ui-radio">
+                    <span>Hỏa tốc ưu tiên</span>
+                  </span>
+                  <span class="text-xs font-medium text-primary tabular-nums">+10.000₫</span>
+                </label>
+              </div>
+
+              <div class="rounded-xl bg-background p-4 space-y-2.5">
+                <p class="text-xs font-medium text-muted">Thưởng thêm cho tài xế</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-tip-amount="0" class="checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-transparent bg-primary text-primary-foreground text-xs font-medium tabular-nums transition-colors">0₫</button>
+                  <button type="button" data-tip-amount="10000" class="checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground hover:bg-item-hover text-xs font-medium tabular-nums transition-colors">+10.000₫</button>
+                  <button type="button" data-tip-amount="20000" class="checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground hover:bg-item-hover text-xs font-medium tabular-nums transition-colors">+20.000₫</button>
+                  <button type="button" data-tip-amount="50000" class="checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground hover:bg-item-hover text-xs font-medium tabular-nums transition-colors">+50.000₫</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recipient Fields -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="firstName" class="block text-sm font-medium text-foreground">Họ</label>
+                  <input type="text" id="firstName" name="firstName" autocomplete="given-name" required class="ui-input">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="lastName" class="block text-sm font-medium text-foreground">Tên</label>
+                  <input type="text" id="lastName" name="lastName" autocomplete="family-name" required class="ui-input">
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="address" class="block text-sm font-medium text-foreground">Địa chỉ cụ thể</label>
+                <input type="text" id="address" name="address" autocomplete="street-address" required class="ui-input">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="city" class="block text-sm font-medium text-foreground">Thành phố</label>
+                  <input type="text" id="city" name="city" autocomplete="address-level1" required class="ui-input">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="district" class="block text-sm font-medium text-foreground">Quận / Huyện</label>
+                  <input type="text" id="district" name="district" autocomplete="address-level2" required class="ui-input">
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="phone" class="block text-sm font-medium text-foreground">Số điện thoại nhận hàng</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required class="ui-input">
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="instructions" class="block text-sm font-medium text-foreground">Ghi chú giao hàng (tùy chọn)</label>
+                <input type="text" id="instructions" name="instructions" placeholder="Ví dụ: Gọi trước khi giao, gửi ở sảnh" class="ui-input">
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Payment Method -->
+          <section class="rounded-2xl border border-border bg-surface p-6 space-y-5">
+            <h2 class="text-base font-semibold text-foreground">Phương thức thanh toán</h2>
+
+            <div class="ui-tabs-bar" role="tablist" aria-label="Phương thức thanh toán">
+              <button type="button" role="tab" aria-selected="true" class="ui-tab-btn payment-tab" data-tab="card">Thẻ ngân hàng</button>
+              <button type="button" role="tab" aria-selected="false" class="ui-tab-btn payment-tab" data-tab="cash">Tiền mặt (COD)</button>
+            </div>
+
+            <div id="card-payment" class="space-y-4">
+              <div class="space-y-1.5">
+                <label for="cardName" class="block text-sm font-medium text-foreground">Tên in trên thẻ</label>
+                <input type="text" id="cardName" name="cardName" autocomplete="cc-name" class="ui-input">
+              </div>
+              <div class="space-y-1.5">
+                <label for="cardNumber" class="block text-sm font-medium text-foreground">Số thẻ</label>
+                <input type="text" id="cardNumber" name="cardNumber" autocomplete="cc-number" placeholder="1234 5678 9012 3456" class="ui-input font-mono">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="expiry" class="block text-sm font-medium text-foreground">Ngày hết hạn</label>
+                  <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" placeholder="MM/YY" class="ui-input font-mono">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="cvc" class="block text-sm font-medium text-foreground">Mã bảo mật</label>
+                  <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" placeholder="123" class="ui-input font-mono">
+                </div>
+              </div>
+            </div>
+
+            <div id="cash-payment" class="hidden">
+              <div class="rounded-xl bg-background p-4 flex items-start gap-3">
+                <i data-lucide="banknote" class="h-5 w-5 text-success shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-sm font-medium text-foreground">Thanh toán khi nhận hàng</p>
+                  <p class="text-xs text-muted mt-0.5">Thanh toán trực tiếp cho tài xế khi nhận phần ăn nóng hổi.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <button type="submit" id="place-order-button" class="ui-btn ui-btn-primary w-full !h-12">
+            <span id="button-text">Xác nhận đặt hàng</span>
+            <span id="button-loading" class="hidden inline-flex items-center gap-2">
+              <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Đang xử lý đơn...</span>
+            </span>
+          </button>
+        </form>
       </div>
 
-      <h1 class="font-display font-bold type-h1 text-ink mb-8">Thanh toán đơn hàng</h1>
+      <!-- Summary Column (5 Cols) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-border bg-surface p-6 sticky top-20 space-y-5">
+          <h2 class="text-base font-semibold text-foreground pb-4 border-b border-border">Tóm tắt đơn hàng</h2>
 
-      <div id="checkout-content" class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Form Column (7 Cols) -->
-        <div class="lg:col-span-7">
-          <form id="checkout-form" class="space-y-8">
-            <!-- 01. Delivery Method -->
-            <div class="bg-paper-card border border-ink/20 p-6 sm:p-7 rounded-[2px]">
-              <p class="editorial-kicker text-primary-600 mb-1">Bước 01</p>
-              <h2 class="font-display font-bold text-2xl mb-5 text-ink">Phương thức nhận món</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label class="relative">
-                  <input type="radio" name="delivery-method" value="delivery" aria-label="Giao hàng tận nơi" class="peer sr-only" checked>
-                  <div class="flex flex-col items-center justify-between rounded-[2px] border border-ink/25 bg-paper p-5 hover:border-ink peer-checked:border-primary-600 peer-checked:bg-primary-50 cursor-pointer transition-colors">
-                    <i data-lucide="truck" class="mb-2.5 h-6 w-6 text-primary-600"></i>
-                    <div class="text-center">
-                      <p class="font-semibold text-sm text-ink">Giao hàng tận nơi</p>
-                      <p class="text-xs text-ink-muted mt-0.5">Phí 15.000₫ · 15–30 phút</p>
-                    </div>
-                  </div>
-                </label>
+          <div id="order-summary-items" class="space-y-3 text-sm"></div>
 
-                <label class="relative">
-                  <input type="radio" name="delivery-method" value="pickup" aria-label="Tự đến lấy" class="peer sr-only">
-                  <div class="flex flex-col items-center justify-between rounded-[2px] border border-ink/25 bg-paper p-5 hover:border-ink peer-checked:border-primary-600 peer-checked:bg-primary-50 cursor-pointer transition-colors">
-                    <i data-lucide="map-pin" class="mb-2.5 h-6 w-6 text-primary-600"></i>
-                    <div class="text-center">
-                      <p class="font-semibold text-sm text-ink">Tự đến lấy tại bếp</p>
-                      <p class="text-xs text-ink-muted mt-0.5">0₫ phí giao · 15–20 phút</p>
-                    </div>
-                  </div>
-                </label>
-              </div>
+          <div class="border-t border-border pt-4 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-muted">Tạm tính</span>
+              <span id="summary-subtotal" class="font-medium text-foreground tabular-nums">0₫</span>
             </div>
 
-            <!-- 02. Delivery Address -->
-            <div id="delivery-address-section" class="bg-paper-card border border-ink/20 p-6 sm:p-7 rounded-[2px]">
-              <p class="editorial-kicker text-primary-600 mb-1">Bước 02</p>
-              <h2 class="font-display font-bold text-2xl mb-4 text-ink">Địa chỉ giao hàng</h2>
-              <div id="saved-address-picker" class="hidden mb-5 p-3.5 bg-paper-alt border border-ink/15 rounded-[2px]"></div>
-
-              <!-- GrabFood-style Pin-Drop Delivery Map -->
-              <div class="mb-6 bg-paper border border-ink/25 rounded-[2px] overflow-hidden">
-                <div class="px-4 py-3 bg-paper-alt border-b border-ink/15 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span class="editorial-kicker text-[10px] text-primary-600">Bản đồ điểm giao</span>
-                    <p class="text-xs font-semibold text-ink">Kéo ghim đỏ trên bản đồ hoặc chọn điểm quen thuộc</p>
-                  </div>
-                  <button type="button" id="btn-use-gps" class="px-3 py-1.5 bg-ink text-paper hover:bg-primary-600 rounded-[2px] font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5">
-                    <i data-lucide="locate-fixed" class="h-3.5 w-3.5"></i>
-                    Vị trí của tôi
-                  </button>
-                </div>
-
-                <!-- Saigon Landmark Preset Chips -->
-                <div class="px-4 py-2.5 bg-paper-card border-b border-ink/10 flex flex-wrap gap-1.5" role="group" aria-label="Chọn nhanh điểm giao hàng TP.HCM">
-                  <button type="button" data-landmark-id="nguyen-hue" class="landmark-chip px-2.5 py-1 border border-primary-600 bg-primary-50 text-primary-600 rounded-[2px] text-[11px] font-mono font-semibold">Phố đi bộ Nguyễn Huệ</button>
-                  <button type="button" data-landmark-id="ben-thanh" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Chợ Bến Thành</button>
-                  <button type="button" data-landmark-id="landmark-81" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Landmark 81</button>
-                  <button type="button" data-landmark-id="bach-khoa" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">ĐH Bách Khoa Q.10</button>
-                  <button type="button" data-landmark-id="crescent-mall" class="landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono">Crescent Mall Q.7</button>
-                </div>
-
-                <div id="checkout-map" data-lenis-prevent role="region" aria-label="Bản đồ chọn điểm giao hàng" class="w-full h-[240px] bg-paper-alt"></div>
-
-                <div class="px-4 py-2.5 bg-paper-alt border-t border-ink/15 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span class="text-ink-soft">Bếp điều phối: <strong id="checkout-kitchen-name" class="text-accent-700">Bếp Trung tâm Quận 1</strong></span>
-                  <div class="flex items-center gap-3 tabular-nums">
-                    <span>Quãng đường: <strong id="checkout-distance-km" class="text-ink">0.6 km</strong></span>
-                    <span class="text-ink-muted">·</span>
-                    <span>Dự kiến: <strong id="checkout-eta-min" class="text-primary-600">12 phút</strong></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Delivery Priority & Driver Tip -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-                <div class="p-3.5 bg-paper border border-ink/20 rounded-[2px]">
-                  <p class="editorial-kicker text-[10px] text-ink-muted mb-2.5">Tốc độ giao hàng</p>
-                  <div class="space-y-2">
-                    <label class="flex items-center justify-between gap-2 p-2.5 border border-ink/15 rounded-[2px] cursor-pointer has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50/60">
-                      <span class="flex items-center gap-2 text-xs font-semibold text-ink">
-                        <input type="radio" name="delivery-priority" value="standard" aria-label="Giao tiêu chuẩn" checked class="accent-primary-600">
-                        Tiêu chuẩn
-                      </span>
-                      <span class="font-mono text-[11px] text-ink-muted">0₫ phụ thu</span>
-                    </label>
-                    <label class="flex items-center justify-between gap-2 p-2.5 border border-ink/15 rounded-[2px] cursor-pointer has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50/60">
-                      <span class="flex items-center gap-2 text-xs font-semibold text-ink">
-                        <input type="radio" name="delivery-priority" value="express" aria-label="Giao hỏa tốc ưu tiên" class="accent-primary-600">
-                        Hỏa tốc · Ưu tiên
-                      </span>
-                      <span class="font-mono text-[11px] text-primary-600 font-bold">+10.000₫</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="p-3.5 bg-paper border border-ink/20 rounded-[2px]">
-                  <p class="editorial-kicker text-[10px] text-ink-muted mb-2.5">Thưởng thêm cho tài xế</p>
-                  <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-tip-amount="0" class="checkout-tip-btn py-2 border border-ink bg-ink text-paper rounded-[2px] font-mono text-xs font-semibold">0₫</button>
-                    <button type="button" data-tip-amount="10000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+10.000₫</button>
-                    <button type="button" data-tip-amount="20000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+20.000₫</button>
-                    <button type="button" data-tip-amount="50000" class="checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold">+50.000₫</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid gap-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="firstName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Họ</label>
-                    <input type="text" id="firstName" name="firstName" autocomplete="given-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                  </div>
-                  <div>
-                    <label for="lastName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Tên</label>
-                    <input type="text" id="lastName" name="lastName" autocomplete="family-name" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                  </div>
-                </div>
-
-                <div>
-                  <label for="address" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Địa chỉ cụ thể</label>
-                  <input type="text" id="address" name="address" autocomplete="street-address" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="city" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Thành phố</label>
-                    <input type="text" id="city" name="city" autocomplete="address-level1" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                  </div>
-                  <div>
-                    <label for="district" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Quận/Huyện</label>
-                    <input type="text" id="district" name="district" autocomplete="address-level2" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                  </div>
-                </div>
-
-                <div>
-                  <label for="phone" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Số điện thoại nhận hàng</label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" required class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                </div>
-
-                <div>
-                  <label for="instructions" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Ghi chú giao hàng (Tùy chọn)</label>
-                  <input type="text" id="instructions" name="instructions" placeholder="Ví dụ: Gọi trước khi giao, để hàng tại sảnh..." class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                </div>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="text-muted">Phí giao hàng</span>
+              <span id="summary-delivery" class="font-medium text-foreground tabular-nums">15.000₫</span>
             </div>
 
-            <!-- 03. Payment Method -->
-            <div class="bg-paper-card border border-ink/20 p-6 sm:p-7 rounded-[2px]">
-              <p class="editorial-kicker text-primary-600 mb-1">Bước 03</p>
-              <h2 class="font-display font-bold text-2xl mb-5 text-ink">Phương thức thanh toán</h2>
-              <div class="mb-5 border-b border-ink/15 flex font-mono text-xs uppercase tracking-wider">
-                <button type="button" class="payment-tab py-3 px-4 border-b-2 border-primary-600 text-primary-600 font-semibold" data-tab="card">Thẻ tín dụng</button>
-                <button type="button" class="payment-tab py-3 px-4 border-b-2 border-transparent text-ink-muted hover:text-ink transition-colors" data-tab="cash">Tiền mặt (COD)</button>
-              </div>
-
-              <div id="card-payment" class="space-y-4">
-                <div>
-                  <label for="cardName" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Tên trên thẻ</label>
-                  <input type="text" id="cardName" name="cardName" autocomplete="cc-name" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] text-sm focus:outline-none focus:border-ink">
-                </div>
-                <div>
-                  <label for="cardNumber" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Số thẻ</label>
-                  <div class="relative">
-                    <input type="text" id="cardNumber" name="cardNumber" autocomplete="cc-number" placeholder="1234 5678 9012 3456" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
-                    <div class="absolute right-3 top-1/2 -translate-y-1/2">
-                      <i data-lucide="credit-card" class="h-4 w-4 text-ink-subtle"></i>
-                    </div>
-                  </div>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                  <div>
-                    <label for="expiry" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Ngày hết hạn</label>
-                    <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" placeholder="MM/YY" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
-                  </div>
-                  <div>
-                    <label for="cvc" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Mã bảo mật</label>
-                    <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" placeholder="123" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm focus:outline-none focus:border-ink">
-                  </div>
-                </div>
-              </div>
-
-              <div id="cash-payment" class="hidden">
-                <div class="flex items-center gap-4 p-4 bg-paper-alt border border-ink/15 rounded-[2px]">
-                  <i data-lucide="banknote" class="h-7 w-7 text-accent-700 shrink-0"></i>
-                  <div>
-                    <p class="font-semibold text-sm text-ink">Thanh toán khi nhận món</p>
-                    <p class="text-xs text-ink-muted mt-0.5">Vui lòng thanh toán trực tiếp cho shipper khi nhận hộp món ăn.</p>
-                  </div>
-                </div>
-              </div>
+            <div id="tip-row" class="hidden flex items-center justify-between">
+              <span class="text-muted">Thưởng tài xế</span>
+              <span id="summary-tip" class="font-medium text-foreground tabular-nums">0₫</span>
             </div>
 
-            <button type="submit" id="place-order-button" class="editorial-btn-primary w-full py-4 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center">
-              <span id="button-text">Xác nhận đặt hàng</span>
-              <span id="button-loading" class="hidden flex items-center justify-center gap-2">
-                <svg class="animate-spin h-4 w-4 text-paper" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Đang xử lý đơn...
-              </span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Summary Column (5 Cols) -->
-        <div class="lg:col-span-5">
-          <div class="bg-paper-card border border-ink shadow-ink-offset p-6 sm:p-7 sticky top-24">
-            <p class="editorial-kicker text-primary-600 mb-1">Biên nhận chi tiết</p>
-            <h2 class="font-display font-bold text-2xl mb-5 text-ink pb-4 border-b border-ink/15">Tóm tắt đơn hàng</h2>
-
-            <div id="order-summary-items" class="space-y-3 mb-5 text-sm"></div>
-
-            <div class="border-t border-ink/15 pt-4 space-y-2.5 text-sm">
-              <div class="flex justify-between">
-                <span class="text-ink-muted">Tạm tính</span>
-                <span id="summary-subtotal" class="font-mono font-medium tabular-nums">0₫</span>
-              </div>
-
-              <div class="flex justify-between">
-                <span class="text-ink-muted">Phí giao hàng</span>
-                <span id="summary-delivery" class="font-mono font-medium tabular-nums">15.000₫</span>
-              </div>
-
-              <div id="tip-row" class="flex justify-between hidden">
-                <span class="text-ink-muted">Thưởng tài xế</span>
-                <span id="summary-tip" class="font-mono font-medium tabular-nums">0₫</span>
-              </div>
-
-              <div id="discount-row" class="flex justify-between text-accent-700 font-medium hidden">
-                <span>Giảm giá (<span id="discount-code-display" class="font-mono"></span>)</span>
-                <span id="summary-discount" class="font-mono tabular-nums">-0₫</span>
-              </div>
-
-              <div class="pt-3">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="editorial-kicker text-[10px] text-ink-muted">Mã ưu đãi</span>
-                  <button type="button" data-open-vouchers class="font-mono text-[11px] uppercase tracking-wider text-primary-600 font-semibold hover:underline">
-                    Mở Ví Voucher
-                  </button>
-                </div>
-                <div class="flex gap-2">
-                  <div class="relative flex-1 min-w-0">
-                    <label for="voucher-input" class="sr-only">Mã giảm giá</label>
-                    <input type="text" id="voucher-input" aria-label="Nhập mã giảm giá" placeholder="Nhập mã giảm giá" class="w-full px-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] font-mono text-sm uppercase focus:outline-none focus:border-ink">
-                  </div>
-                  <button type="button" id="apply-voucher-btn" class="editorial-btn-ink px-4 py-2.5 font-mono text-xs uppercase font-semibold shrink-0">Áp dụng</button>
-                </div>
-                <p id="voucher-message" class="text-xs mt-2 hidden"></p>
-              </div>
+            <div id="discount-row" class="hidden flex items-center justify-between text-success font-medium">
+              <span>Giảm giá (<span id="discount-code-display" class="font-mono"></span>)</span>
+              <span id="summary-discount" class="tabular-nums">-0₫</span>
             </div>
+          </div>
 
-            <div class="border-t border-ink/20 my-5 pt-4">
-              <div class="flex justify-between items-baseline">
-                <span class="font-display font-bold text-lg text-ink">Tổng cộng</span>
-                <span id="summary-total" class="font-mono font-bold text-2xl text-primary-600 tabular-nums">0₫</span>
-              </div>
+          <div class="rounded-xl bg-background p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-foreground">Mã ưu đãi</span>
+              <button type="button" data-open-vouchers class="text-xs font-medium text-primary hover:underline">
+                Chọn từ ví voucher
+              </button>
             </div>
+            <div class="flex gap-2">
+              <label for="voucher-input" class="sr-only">Mã giảm giá</label>
+              <input type="text" id="voucher-input" aria-label="Nhập mã giảm giá" placeholder="Nhập mã giảm giá" class="ui-input min-w-0 flex-1 font-mono uppercase">
+              <button type="button" id="apply-voucher-btn" class="ui-btn ui-btn-outline shrink-0">Áp dụng</button>
+            </div>
+            <p id="voucher-message" class="text-xs mt-2 hidden"></p>
+          </div>
 
-            <div class="mt-5 bg-accent-50 border border-accent-700/20 p-4 rounded-[2px]">
-              <h3 class="editorial-kicker text-[10px] text-accent-800 mb-1.5 flex items-center gap-2">
-                <i data-lucide="shield-check" class="h-4 w-4"></i>
-                Thanh toán bảo mật
-              </h3>
-              <p class="text-xs text-ink-soft leading-relaxed">
-                Thông tin giao dịch được xử lý an toàn. Hệ thống không lưu giữ dữ liệu thẻ thanh toán của bạn.
-              </p>
-            </div>
+          <div class="border-t border-border pt-4 flex items-baseline justify-between">
+            <span class="text-base font-semibold text-foreground">Tổng cộng</span>
+            <span id="summary-total" class="text-xl font-bold text-primary tabular-nums">0₫</span>
+          </div>
+
+          <div class="rounded-xl bg-background p-3.5 flex items-start gap-2.5 text-xs text-muted">
+            <i data-lucide="shield-check" class="h-4 w-4 text-success shrink-0 mt-0.5"></i>
+            <p class="leading-relaxed">Thông tin đơn hàng được xử lý an toàn. Hệ thống không lưu dữ liệu thẻ thanh toán.</p>
           </div>
         </div>
       </div>
@@ -426,95 +365,107 @@
   </main>
 
   <!-- Confirmation Modal -->
-  <div id="confirmation-modal" class="fixed inset-0 z-50 bg-ink/75 backdrop-blur-xs hidden flex items-center justify-center">
-    <div class="bg-paper-card border-2 border-ink rounded-[2px] shadow-ink-offset max-w-md w-full mx-4 p-7 text-center">
-      <div class="w-14 h-14 bg-accent-100 rounded-[2px] flex items-center justify-center mx-auto mb-4 text-accent-700">
-        <i data-lucide="check" class="h-7 w-7"></i>
+  <div id="confirmation-modal" class="fixed inset-0 z-[90] bg-black/25 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="rounded-2xl border border-border bg-surface-overlay shadow-modal max-w-md w-full p-6 text-center space-y-4">
+      <div class="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-success-bg text-success">
+        <i data-lucide="check" class="h-6 w-6"></i>
       </div>
-      <h2 class="font-display font-bold text-2xl mb-2">Đặt hàng thành công!</h2>
-      <p class="text-sm text-ink-muted mb-5">Đơn hàng đang được bếp chuẩn bị ngay.</p>
-      <p class="font-mono text-xs mb-5">Mã đơn: <strong id="order-number"></strong></p>
-      <a href="index.html" class="editorial-btn-primary inline-block px-6 py-3 font-mono text-xs uppercase tracking-wider font-semibold">Quay về trang chủ</a>
+      <div>
+        <h2 class="text-lg font-semibold text-foreground">Đặt hàng thành công</h2>
+        <p class="mt-1 text-sm text-muted">Đơn hàng đang được gian bếp chuẩn bị ngay.</p>
+        <p class="mt-2 text-xs text-muted">Mã đơn: <strong id="order-number" class="font-mono text-foreground"></strong></p>
+      </div>
+      <a href="index.html" class="ui-btn ui-btn-primary w-full">Quay về trang chủ</a>
     </div>
   </div>
 
-  <!-- Broadsheet Ink Footer -->
-  <footer class="bg-ink text-paper border-t-2 border-primary-600">
-    <div class="container mx-auto px-4 lg:px-8 py-14">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8 border-b border-paper/15 mb-8">
-        <div>
-          <span class="font-display text-xl font-bold text-paper">Món <span class="italic text-primary-400">Ngon</span> Express</span>
-          <p class="text-paper/70 text-xs mt-2 max-w-xs leading-relaxed">Hương vị Việt Nam nóng hổi giao tận cửa.</p>
-        </div>
-        <div>
-          <h3 class="editorial-kicker text-secondary-300 mb-3">Liên kết nhanh</h3>
-          <div class="flex flex-wrap gap-4 text-xs text-paper/75">
-            <a href="menu.html" class="hover:text-paper">Thực đơn</a>
-            <a href="shop.html" class="hover:text-paper">Cửa hàng</a>
-            <a href="gioithieu.html" class="hover:text-paper">Giới thiệu</a>
-            <a href="lienhe.html" class="hover:text-paper">Liên hệ</a>
+  <!-- Shared Clean Footer -->
+  <footer class="ed-footer mt-20 px-3 sm:px-6 pb-3 sm:pb-6">
+    <div class="ed-footer-sheet mx-auto w-full max-w-[1720px] px-6 sm:px-12 pt-14 sm:pt-20 pb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-background/15">
+        <div class="lg:col-span-6">
+          <p class="ed-serif text-4xl sm:text-6xl leading-[1.02] text-balance">
+            Đói bụng rồi? <span class="ed-italic text-primary">Bếp</span> đang đỏ lửa tới 22:00.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="menu.html" class="ed-pill bg-background text-foreground hover:bg-primary hover:text-primary-foreground">
+              <span>Đặt món ngay</span>
+              <span class="ed-pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </a>
+            <a href="tracking.html" class="ed-pill border border-background/30 text-background hover:border-background">Theo dõi đơn</a>
           </div>
         </div>
-        <div>
-          <h3 class="editorial-kicker text-secondary-300 mb-3">Bản tin</h3>
-          <form class="relative js-newsletter-form" novalidate>
-            <label for="footer-newsletter-email" class="sr-only">Email đăng ký nhận tin</label>
-            <input id="footer-newsletter-email" type="email" autocomplete="email" placeholder="Email của bạn..." aria-label="Email đăng ký nhận tin" class="w-full px-3.5 py-2.5 bg-paper/5 border border-paper/20 rounded-[2px] text-paper placeholder-paper/45 text-xs">
-            <button type="submit" class="absolute right-1 top-1 bottom-1 bg-primary-600 text-paper px-3 rounded-[2px] font-mono text-[10px] uppercase">Gửi</button>
-          </form>
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thực đơn</h2>
+            <ul class="space-y-0.5">
+              <li><a href="menu.html?category=com" class="ed-foot-link">Cơm và Cơm tấm</a></li>
+              <li><a href="menu.html?category=pho" class="ed-foot-link">Phở và Bún</a></li>
+              <li><a href="menu.html?category=banh-mi" class="ed-foot-link">Bánh mì</a></li>
+              <li><a href="menu.html?category=do-uong" class="ed-foot-link">Đồ uống</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Khám phá</h2>
+            <ul class="space-y-0.5">
+              <li><a href="shop.html" class="ed-foot-link">Cửa hàng đặc sản</a></li>
+              <li><a href="gioithieu.html" class="ed-foot-link">Về chúng tôi</a></li>
+              <li><a href="lienhe.html#branches" class="ed-foot-link">5 chi nhánh</a></li>
+              <li><a href="wishlist.html" class="ed-foot-link">Món yêu thích</a></li>
+            </ul>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thư mỗi thứ Sáu</h2>
+            <form class="js-newsletter-form flex items-center gap-1 rounded-full border border-background/25 p-1 focus-within:border-background" novalidate>
+              <label for="footer-newsletter" class="sr-only">Email nhận ưu đãi</label>
+              <input id="footer-newsletter" type="email" required placeholder="Email của bạn" class="min-w-0 flex-1 bg-transparent px-3 h-9 text-sm text-background placeholder:text-background/45 outline-none">
+              <button type="submit" class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-colors" aria-label="Đăng ký nhận tin"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            </form>
+            <p class="mt-4 text-background/60"><a href="mailto:cskh@monngonexpress.example" class="ed-foot-link">cskh@monngonexpress.example</a></p>
+          </div>
         </div>
       </div>
-      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
-        <p>© 2026 Món Ngon Express. Thiết kế bởi <span class="text-paper font-semibold">tanbaycu</span>.</p>
+
+      <p class="ed-wordmark ed-serif" aria-hidden="true">Món Ngon<span class="ed-italic">.</span></p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-background/15 text-xs text-background/55">
+        <p>© 2026 Món Ngon Express · MNE Teams</p>
         <div class="flex items-center gap-4">
-          <img src="images/ui/visa.svg" class="h-4 opacity-75" alt="Visa">
-          <img src="images/ui/mastercard.svg" class="h-5 opacity-75" alt="Mastercard">
-          <img src="images/ui/paypal.svg" class="h-4 opacity-75" alt="PayPal">
+          <img src="images/ui/visa.svg" class="h-4 opacity-80" alt="Visa" loading="lazy">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-80" alt="Mastercard" loading="lazy">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-80" alt="PayPal" loading="lazy">
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Gift Modal -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
-    <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
-    <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
-      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà ưu đãi">
-        <i data-lucide="x" class="h-5 w-5"></i>
-      </button>
-      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
-        <img src="images/banners/hero-banner.jpg" alt="Quà tặng đặc biệt" class="absolute inset-0 w-full h-full object-cover">
+  <!-- Gift Voucher Modal (overlay.md) -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-6 invisible opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="js-gift-backdrop fixed inset-0 bg-black/45"></div>
+    <div class="mne-gift-panel gf-ticket relative z-10 transform scale-95 opacity-0">
+      <div class="gf-stub">
+        <span class="gf-stub-label">Quà thành viên mới</span>
+        <p class="gf-big ed-serif"><span>43</span><sup>%</sup></p>
+        <span class="gf-stub-foot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.4 10.6 12 12-10.6 1.4-11.6 5.4-12 12-.4-6.6-1.4-10.6-12-12C10.6 10.6 11.6 6.6 12 0Z"/></svg><span>Đơn đầu tiên</span></span>
       </div>
-      <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
-        <h4 class="font-display font-bold text-3xl text-ink mb-2">Mã giảm giá 43%</h4>
-        <p class="text-sm text-ink-muted mb-5">Áp dụng ngay mã bên dưới cho đơn hàng của bạn.</p>
-        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-5 cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
-          <div class="flex-1 p-4"><span class="text-3xl font-black text-primary-600 font-mono">12A4</span></div>
-          <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20"><span class="font-mono font-bold text-sm uppercase">Đã lưu mã!</span></div>
+      <div class="gf-perf" aria-hidden="true"></div>
+      <div class="gf-body">
+        <button type="button" class="js-gift-close gf-close" aria-label="Đóng hộp quà"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <h3 id="gift-modal-title" class="ed-serif gf-title">Bữa đầu tiên, <span class="ed-italic">bếp mời</span> bớt gần nửa.</h3>
+        <p class="gf-sub">Áp mã ở bước thanh toán. Mỗi tài khoản dùng một lần.</p>
+        <button type="button" id="coupon-box" aria-label="Sao chép mã giảm giá 12A4" class="gf-code">
+          <span class="gf-code-label">Mã của bạn</span>
+          <span class="gf-code-value">12A4</span>
+          <span class="gf-code-hint">Chạm để sao chép</span>
+          <span id="copy-success" class="hidden gf-code-done">Đã sao chép mã 12A4</span>
         </button>
-        <a href="menu.html" class="editorial-btn-primary w-full py-3 font-mono text-xs uppercase text-center font-semibold">Tiếp tục chọn món</a>
+        <div class="gf-actions">
+          <button type="button" class="js-gift-close ed-pill ed-pill-line">Để sau</button>
+          <a href="menu.html" class="js-gift-close ed-pill ed-pill-ink">Dùng mã ngay</a>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
-    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
-      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
-    </div>
-    <div class="flex-1 min-w-0">
-      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thông báo</h4>
-      <p class="text-xs text-ink-muted truncate" id="toast-message"></p>
-    </div>
-    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
-      <i data-lucide="x" class="h-4 w-4"></i>
-    </button>
-  </div>
-
-  <!-- Back to Top -->
-  <button type="button" id="back-to-top" class="fixed bottom-6 right-6 bg-ink text-paper border border-ink p-3 rounded-[2px] shadow-ink-offset-sm opacity-0 invisible translate-y-10 transition-all duration-300 hover:bg-primary-600 z-40" aria-label="Cuộn lên đầu trang">
-    <i data-lucide="chevron-up" class="h-5 w-5"></i>
-  </button>
 
   <!-- Core Scripts -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -572,13 +523,7 @@
 
       paymentTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          paymentTabs.forEach((t) => {
-            t.classList.remove('border-primary-600', 'text-primary-600', 'font-semibold');
-            t.classList.add('border-transparent', 'text-ink-muted');
-          });
-          tab.classList.remove('border-transparent', 'text-ink-muted');
-          tab.classList.add('border-primary-600', 'text-primary-600', 'font-semibold');
-
+          paymentTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
           const tabType = tab.getAttribute('data-tab');
           if (tabType === 'card') {
             cardPayment.classList.remove('hidden');
@@ -669,10 +614,10 @@
 
         if (deliveryMethod === 'delivery' && shippingFee === 0) {
           summaryDelivery.textContent = 'Miễn phí';
-          summaryDelivery.className = 'font-mono font-semibold text-accent-700 tabular-nums';
+          summaryDelivery.className = 'font-medium text-success tabular-nums';
         } else {
           summaryDelivery.textContent = formatCurrency(shippingFee);
-          summaryDelivery.className = 'font-mono font-medium text-ink tabular-nums';
+          summaryDelivery.className = 'font-medium text-foreground tabular-nums';
         }
 
         if (tipRow && summaryTipEl) {
@@ -721,7 +666,6 @@
         renderTotals();
       }
 
-      // Initialize Leaflet Pin-Drop Map on Checkout
       let checkoutMap = null;
       let checkoutTileLayer = null;
       let dropMarker = null;
@@ -796,7 +740,6 @@
         updateCheckoutMapVisuals(true);
       }
 
-      // Landmark chip clicks
       const landmarkChips = document.querySelectorAll('[data-landmark-id]');
       function selectPresetById(id, fillInputs) {
         if (!deliveryApi) return;
@@ -815,8 +758,8 @@
         landmarkChips.forEach((chip) => {
           const active = chip.getAttribute('data-landmark-id') === id;
           chip.className = active
-            ? 'landmark-chip px-2.5 py-1 border border-primary-600 bg-primary-50 text-primary-600 rounded-[2px] text-[11px] font-mono font-semibold'
-            : 'landmark-chip px-2.5 py-1 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] text-[11px] font-mono';
+            ? 'landmark-chip inline-flex h-8 items-center rounded-lg border border-primary/40 bg-primary-light px-2.5 text-xs font-medium text-primary transition-colors'
+            : 'landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors';
         });
         syncGeoTelemetry();
         updateCheckoutMapVisuals(true);
@@ -848,7 +791,7 @@
             () => {
               selectPresetById('nguyen-hue', true);
               if (window.showToast) {
-                window.showToast('Dùng vị trí gợi ý', 'Đã ghim tại Phố đi bộ Nguyễn Huệ Q.1.', 'info');
+                window.showToast('Dùng vị trí gợi ý', 'Đã ghim tại Phố đi bộ Nguyễn Huệ Quận 1.', 'map-pin', 'info');
               }
             },
             { timeout: 3500 }
@@ -856,7 +799,6 @@
         });
       }
 
-      // Priority toggle
       document.querySelectorAll('input[name="delivery-priority"]').forEach((radio) => {
         radio.addEventListener('change', () => {
           selectedPriority = radio.value === 'express' ? 'express' : 'standard';
@@ -864,7 +806,6 @@
         });
       });
 
-      // Driver tip chips
       const tipBtns = document.querySelectorAll('[data-tip-amount]');
       tipBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -872,8 +813,8 @@
           tipBtns.forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'checkout-tip-btn py-2 border border-ink bg-ink text-paper rounded-[2px] font-mono text-xs font-semibold'
-              : 'checkout-tip-btn py-2 border border-ink/20 bg-paper-alt text-ink hover:border-ink rounded-[2px] font-mono text-xs font-semibold';
+              ? 'checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-transparent bg-primary text-primary-foreground text-xs font-medium tabular-nums transition-colors'
+              : 'checkout-tip-btn inline-flex h-10 items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground hover:bg-item-hover text-xs font-medium tabular-nums transition-colors';
           });
           renderTotals();
         });
@@ -883,13 +824,13 @@
       orderSummaryItems.innerHTML = '';
       cart.forEach((item) => {
         const itemEl = document.createElement('div');
-        itemEl.className = 'flex justify-between gap-2 text-sm pb-2 border-b border-ink/10 last:border-b-0 last:pb-0';
+        itemEl.className = 'flex justify-between gap-2 text-sm';
         itemEl.innerHTML = `
-          <div>
-            <span class="font-mono font-bold">${Number(item.quantity) || 1}x </span>
-            <span class="text-ink">${escapeHtml(item.name)}</span>
+          <div class="min-w-0">
+            <span class="font-medium text-foreground tabular-nums">${Number(item.quantity) || 1}x</span>
+            <span class="text-foreground ml-1">${escapeHtml(item.name)}</span>
           </div>
-          <span class="shrink-0 font-mono font-medium tabular-nums">${formatCurrency(getItemSubtotal(item))}</span>
+          <span class="shrink-0 font-medium text-foreground tabular-nums">${formatCurrency(getItemSubtotal(item))}</span>
         `;
         orderSummaryItems.appendChild(itemEl);
       });
@@ -916,8 +857,8 @@
           activeVoucherCode = '';
           localStorage.removeItem('appliedVoucher');
           if (showFeedback) {
-            voucherMessage.textContent = 'Vui lòng nhập mã giảm giá';
-            voucherMessage.className = 'text-xs mt-1.5 font-mono text-primary-600 block';
+            voucherMessage.textContent = 'Vui lòng nhập mã giảm giá.';
+            voucherMessage.className = 'text-xs mt-2 font-medium text-error-text block';
           }
           renderTotals();
           return;
@@ -932,15 +873,15 @@
           activeVoucherCode = result.code;
           localStorage.setItem('appliedVoucher', result.code);
           if (showFeedback) {
-            voucherMessage.textContent = 'Áp dụng mã thành công!';
-            voucherMessage.className = 'text-xs mt-1.5 font-mono text-accent-700 block';
+            voucherMessage.textContent = 'Đã áp dụng mã ' + result.code + '.';
+            voucherMessage.className = 'text-xs mt-2 font-medium text-success block';
           }
         } else {
           activeVoucherCode = '';
           localStorage.removeItem('appliedVoucher');
           if (showFeedback) {
-            voucherMessage.textContent = 'Mã giảm giá không hợp lệ';
-            voucherMessage.className = 'text-xs mt-1.5 font-mono text-primary-600 block';
+            voucherMessage.textContent = 'Mã giảm giá không hợp lệ.';
+            voucherMessage.className = 'text-xs mt-2 font-medium text-error-text block';
           }
         }
         renderTotals();
@@ -966,12 +907,12 @@
         if (savedList.length > 0) {
           savedAddressPicker.classList.remove('hidden');
           savedAddressPicker.innerHTML = `
-            <p class="editorial-kicker text-[10px] text-ink-muted mb-2">Điền nhanh từ sổ địa chỉ đã lưu</p>
+            <p class="text-xs font-medium text-muted mb-2">Điền nhanh từ sổ địa chỉ đã lưu</p>
             <div class="flex flex-wrap gap-2">
               ${savedList
                 .map(
                   (addr, idx) => `
-                <button type="button" data-fill-addr-idx="${idx}" class="px-3 py-1.5 border ${addr.isDefault ? 'border-primary-600 bg-paper-card text-primary-600' : 'border-ink/20 bg-paper-card text-ink hover:border-ink'} rounded-[2px] font-mono text-xs transition-colors">
+                <button type="button" data-fill-addr-idx="${idx}" class="inline-flex h-8 items-center rounded-lg border ${addr.isDefault ? 'border-primary/40 bg-primary-light text-primary font-medium' : 'border-border-strong bg-surface text-foreground hover:bg-item-hover'} px-3 text-xs transition-colors">
                   ${escapeHtml(addr.label)}${addr.isDefault ? ' · Mặc định' : ''}
                 </button>
               `
@@ -1030,7 +971,8 @@
         const shippingFee = getShippingFee();
         const tipAmount = deliveryMethod === 'delivery' ? selectedDriverTip : 0;
         const totalAmount = Math.max(0, subtotal + shippingFee + tipAmount - appliedDiscount);
-        const paymentMethod = document.querySelector('.payment-tab[data-tab="card"]').classList.contains('border-primary-600') ? 'banking' : 'cod';
+        const cardTab = document.querySelector('.payment-tab[data-tab="card"]');
+        const paymentMethod = cardTab && cardTab.getAttribute('aria-selected') === 'true' ? 'banking' : 'cod';
         const fullAddress = (document.getElementById('address').value || '').trim() || defaultPreset.address;
         const customerName = ((document.getElementById('firstName').value || '') + ' ' + (document.getElementById('lastName').value || '')).trim();
 
@@ -1077,37 +1019,13 @@
         setTimeout(() => {
           localStorage.removeItem('cart');
           window.location.href = 'thank-you.html';
-        }, 1200);
+        }, 900);
       });
 
       confirmationModal.addEventListener('click', (e) => {
         if (e.target === confirmationModal) {
           window.location.href = 'index.html';
         }
-      });
-    })();
-  </script>
-
-  <!-- MNE Header Scroll State -->
-  <script>
-    (function () {
-      var h = document.querySelector('header');
-      if (h) {
-        var fn = function () { h.classList.toggle('is-scrolled', window.scrollY > 12); };
-        window.addEventListener('scroll', fn, { passive: true });
-        fn();
-      }
-      document.querySelectorAll('[data-reveal-group]').forEach(function (g) {
-        if (!('IntersectionObserver' in window)) return;
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-revealed'); } });
-        }, { threshold: 0.1 }).observe(g);
-      });
-      document.querySelectorAll('.category-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.category-btn').forEach(function (b) { b.setAttribute('data-active', 'false'); });
-          btn.setAttribute('data-active', 'true');
-        });
       });
     })();
   </script>

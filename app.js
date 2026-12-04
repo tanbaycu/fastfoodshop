@@ -1,61 +1,118 @@
 /**
- * app.js - Shared UI, Smooth Scroll (Lenis), Modals, Toasts, Cart & Image Helpers
- * Mon Ngon Express
+ * app.js - Shared UI, Theme (Light/Dark/System), Custom Select, Scrollbar Autohide,
+ * Horizontal Fade Masks, Toasts, Cart & Image Helpers — Món Ngon Express
  */
 (function () {
   "use strict";
 
-  document.documentElement.classList.add("editorial-js");
-
   const FALLBACK_IMAGE = "images/ui/fallback-food.svg";
-
   window.MNE_FREE_SHIPPING_THRESHOLD = 200000;
   window.MNE_DELIVERY_FEE = 15000;
   const RECENT_DISHES_KEY = "mne_recent_dishes";
 
+  /* ========================================================================
+   * 1. Theme Manager (M31: Light / Dark / System + 1-frame no-flash swap)
+   * ====================================================================== */
+  function resolveTheme(pref) {
+    if (pref === "dark") return "dark";
+    if (pref === "light") return "light";
+    return typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function applyThemeDom(pref, resolved, animateGuard) {
+    const root = document.documentElement;
+    if (animateGuard) {
+      root.classList.add("theme-switching");
+    }
+    root.classList.toggle("dark", resolved === "dark");
+    if (resolved === "dark") {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    root.setAttribute("data-theme-pref", pref);
+
+    if (animateGuard) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove("theme-switching");
+        });
+      });
+    }
+  }
+
+  function syncThemeControls(pref, resolved) {
+    const iconName =
+      pref === "system" ? (resolved === "dark" ? "moon" : "sun") : pref === "dark" ? "moon" : "sun";
+    const labelMap = {
+      light: "Giao diện: Sáng",
+      dark: "Giao diện: Tối",
+      system: "Giao diện: Hệ thống",
+    };
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", resolved === "dark" ? "true" : "false");
+      btn.setAttribute("aria-label", labelMap[pref] || "Đổi giao diện Sáng / Tối");
+      const label = btn.querySelector("[data-theme-label]");
+      if (label) label.textContent = labelMap[pref] || labelMap.system;
+      const iconEl = btn.querySelector("[data-lucide], .mne-ph-icon, svg");
+      if (iconEl) {
+        const replacement = document.createElement("i");
+        replacement.setAttribute("data-lucide", iconName);
+        replacement.className = "h-4 w-4 shrink-0";
+        iconEl.replaceWith(replacement);
+      }
+    });
+
+    document.querySelectorAll("[data-theme-option]").forEach((opt) => {
+      const val = opt.getAttribute("data-theme-option");
+      const active = val === pref;
+      opt.setAttribute("aria-checked", active ? "true" : "false");
+      const check = opt.querySelector("[data-theme-check]");
+      if (check) check.classList.toggle("opacity-0", !active);
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   window.MNE_THEME = {
+    getPref() {
+      try {
+        const stored = localStorage.getItem("mne_theme");
+        if (stored === "light" || stored === "dark" || stored === "system") {
+          return stored;
+        }
+      } catch {}
+      return "system";
+    },
     get() {
-      return document.documentElement.getAttribute("data-theme") === "dark"
+      return document.documentElement.classList.contains("dark") ||
+        document.documentElement.getAttribute("data-theme") === "dark"
         ? "dark"
         : "light";
     },
-    set(mode, silent = false) {
-      const next = mode === "dark" ? "dark" : "light";
-      if (next === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
+    set(prefOrMode, silent = false) {
+      const pref =
+        prefOrMode === "dark" || prefOrMode === "light" || prefOrMode === "system"
+          ? prefOrMode
+          : "system";
+      const resolved = resolveTheme(pref);
+      applyThemeDom(pref, resolved, !silent);
       try {
-        localStorage.setItem("mne_theme", next);
+        localStorage.setItem("mne_theme", pref);
       } catch {}
-
-      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-        btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-        btn.setAttribute(
-          "aria-label",
-          next === "dark" ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Night Bistro Tối"
-        );
-        const label = btn.querySelector("[data-theme-label]");
-        if (label) {
-          label.textContent = next === "dark" ? "Chế độ: Night Bistro (Tối)" : "Chế độ: Giấy Ấm (Sáng)";
-        }
-        const iconEl = btn.querySelector("[data-lucide], svg");
-        if (iconEl) {
-          const replacement = document.createElement("i");
-          replacement.setAttribute("data-lucide", next === "dark" ? "sun" : "moon");
-          replacement.className = iconEl.getAttribute("class") || "h-4 w-4 shrink-0";
-          iconEl.replaceWith(replacement);
-        }
-      });
-
-      if (window.lucide) window.lucide.createIcons();
+      syncThemeControls(pref, resolved);
       if (!silent) {
         window.dispatchEvent(
-          new CustomEvent("mne:theme-changed", { detail: { theme: next } })
+          new CustomEvent("mne:theme-changed", {
+            detail: { theme: resolved, pref },
+          })
         );
       }
-      return next;
+      return resolved;
     },
     toggle() {
       const next = this.get() === "dark" ? "light" : "dark";
@@ -63,6 +120,345 @@
     },
   };
 
+  if (typeof window.matchMedia === "function") {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSystemChange = () => {
+      if (window.MNE_THEME.getPref() === "system") {
+        window.MNE_THEME.set("system", false);
+      }
+    };
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onSystemChange);
+    }
+  }
+
+  /* ========================================================================
+   * 2. Scrollbar Auto-Hide (I18) & Horizontal Scroll Fade Masks (R10)
+   * ====================================================================== */
+  const scrollTimers = new WeakMap();
+
+  function initScrollbarAutohide() {
+    document.addEventListener(
+      "scroll",
+      (e) => {
+        const target =
+          e.target === document ? document.documentElement : e.target;
+        if (!target || !target.classList) return;
+        target.classList.add("is-scrolling");
+        const prev = scrollTimers.get(target);
+        if (prev) clearTimeout(prev);
+        scrollTimers.set(
+          target,
+          setTimeout(() => {
+            target.classList.remove("is-scrolling");
+          }, 700)
+        );
+      },
+      true
+    );
+  }
+
+  window.flashScrollbar = function (el) {
+    if (!el || !el.classList) return;
+    if (el.scrollHeight <= el.clientHeight + 2) return;
+    el.classList.add("is-scrolling");
+    const prev = scrollTimers.get(el);
+    if (prev) clearTimeout(prev);
+    scrollTimers.set(
+      el,
+      setTimeout(() => {
+        el.classList.remove("is-scrolling");
+      }, 700)
+    );
+  };
+
+  window.initScrollFades = function (root = document) {
+    root.querySelectorAll("[data-scroll-fade]").forEach((scroller) => {
+      if (scroller.dataset.fadeBound === "1") return;
+      scroller.dataset.fadeBound = "1";
+      scroller.classList.add("ui-scroll-fade");
+
+      const wrap = scroller.closest("[data-scroll-wrap]") || scroller.parentElement;
+      const prevBtn = wrap ? wrap.querySelector("[data-scroll-prev]") : null;
+      const nextBtn = wrap ? wrap.querySelector("[data-scroll-next]") : null;
+
+      const update = () => {
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        const canLeft = scroller.scrollLeft > 4;
+        const canRight = maxScroll > 4 && scroller.scrollLeft < maxScroll - 4;
+        scroller.style.setProperty("--fade-left", canLeft ? "28px" : "0px");
+        scroller.style.setProperty("--fade-right", canRight ? "28px" : "0px");
+        if (prevBtn) {
+          prevBtn.classList.toggle("hidden", !canLeft);
+          prevBtn.style.display = canLeft ? "" : "none";
+        }
+        if (nextBtn) {
+          nextBtn.classList.toggle("hidden", !canRight);
+          nextBtn.style.display = canRight ? "" : "none";
+        }
+      };
+
+      scroller.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update, { passive: true });
+      window.addEventListener("load", update, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(update).catch(() => {});
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(update).observe(scroller);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          scroller.scrollBy({ left: -240, behavior: "smooth" });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          scroller.scrollBy({ left: 240, behavior: "smooth" });
+        });
+      }
+
+      requestAnimationFrame(update);
+      setTimeout(update, 250);
+    });
+  };
+
+  /* ========================================================================
+   * 3. Accessible Custom Select (choice-controls.md + overlay.md)
+   *    Upgrades <select data-custom-select> into a clean styled combobox/listbox
+   *    synced 2-way with the underlying <select> so existing page scripts work.
+   * ====================================================================== */
+  let activeSelectClose = null;
+
+  window.initCustomSelects = function (root = document) {
+    root.querySelectorAll("select[data-custom-select]").forEach((selectEl) => {
+      if (selectEl.dataset.customSelectBound === "1") return;
+      selectEl.dataset.customSelectBound = "1";
+
+      const isFit = selectEl.hasAttribute("data-select-fit");
+      const wrapper = document.createElement("div");
+      wrapper.className = isFit ? "relative inline-block w-fit" : "relative w-full";
+      selectEl.parentNode.insertBefore(wrapper, selectEl);
+      wrapper.appendChild(selectEl);
+      selectEl.classList.add("sr-only");
+      selectEl.setAttribute("tabindex", "-1");
+      selectEl.setAttribute("aria-hidden", "true");
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.setAttribute("role", "combobox");
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+      if (selectEl.getAttribute("aria-label")) {
+        trigger.setAttribute("aria-label", selectEl.getAttribute("aria-label"));
+      }
+      trigger.className =
+        "ui-select-trigger " + (isFit ? "w-fit min-w-[10rem]" : "w-full");
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "truncate text-left";
+      const chevronWrap = document.createElement("span");
+      chevronWrap.className = "inline-flex shrink-0 items-center justify-center";
+      chevronWrap.setAttribute("aria-hidden", "true");
+      chevronWrap.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ui-select-chevron h-4 w-4 shrink-0 text-muted"><path d="m6 9 6 6 6-6"/></svg>';
+      trigger.appendChild(labelSpan);
+      trigger.appendChild(chevronWrap);
+      wrapper.appendChild(trigger);
+
+      let popover = null;
+      let isOpen = false;
+      let highlightedIdx = 0;
+
+      function getSelectedOption() {
+        return selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+      }
+
+      function syncTriggerText() {
+        const opt = getSelectedOption();
+        labelSpan.textContent = opt ? opt.textContent.trim() : "";
+        trigger.title = labelSpan.textContent;
+      }
+
+      function closePopover(restoreFocus) {
+        if (!isOpen || !popover) return;
+        isOpen = false;
+        trigger.setAttribute("aria-expanded", "false");
+        popover.classList.remove("is-open");
+        popover.classList.add("is-closing");
+        const popRef = popover;
+        popover = null;
+        if (activeSelectClose === closePopover) activeSelectClose = null;
+        setTimeout(() => {
+          if (popRef.parentNode) popRef.parentNode.removeChild(popRef);
+        }, 120);
+        if (restoreFocus) trigger.focus();
+      }
+
+      function positionPopover(pop) {
+        const rect = trigger.getBoundingClientRect();
+        const minW = Math.max(rect.width, isFit ? 200 : rect.width);
+        pop.style.minWidth = `${minW}px`;
+        pop.style.width = isFit ? "auto" : `${rect.width}px`;
+        pop.style.maxWidth = `${Math.min(340, window.innerWidth - 24)}px`;
+
+        const popH = Math.min(pop.scrollHeight || 260, 340);
+        const spaceBelow = window.innerHeight - rect.bottom - 12;
+        const spaceAbove = rect.top - 12;
+        const openUp = spaceBelow < popH && spaceAbove > spaceBelow;
+
+        let left = rect.left;
+        if (left + minW > window.innerWidth - 12) {
+          left = Math.max(12, window.innerWidth - minW - 12);
+        }
+        pop.style.left = `${left}px`;
+
+        if (openUp) {
+          pop.style.top = "auto";
+          pop.style.bottom = `${window.innerHeight - rect.top + 8}px`;
+          pop.style.transformOrigin = "bottom left";
+        } else {
+          pop.style.bottom = "auto";
+          pop.style.top = `${rect.bottom + 8}px`;
+          pop.style.transformOrigin = "top left";
+        }
+      }
+
+      function openPopover() {
+        if (activeSelectClose && activeSelectClose !== closePopover) {
+          activeSelectClose(false);
+        }
+        isOpen = true;
+        activeSelectClose = closePopover;
+        trigger.setAttribute("aria-expanded", "true");
+
+        const pop = document.createElement("div");
+        pop.className = "ui-select-popover";
+        pop.setAttribute("role", "listbox");
+        pop.setAttribute("data-lenis-prevent", "");
+
+        const list = document.createElement("div");
+        list.className = "ui-select-list";
+
+        const opts = Array.from(selectEl.options);
+        highlightedIdx = Math.max(0, selectEl.selectedIndex);
+
+        opts.forEach((opt, idx) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "ui-select-option";
+          item.setAttribute("role", "option");
+          item.setAttribute("data-idx", String(idx));
+          const selected = idx === selectEl.selectedIndex;
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+          if (idx === highlightedIdx) item.setAttribute("data-highlighted", "true");
+
+          item.innerHTML =
+            `<span class="min-w-0 flex-1 text-pretty">${window.escapeHtml(opt.textContent.trim())}</span>` +
+            (selected
+              ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
+              : "");
+
+          item.addEventListener("mouseenter", () => {
+            highlightedIdx = idx;
+            list.querySelectorAll(".ui-select-option").forEach((el, i) => {
+              el.setAttribute("data-highlighted", i === idx ? "true" : "false");
+            });
+          });
+
+          item.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (selectEl.selectedIndex !== idx) {
+              selectEl.selectedIndex = idx;
+              selectEl.value = opt.value;
+              syncTriggerText();
+              selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            closePopover(true);
+          });
+
+          list.appendChild(item);
+        });
+
+        pop.appendChild(list);
+        document.body.appendChild(pop);
+        popover = pop;
+
+        if (window.lucide) window.lucide.createIcons({ nodes: [pop] });
+        positionPopover(pop);
+
+        requestAnimationFrame(() => {
+          if (popover !== pop) return;
+          pop.classList.add("is-open");
+          const activeItem = list.querySelector('[aria-selected="true"]');
+          if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+          window.flashScrollbar(list);
+        });
+      }
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isOpen) closePopover(true);
+        else openPopover();
+      });
+
+      trigger.addEventListener("keydown", (e) => {
+        if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          openPopover();
+          return;
+        }
+        if (!isOpen || !popover) return;
+        const items = popover.querySelectorAll(".ui-select-option");
+        if (!items.length) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closePopover(true);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          highlightedIdx = (highlightedIdx + 1) % items.length;
+          items.forEach((el, i) => el.setAttribute("data-highlighted", i === highlightedIdx ? "true" : "false"));
+          items[highlightedIdx].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          highlightedIdx = (highlightedIdx - 1 + items.length) % items.length;
+          items.forEach((el, i) => el.setAttribute("data-highlighted", i === highlightedIdx ? "true" : "false"));
+          items[highlightedIdx].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          items[highlightedIdx].click();
+        }
+      });
+
+      selectEl.addEventListener("change", syncTriggerText);
+      syncTriggerText();
+      if (window.lucide) window.lucide.createIcons({ nodes: [trigger] });
+    });
+
+    if (!document.body.dataset.customSelectGlobalBound) {
+      document.body.dataset.customSelectGlobalBound = "1";
+      document.addEventListener("click", (e) => {
+        if (activeSelectClose && !e.target.closest(".ui-select-popover, .ui-select-trigger")) {
+          activeSelectClose(false);
+        }
+      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (activeSelectClose) activeSelectClose(false);
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", () => {
+        if (activeSelectClose) activeSelectClose(false);
+      });
+    }
+  };
+
+  /* ========================================================================
+   * 4. Recent Dishes, Safe Escaping, Currency & Vouchers
+   * ====================================================================== */
   window.MNE_RECENT = {
     get() {
       try {
@@ -160,6 +556,9 @@
     return categories[categoryCode] || categoryCode || "Món ăn";
   };
 
+  /* ========================================================================
+   * 5. Cart Engine (Preserved 100%)
+   * ====================================================================== */
   let prevCartTotalCount = null;
   window.updateCartCount = function () {
     let cart = [];
@@ -185,7 +584,7 @@
 
     badges.forEach((badge) => {
       if (!badge) return;
-      badge.textContent = totalItems;
+      badge.textContent = totalItems > 99 ? "99+" : String(totalItems);
       if (totalItems === 0) {
         badge.classList.add("hidden");
       } else {
@@ -194,7 +593,7 @@
           badge.classList.remove("mne-badge-pop");
           void badge.offsetWidth;
           badge.classList.add("mne-badge-pop");
-          setTimeout(() => badge.classList.remove("mne-badge-pop"), 280);
+          setTimeout(() => badge.classList.remove("mne-badge-pop"), 260);
         }
       }
     });
@@ -272,32 +671,14 @@
             RECENT_DISHES_KEY,
             "mne_newsletter_emails",
           ];
-          let evicted = false;
           for (const key of evictCandidates) {
             if (localStorage.getItem(key) !== null) {
               localStorage.removeItem(key);
-              evicted = true;
               break;
             }
           }
-          if (!evicted) {
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              if (
-                k &&
-                k !== "cart" &&
-                k !== "monngon_users" &&
-                k !== "monngon_current_user"
-              ) {
-                localStorage.removeItem(k);
-                break;
-              }
-            }
-          }
           localStorage.setItem("cart", payload);
-        } catch (_retryErr) {
-          // Storage full or unavailable; continue updating UI state
-        }
+        } catch {}
       }
       window.updateCartCount();
       window.dispatchEvent(
@@ -373,155 +754,119 @@
     },
   };
 
-  /* =========================================================
-   * Toast system — with stacking (max 3) and success-persistent (5s)
-   * ======================================================= */
+  /* ========================================================================
+   * 6. Toast System (overlay.md: live region mounted on load, max 3,
+   *    300ms ease-out in / 200ms ease-in out, bottom-right desktop / top mobile)
+   * ====================================================================== */
   const MNE_TOAST_MAX = 3;
-  let _toastStack = [];
-  let activeToastTimer = null;
+  let toastStack = [];
 
-  function _dismissToast(el, timer) {
-    if (timer) clearTimeout(timer);
-    el.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
-    el.classList.remove("translate-y-0", "opacity-100");
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
-    _toastStack = _toastStack.filter((t) => t.el !== el);
-    _repoStack();
+  function ensureToastRegion() {
+    let region = document.getElementById("mne-toast-region");
+    if (!region) {
+      region = document.createElement("section");
+      region.id = "mne-toast-region";
+      region.setAttribute("aria-live", "polite");
+      region.setAttribute("aria-label", "Thông báo");
+      document.body.appendChild(region);
+    }
+    return region;
   }
 
-  function _repoStack() {
-    _toastStack.forEach((t, i) => { t.el.style.bottom = `${24 + i * 72}px`; });
+  function dismissToastItem(entry) {
+    if (!entry || entry.closing) return;
+    entry.closing = true;
+    if (entry.timer) clearTimeout(entry.timer);
+    entry.el.classList.remove("is-visible");
+    entry.el.classList.add("is-leaving");
+    setTimeout(() => {
+      if (entry.el.parentNode) entry.el.parentNode.removeChild(entry.el);
+      toastStack = toastStack.filter((t) => t !== entry);
+    }, 220);
   }
 
   window.showToast = function (
     titleOrMessage,
     messageArg,
-    icon = "check",
+    icon = "check-circle-2",
     type = "success"
   ) {
-    const toast = document.getElementById("toast");
-    if (!toast) {
-      // Dynamic stacking path (pages without #toast element)
-      const hasSep = messageArg !== undefined && messageArg !== null;
-      const title = hasSep ? titleOrMessage : "Thành công!";
-      const message = hasSep ? messageArg : titleOrMessage;
-      while (_toastStack.length >= MNE_TOAST_MAX) {
-        const oldest = _toastStack.shift();
-        _dismissToast(oldest.el, oldest.timer);
-      }
-      const el = document.createElement("div");
-      el.className = "fixed bottom-6 right-6 z-[9999] bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset flex items-start gap-3 max-w-sm w-full translate-y-20 opacity-0 pointer-events-none transition-all duration-300";
-      el.setAttribute("role", "alert");
-      const safeTitle = window.escapeHtml(title);
-      const safeMessage = window.escapeHtml(message);
-      const safeIcon = window.escapeHtml(icon || "check");
-      const iconBgCls =
-        type === "error"
-          ? "bg-primary-100"
-          : type === "warning" || type === "info"
-          ? "bg-secondary-100"
-          : "bg-accent-100";
-      const iconTextCls =
-        type === "error"
-          ? "text-primary-600"
-          : type === "warning" || type === "info"
-          ? "text-secondary-700"
-          : "text-accent-700";
-      el.innerHTML =
-        `<div class="flex-shrink-0 w-9 h-9 rounded-[2px] flex items-center justify-center ${iconBgCls}">` +
-        `<i data-lucide="${safeIcon}" class="h-4 w-4 ${iconTextCls}"></i></div>` +
-        `<div class="flex-1 min-w-0"><p class="font-mono font-bold text-sm">${safeTitle}</p>` +
-        `<p class="text-xs text-ink-muted mt-0.5 leading-snug line-clamp-2">${safeMessage}</p></div>` +
-        `<button type="button" class="mne-toast-close flex-shrink-0 p-1" aria-label="Đóng"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>`;
-      document.body.appendChild(el);
-      requestAnimationFrame(() => { requestAnimationFrame(() => { el.classList.remove("translate-y-20","opacity-0","pointer-events-none"); el.classList.add("translate-y-0","opacity-100"); if (window.lucide) window.lucide.createIcons({nodes:[el]}); }); });
-      const dur = type === "success-persistent" ? 5000 : 3000;
-      const timer = setTimeout(() => _dismissToast(el, null), dur);
-      _toastStack.push({el, timer});
-      _repoStack();
-      el.querySelector(".mne-toast-close").addEventListener("click", () => _dismissToast(el, timer));
-      return;
+    const region = ensureToastRegion();
+    const hasSeparate = messageArg !== undefined && messageArg !== null && String(messageArg).trim() !== "";
+    const title = hasSeparate ? String(titleOrMessage) : String(titleOrMessage || "Đã xong");
+    const description = hasSeparate ? String(messageArg) : "";
+    const isError = type === "error";
+    const isWarning = type === "warning";
+
+    while (toastStack.length >= MNE_TOAST_MAX) {
+      dismissToastItem(toastStack[0]);
+      toastStack.shift();
     }
 
-    const toastTitle = document.getElementById("toast-title");
-    const toastMessage = document.getElementById("toast-message");
-    const toastIcon = document.getElementById("toast-icon");
-    const toastIconContainer = document.getElementById("toast-icon-container");
-    const closeToast = document.getElementById("close-toast");
+    const iconName = isError
+      ? "alert-circle"
+      : isWarning
+        ? "alert-triangle"
+        : icon === "check"
+          ? "check-circle-2"
+          : icon || "check-circle-2";
 
-    const hasSeparateTitle = messageArg !== undefined && messageArg !== null;
-    const title = hasSeparateTitle ? titleOrMessage : "Thành công!";
-    const message = hasSeparateTitle ? messageArg : titleOrMessage;
+    const iconColor = isError
+      ? "text-error-text"
+      : isWarning
+        ? "text-warning"
+        : type === "info"
+          ? "text-muted"
+          : "text-success";
 
-    if (toastTitle) toastTitle.textContent = title;
-    if (toastMessage) toastMessage.textContent = message;
+    const el = document.createElement("div");
+    el.className = "mne-toast-item";
+    if (isError) el.setAttribute("role", "alert");
 
-    if (toastIcon) {
-      toastIcon.setAttribute("data-lucide", icon);
-    }
+    el.innerHTML =
+      `<i data-lucide="${window.escapeHtml(iconName)}" class="h-5 w-5 shrink-0 ${iconColor}" aria-hidden="true"></i>` +
+      `<div class="min-w-0 flex-1">` +
+      `<p class="text-sm font-medium text-foreground text-pretty">${window.escapeHtml(title)}</p>` +
+      (description
+        ? `<p class="mt-0.5 text-sm text-muted text-pretty">${window.escapeHtml(description)}</p>`
+        : "") +
+      `</div>` +
+      (isError
+        ? `<button type="button" class="mne-toast-close inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-item-hover hover:text-foreground outline-none" aria-label="Đóng thông báo"><i data-lucide="x" class="h-4 w-4"></i></button>`
+        : "");
 
-    if (toastIconContainer && toastIcon) {
-      toastIconContainer.classList.remove(
-        "bg-green-100",
-        "bg-accent-100",
-        "bg-red-100",
-        "bg-primary-100",
-        "bg-yellow-100",
-        "bg-secondary-100",
-        "bg-amber-100"
-      );
-      toastIcon.classList.remove(
-        "text-green-600",
-        "text-accent-700",
-        "text-red-600",
-        "text-primary-600",
-        "text-yellow-600",
-        "text-secondary-700",
-        "text-amber-700"
-      );
+    region.prepend(el);
+    if (window.lucide) window.lucide.createIcons({ nodes: [el] });
 
-      if (type === "error") {
-        toastIconContainer.classList.add("bg-primary-100");
-        toastIcon.classList.add("text-primary-600");
-      } else if (type === "warning") {
-        toastIconContainer.classList.add("bg-secondary-100");
-        toastIcon.classList.add("text-secondary-700");
-      } else if (type === "info") {
-        toastIconContainer.classList.add("bg-secondary-100");
-        toastIcon.classList.add("text-secondary-700");
-      } else {
-        toastIconContainer.classList.add("bg-accent-100");
-        toastIcon.classList.add("text-accent-700");
-      }
-    }
+    const entry = { el, timer: null, closing: false };
+    toastStack.push(entry);
 
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-
-    const hideToast = () => {
-      toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
-      toast.classList.remove("translate-y-0", "opacity-100");
-    };
-
-    toast.classList.remove("hidden", "translate-y-20", "opacity-0", "pointer-events-none");
-    toast.classList.add("translate-y-0", "opacity-100");
-
-    if (activeToastTimer) {
-      clearTimeout(activeToastTimer);
-    }
-    const toastDuration = type === "success-persistent" ? 5000 : 4000;
-    activeToastTimer = setTimeout(hideToast, toastDuration);
-
-    if (closeToast && !closeToast.dataset.bound) {
-      closeToast.dataset.bound = "true";
-      closeToast.addEventListener("click", () => {
-        if (activeToastTimer) clearTimeout(activeToastTimer);
-        hideToast();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.add("is-visible");
       });
+    });
+
+    if (!isError) {
+      const duration = type === "success-persistent" ? 5000 : 3800;
+      entry.timer = setTimeout(() => dismissToastItem(entry), duration);
+      el.addEventListener("mouseenter", () => {
+        if (entry.timer) clearTimeout(entry.timer);
+      });
+      el.addEventListener("mouseleave", () => {
+        if (!entry.closing) {
+          entry.timer = setTimeout(() => dismissToastItem(entry), 1800);
+        }
+      });
+    } else {
+      const closeBtn = el.querySelector(".mne-toast-close");
+      if (closeBtn) closeBtn.addEventListener("click", () => dismissToastItem(entry));
     }
   };
 
+  /* ========================================================================
+   * 7. Safe Images, Clipboard, Gift Modal, Mobile Menu, Newsletter
+   * ====================================================================== */
   window.initSafeImages = function (root = document) {
     const imgs = root.querySelectorAll("img");
     imgs.forEach((img) => {
@@ -558,21 +903,11 @@
   function showCopySuccessOverlay() {
     const successOverlay = document.getElementById("copy-success");
     if (successOverlay) {
-      const wasHidden = successOverlay.classList.contains("hidden");
-      if (wasHidden) successOverlay.classList.remove("hidden");
-      successOverlay.style.transform = "translateY(0)";
-      setTimeout(() => {
-        successOverlay.style.transform = "translateY(100%)";
-        if (wasHidden) successOverlay.classList.add("hidden");
-      }, 2000);
+      successOverlay.classList.remove("hidden");
+      setTimeout(() => successOverlay.classList.add("hidden"), 1800);
     }
     if (typeof window.showToast === "function") {
-      window.showToast(
-        "Đã sao chép mã!",
-        "Mã giảm giá đã được lưu vào khay nhớ tạm.",
-        "check",
-        "success"
-      );
+      window.showToast("Đã sao chép mã giảm giá");
     }
   }
 
@@ -587,12 +922,8 @@
     textArea.focus();
     textArea.select();
     try {
-      if (document.execCommand("copy")) {
-        showCopySuccessOverlay();
-      }
-    } catch (err) {
-      console.error("Clipboard fallback failed:", err);
-    }
+      if (document.execCommand("copy")) showCopySuccessOverlay();
+    } catch {}
     document.body.removeChild(textArea);
   }
 
@@ -611,49 +942,41 @@
     const modal = document.getElementById("gift-tooltip");
     const giftToggle = document.getElementById("gift-toggle");
     if (!modal) return;
-
-    const card = modal.querySelector(".transform");
     const isHidden = modal.classList.contains("invisible");
+    const panel = modal.querySelector(".mne-gift-panel, .transform");
 
     if (isHidden) {
       modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
       modal.setAttribute("aria-hidden", "false");
       if (giftToggle) giftToggle.setAttribute("aria-expanded", "true");
-      if (card) {
-        card.classList.remove("scale-95", "scale-90");
-        card.classList.add("scale-100");
+      if (panel) {
+        panel.classList.remove("scale-95", "opacity-0");
+        panel.classList.add("scale-100", "opacity-100");
       }
       if (window.lenis) window.lenis.stop();
     } else {
       modal.classList.add("opacity-0", "pointer-events-none");
       modal.setAttribute("aria-hidden", "true");
       if (giftToggle) giftToggle.setAttribute("aria-expanded", "false");
-      if (card) {
-        card.classList.remove("scale-100");
-        card.classList.add("scale-95");
+      if (panel) {
+        panel.classList.remove("scale-100", "opacity-100");
+        panel.classList.add("scale-95", "opacity-0");
       }
-      setTimeout(() => {
-        modal.classList.add("invisible");
-      }, 300);
+      setTimeout(() => modal.classList.add("invisible"), 160);
       if (window.lenis) window.lenis.start();
     }
   };
 
   function initLenisScroll() {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (typeof Lenis !== "undefined" && !reducedMotion) {
       window.lenis = new Lenis({
-        duration: 1.1,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: "vertical",
-        gestureOrientation: "vertical",
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5,
       });
-
       function raf(time) {
         window.lenis.raf(time);
         requestAnimationFrame(raf);
@@ -662,26 +985,18 @@
     }
 
     document
-      .querySelectorAll(
-        ".overflow-y-auto, .overflow-auto, #mobile-menu-container, #gift-tooltip"
-      )
-      .forEach((el) => {
-        el.setAttribute("data-lenis-prevent", "");
-      });
+      .querySelectorAll(".overflow-y-auto, .overflow-auto, #mobile-menu-container, #gift-tooltip")
+      .forEach((el) => el.setAttribute("data-lenis-prevent", ""));
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       const href = anchor.getAttribute("href");
       if (!href || href === "#" || href === "#main-content") return;
-
       anchor.addEventListener("click", (e) => {
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
-        if (window.lenis) {
-          window.lenis.scrollTo(target, { offset: -90 });
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
+        if (window.lenis) window.lenis.scrollTo(target, { offset: -72 });
+        else target.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
@@ -690,31 +1005,34 @@
     const mobileMenuButton = document.getElementById("mobile-menu-button");
     const closeMobileMenuButton = document.getElementById("close-mobile-menu");
     const mobileMenu = document.getElementById("mobile-menu");
-    const mobileMenuContainer = document.getElementById(
-      "mobile-menu-container"
-    );
-
-    if (!mobileMenuButton || !mobileMenu || !mobileMenuContainer) return;
+    const mobileMenuContainer = document.getElementById("mobile-menu-container");
+    if (!mobileMenu || !mobileMenuContainer) return;
 
     const openMenu = () => {
       mobileMenu.classList.remove("hidden");
       mobileMenu.setAttribute("aria-hidden", "false");
+      document.body.classList.add("mne-overlay-open");
       if (window.lenis) window.lenis.stop();
-      setTimeout(() => {
+      requestAnimationFrame(() => {
+        mobileMenu.classList.add("is-open");
+        mobileMenu.classList.remove("opacity-0");
         mobileMenuContainer.classList.remove("-translate-x-full");
-      }, 10);
+      });
     };
 
     const closeMenu = () => {
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.classList.add("opacity-0");
       mobileMenuContainer.classList.add("-translate-x-full");
       mobileMenu.setAttribute("aria-hidden", "true");
-      if (window.lenis) window.lenis.start();
       setTimeout(() => {
         mobileMenu.classList.add("hidden");
-      }, 300);
+        document.body.classList.remove("mne-overlay-open");
+        if (window.lenis) window.lenis.start();
+      }, 360);
     };
 
-    if (!mobileMenuButton.dataset.bound) {
+    if (mobileMenuButton && !mobileMenuButton.dataset.bound) {
       mobileMenuButton.dataset.bound = "true";
       mobileMenuButton.addEventListener("click", openMenu);
     }
@@ -749,23 +1067,19 @@
     window.addEventListener(
       "scroll",
       () => {
-        if (window.scrollY > 300) {
-          backToTopButton.classList.remove("opacity-0", "invisible", "translate-y-10");
-          backToTopButton.classList.add("opacity-100", "visible");
-        } else {
-          backToTopButton.classList.add("opacity-0", "invisible", "translate-y-10");
-          backToTopButton.classList.remove("opacity-100", "visible");
-        }
+        const show = window.scrollY > 360;
+        backToTopButton.classList.toggle("opacity-0", !show);
+        backToTopButton.classList.toggle("invisible", !show);
+        backToTopButton.classList.toggle("pointer-events-none", !show);
+        backToTopButton.classList.toggle("opacity-100", show);
+        backToTopButton.classList.toggle("visible", show);
       },
       { passive: true }
     );
 
     backToTopButton.addEventListener("click", () => {
-      if (window.lenis) {
-        window.lenis.scrollTo(0);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      if (window.lenis) window.lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -784,16 +1098,11 @@
 
     if (giftTooltip && !giftTooltip.dataset.bound) {
       giftTooltip.dataset.bound = "true";
-
       const backdrop = giftTooltip.querySelector(".js-gift-backdrop");
-      if (backdrop) {
-        backdrop.addEventListener("click", () => window.toggleGiftModal());
-      }
-
+      if (backdrop) backdrop.addEventListener("click", () => window.toggleGiftModal());
       giftTooltip.querySelectorAll(".js-gift-close").forEach((el) => {
         el.addEventListener("click", () => window.toggleGiftModal());
       });
-
       const couponBox = giftTooltip.querySelector("#coupon-box");
       if (couponBox) {
         couponBox.addEventListener("click", () => window.copyCode("12A4"));
@@ -804,14 +1113,10 @@
           }
         });
       }
-
       if (!document.body.dataset.giftEscBound) {
         document.body.dataset.giftEscBound = "true";
         document.addEventListener("keydown", (e) => {
-          if (
-            e.key === "Escape" &&
-            !giftTooltip.classList.contains("invisible")
-          ) {
+          if (e.key === "Escape" && !giftTooltip.classList.contains("invisible")) {
             window.toggleGiftModal();
           }
         });
@@ -831,22 +1136,14 @@
         const email = input.value.trim();
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!email || !emailPattern.test(email)) {
-          if (document.getElementById("toast")) {
-            window.showToast(
-              "Email chưa hợp lệ",
-              "Vui lòng nhập địa chỉ email hợp lệ.",
-              "alert-circle",
-              "warning"
-            );
-          }
+          window.showToast("Email chưa hợp lệ", "Vui lòng nhập địa chỉ email đúng định dạng.", "alert-circle", "warning");
           input.focus();
           return;
         }
 
         let saved = [];
         try {
-          saved =
-            JSON.parse(localStorage.getItem("mne_newsletter_emails")) || [];
+          saved = JSON.parse(localStorage.getItem("mne_newsletter_emails")) || [];
         } catch {
           saved = [];
         }
@@ -858,155 +1155,32 @@
         }
 
         input.value = "";
-        if (document.getElementById("toast")) {
-          window.showToast(
-            "Đăng ký thành công!",
-            "Cảm ơn bạn đã đăng ký nhận ưu đãi từ Món Ngon Express.",
-            "mail-check",
-            "success"
-          );
-        } else {
-          alert("Cảm ơn bạn đã đăng ký nhận tin khuyến mãi!");
-        }
+        window.showToast("Đã đăng ký nhận ưu đãi", "Mã ưu đãi mới sẽ được gửi về email của bạn.", "check-circle-2", "success");
       });
     });
   }
 
-  let editorialRevealObserver = null;
-
-  function initScrollProgress() {
-    let progressBar = document.getElementById("scroll-progress");
-    if (!progressBar) {
-      progressBar = document.createElement("div");
-      progressBar.id = "scroll-progress";
-      progressBar.setAttribute("aria-hidden", "true");
-      document.body.prepend(progressBar);
-    }
-
-    const updateBar = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const ratio =
-        docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    };
-
-    updateBar();
-    if (window.lenis && typeof window.lenis.on === "function") {
-      window.lenis.on("scroll", updateBar);
-    }
-    window.addEventListener("scroll", updateBar, { passive: true });
-    window.addEventListener("resize", updateBar, { passive: true });
-  }
-
+  /* No-op reveal helper: content is always immediately visible (F23) */
   window.refreshEditorialReveals = function (root = document) {
-    const items = root.querySelectorAll("[data-reveal]");
-    if (!items.length) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion || typeof IntersectionObserver === "undefined") {
-      items.forEach((el) => el.classList.add("is-revealed"));
-      return;
-    }
-
-    if (!editorialRevealObserver) {
-      editorialRevealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
-              editorialRevealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-      );
-    }
-
-    items.forEach((el, index) => {
-      if (el.classList.contains("is-revealed")) return;
-      if (!el.style.getPropertyValue("--reveal-delay")) {
-        const delayMs = el.dataset.revealDelay || `${(index % 4) * 65}ms`;
-        el.style.setProperty("--reveal-delay", delayMs);
-      }
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
-        el.classList.add("is-revealed");
-      } else {
-        editorialRevealObserver.observe(el);
-      }
+    root.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => {
+      el.classList.add("is-revealed");
     });
   };
 
-  function initLenisParallax() {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) return;
-
-    const targets = Array.from(document.querySelectorAll("[data-parallax]"));
-    if (!targets.length) return;
-
-    let ticking = false;
-    const applyParallax = () => {
-      ticking = false;
-      if (window.innerWidth < 1024) {
-        targets.forEach((el) => {
-          el.style.transform = "";
-        });
-        return;
-      }
-
-      const vh = window.innerHeight;
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) return;
-        const speed = parseFloat(el.dataset.parallax || "0.08");
-        const centerDelta = rect.top + rect.height / 2 - vh / 2;
-        const shift = Math.max(-36, Math.min(36, -centerDelta * speed));
-        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-      });
-    };
-
-    const scheduleParallax = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(applyParallax);
-      }
-    };
-
-    applyParallax();
-    if (window.lenis && typeof window.lenis.on === "function") {
-      window.lenis.on("scroll", scheduleParallax);
-    }
-    window.addEventListener("scroll", scheduleParallax, { passive: true });
-    window.addEventListener("resize", scheduleParallax, { passive: true });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
-    window.MNE_THEME.set(window.MNE_THEME.get(), true);
+    window.MNE_THEME.set(window.MNE_THEME.getPref(), true);
+    ensureToastRegion();
+    initScrollbarAutohide();
     initLenisScroll();
-    initScrollProgress();
-    initLenisParallax();
     initMobileMenu();
     initBackToTop();
     initGiftModalBindings();
     initNewsletters();
+    window.initScrollFades(document);
+    window.initCustomSelects(document);
     window.refreshEditorialReveals(document);
     window.updateCartCount();
     window.initSafeImages(document);
-
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-  });
-
-  window.addEventListener("load", () => {
-    if (window.AOS) {
-      window.AOS.refresh();
-    }
+    if (window.lucide) window.lucide.createIcons();
   });
 })();

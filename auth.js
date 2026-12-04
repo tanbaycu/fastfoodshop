@@ -1,6 +1,6 @@
 /**
- * Auth.js - Handles client-side authentication using LocalStorage
- * Developed for Mon Ngon Express by tanbaycu
+ * Auth.js - Client-side authentication using LocalStorage (SHA-256 salted)
+ * Header Account Menu follows ui-ux skill (overlay.md + shell-topnav.md)
  */
 
 const AUTH_KEY = "monngon_users";
@@ -27,6 +27,18 @@ function getSafeAvatarUrl(avatar, name) {
     return escapeHtml(avatar.trim());
   }
   return escapeHtml(buildAvatarUrl(name));
+}
+
+/* Mid-truncate email keeping @domain visible on a single line (overlay.md) */
+function renderAccountEmailHtml(email) {
+  const raw = String(email || "");
+  const atIndex = raw.lastIndexOf("@");
+  if (atIndex < 0) {
+    return `<span class="block truncate text-xs text-muted" title="${escapeHtml(raw)}">${escapeHtml(raw)}</span>`;
+  }
+  const local = escapeHtml(raw.slice(0, atIndex));
+  const domain = escapeHtml(raw.slice(atIndex));
+  return `<span class="flex min-w-0 text-xs text-muted" title="${escapeHtml(raw)}"><span class="truncate">${local}</span><span class="shrink-0">${domain}</span></span>`;
 }
 
 // Synchronous pure-JS SHA-256 (FIPS 180-4) for client-side salted password hashing
@@ -219,7 +231,7 @@ const Auth = {
     const cleanEmail = String(email || "").trim().toLowerCase();
 
     if (users.find((u) => u && String(u.email || "").toLowerCase() === cleanEmail)) {
-      return { success: false, message: "Email đã tồn tại!" };
+      return { success: false, message: "Email này đã được đăng ký" };
     }
 
     const cleanName = String(name || "").trim();
@@ -238,11 +250,11 @@ const Auth = {
     try {
       localStorage.setItem(AUTH_KEY, JSON.stringify(users));
     } catch {
-      return { success: false, message: "Không thể lưu tài khoản (bộ nhớ trình duyệt đầy)." };
+      return { success: false, message: "Không thể lưu tài khoản (bộ nhớ trình duyệt đầy)" };
     }
     this.login(cleanEmail, password);
 
-    return { success: true, message: "Đăng ký thành công!" };
+    return { success: true, message: "Đăng ký thành công" };
   },
 
   login: function (email, password) {
@@ -270,17 +282,17 @@ const Auth = {
           );
         } catch {}
         window.dispatchEvent(new Event("auth-changed"));
-        return { success: true, message: "Đăng nhập thành công!" };
+        return { success: true, message: "Đăng nhập thành công" };
       }
     }
 
-    return { success: false, message: "Email hoặc mật khẩu không đúng!" };
+    return { success: false, message: "Email hoặc mật khẩu không đúng" };
   },
 
   updateProfile: function (updates) {
     const current = this.getCurrentUser();
     if (!current) {
-      return { success: false, message: "Bạn chưa đăng nhập!" };
+      return { success: false, message: "Bạn chưa đăng nhập" };
     }
 
     const nextName = (updates.name || current.name).trim();
@@ -299,7 +311,7 @@ const Auth = {
 
     localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(nextUser));
 
-    const users = JSON.parse(localStorage.getItem(AUTH_KEY) || "[]");
+    const users = readStoredUsers();
     const idx = users.findIndex((u) => u.id === current.id || u.email === current.email);
     if (idx !== -1) {
       users[idx] = {
@@ -314,7 +326,7 @@ const Auth = {
     }
 
     window.dispatchEvent(new Event("auth-changed"));
-    return { success: true, user: nextUser, message: "Cập nhật hồ sơ thành công!" };
+    return { success: true, user: nextUser, message: "Đã cập nhật hồ sơ" };
   },
 
   logout: function () {
@@ -357,43 +369,58 @@ const Auth = {
 
       if (user) {
         const safeName = escapeHtml(user.name);
-        const safeEmail = escapeHtml(user.email);
         const avatarSrc = getSafeAvatarUrl(user.avatar, user.name);
 
         container.innerHTML = `
-          <div class="relative group" id="auth-menu">
-            <button type="button" id="auth-menu-toggle" class="flex items-center gap-2 focus:outline-none p-1 rounded-[2px] border border-ink/15 hover:border-primary-600 bg-paper-card transition-all" aria-haspopup="true" aria-expanded="false" aria-label="Tài khoản ${safeName}">
-              <img src="${avatarSrc}" alt="${safeName}" class="w-8 h-8 rounded-[2px] border border-ink/15 object-cover">
-              <span class="hidden lg:block text-sm font-medium text-ink max-w-[100px] truncate pr-1">${safeName}</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted hidden lg:block group-hover:text-primary-600 transition-colors"></i>
+          <div class="relative" id="auth-menu">
+            <button
+              type="button"
+              id="auth-menu-toggle"
+              class="inline-flex size-9 items-center justify-center rounded-full text-sm ring-1 ring-border-strong hover:ring-foreground/30 overflow-hidden cursor-pointer outline-none transition-shadow"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Tài khoản ${safeName}"
+            >
+              <img src="${avatarSrc}" alt="" class="size-9 rounded-full object-cover">
             </button>
 
-            <div id="auth-menu-dropdown" class="absolute right-0 pt-3 w-64 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 ease-out transform translate-y-2 group-hover:translate-y-0 z-50">
-              <div class="bg-paper-card rounded-[2px] shadow-ink-offset border border-ink overflow-hidden">
-                <div class="px-5 py-4 border-b border-ink/15 bg-paper-alt">
-                  <p class="text-sm font-bold text-ink truncate">${safeName}</p>
-                  <p class="text-xs font-mono text-ink-muted truncate mt-0.5">${safeEmail}</p>
-                </div>
+            <div
+              id="auth-menu-dropdown"
+              role="menu"
+              class="ui-dropdown-menu absolute right-0 top-[calc(100%+12px)] z-50 w-72 max-w-[calc(100vw-1rem)] rounded-2xl border border-border bg-surface-overlay py-1 shadow-popover"
+            >
+              <div class="px-4 py-3">
+                <p class="text-sm font-medium text-foreground truncate" title="${safeName}">${safeName}</p>
+                <div class="mt-0.5">${renderAccountEmailHtml(user.email)}</div>
+              </div>
 
-                <div class="py-2">
-                  <a href="profile.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
-                    <i data-lucide="user" class="w-4 h-4 text-ink-muted"></i>
-                    Hồ sơ của tôi
-                  </a>
-                  <a href="cart.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
-                    <i data-lucide="shopping-bag" class="w-4 h-4 text-ink-muted"></i>
-                    Đơn hàng của tôi
-                  </a>
-                  <a href="wishlist.html" class="flex items-center gap-3 px-5 py-2.5 text-sm text-ink hover:bg-paper-alt hover:text-primary-600 transition-colors">
-                    <i data-lucide="heart" class="w-4 h-4 text-ink-muted"></i>
-                    Món yêu thích
-                  </a>
-                </div>
+              <div class="my-1 border-t border-border"></div>
 
-                <div class="border-t border-ink/15"></div>
+              <div class="flex flex-col gap-1 px-1">
+                <a href="profile.html" role="menuitem" class="flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors outline-none">
+                  <i data-lucide="user" class="h-4 w-4 text-muted"></i>
+                  Hồ sơ của tôi
+                </a>
+                <a href="profile.html#orders" role="menuitem" class="flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors outline-none">
+                  <i data-lucide="shopping-bag" class="h-4 w-4 text-muted"></i>
+                  Đơn hàng của tôi
+                </a>
+                <a href="wishlist.html" role="menuitem" class="flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-item-hover transition-colors outline-none">
+                  <i data-lucide="heart" class="h-4 w-4 text-muted"></i>
+                  Món yêu thích
+                </a>
+              </div>
 
-                <button type="button" id="header-logout-btn" class="flex w-full items-center gap-3 px-5 py-3 text-sm text-primary-600 hover:bg-primary-50 transition-colors font-semibold">
-                  <i data-lucide="log-out" class="w-4 h-4"></i>
+              <div class="my-1 border-t border-border"></div>
+
+              <div class="px-1">
+                <button
+                  type="button"
+                  id="header-logout-btn"
+                  role="menuitem"
+                  class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm text-foreground hover:bg-danger-bg hover:text-danger transition-colors cursor-pointer outline-none"
+                >
+                  <i data-lucide="log-out" class="h-4 w-4"></i>
                   Đăng xuất
                 </button>
               </div>
@@ -406,19 +433,24 @@ const Auth = {
         const logoutBtn = container.querySelector("#header-logout-btn");
 
         if (toggleBtn && dropdown) {
+          const setOpen = (next) => {
+            dropdown.classList.toggle("is-open", next);
+            toggleBtn.setAttribute("aria-expanded", String(next));
+          };
+
           toggleBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const isHidden = dropdown.classList.contains("invisible");
-            dropdown.classList.toggle("invisible", !isHidden);
-            dropdown.classList.toggle("opacity-0", !isHidden);
-            dropdown.classList.toggle("translate-y-2", !isHidden);
-            toggleBtn.setAttribute("aria-expanded", String(isHidden));
+            setOpen(!dropdown.classList.contains("is-open"));
           });
 
           document.addEventListener("click", (e) => {
-            if (!container.contains(e.target)) {
-              dropdown.classList.add("invisible", "opacity-0", "translate-y-2");
-              toggleBtn.setAttribute("aria-expanded", "false");
+            if (!container.contains(e.target)) setOpen(false);
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && dropdown.classList.contains("is-open")) {
+              setOpen(false);
+              toggleBtn.focus();
             }
           });
         }
@@ -428,9 +460,13 @@ const Auth = {
         }
       } else {
         container.innerHTML = `
-          <a href="login.html" class="relative p-2 rounded-[2px] border border-transparent hover:border-ink/20 hover:bg-paper-alt transition-colors group inline-flex items-center justify-center" title="Đăng nhập" aria-label="Đăng nhập">
-            <i data-lucide="user" class="h-5 w-5 text-ink group-hover:text-primary-600 transition-colors"></i>
-            <span class="sr-only">Đăng nhập</span>
+          <a
+            href="login.html"
+            aria-label="Đăng nhập"
+            class="inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-foreground/75 hover:bg-foreground/5 hover:text-foreground transition-colors outline-none"
+          >
+            <i data-lucide="user" class="h-4 w-4 sm:hidden shrink-0"></i>
+            <span class="hidden sm:inline whitespace-nowrap">Đăng nhập</span>
           </a>
         `;
       }
@@ -447,7 +483,7 @@ const Auth = {
 
         mobileLoginLink.href = "profile.html";
         mobileLoginLink.innerHTML = `
-          <img src="${avatarSrc}" alt="${safeName}" class="w-5 h-5 rounded-[2px] border border-[#181412]/15 object-cover">
+          <img src="${avatarSrc}" alt="" class="size-6 rounded-full ring-1 ring-border-strong object-cover">
           <span class="truncate">${safeName}</span>
         `;
 
@@ -455,9 +491,9 @@ const Auth = {
         logoutLink.id = "mobile-logout-link";
         logoutLink.type = "button";
         logoutLink.className =
-          "w-full text-left p-3 rounded-[2px] text-primary-600 font-medium hover:bg-primary-50 transition-colors flex items-center gap-3";
+          "flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground hover:bg-danger-bg hover:text-danger transition-colors cursor-pointer outline-none";
         logoutLink.innerHTML = `
-          <i data-lucide="log-out" class="h-5 w-5"></i>
+          <i data-lucide="log-out" class="h-4 w-4"></i>
           Đăng xuất
         `;
         logoutLink.addEventListener("click", () => Auth.logout());
@@ -465,8 +501,8 @@ const Auth = {
       } else {
         mobileLoginLink.href = "login.html";
         mobileLoginLink.innerHTML = `
-          <i data-lucide="user" class="h-5 w-5 text-primary-600"></i>
-          Đăng nhập
+          <i data-lucide="user" class="h-4 w-4 text-muted"></i>
+          <span>Đăng nhập</span>
         `;
       }
     }

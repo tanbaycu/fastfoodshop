@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#C8232C">
   <title>Đăng nhập - Món Ngon Express</title>
-  <meta name="description" content="Đăng nhập tài khoản Món Ngon Express để đặt món nhanh, theo dõi đơn hàng và nhận nhiều ưu đãi hấp dẫn.">
+  <meta name="description" content="Đăng nhập tài khoản Món Ngon Express để đặt món nhanh, theo dõi đơn hàng và nhận ưu đãi thành viên.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Đăng nhập - Món Ngon Express">
   <meta property="og:description" content="Đăng nhập tài khoản Món Ngon Express để đặt món nhanh và quản lý đơn hàng của bạn.">
@@ -15,179 +15,190 @@
 
   <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind-config.js"></script>
-  <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <script src="mne-icons.js" defer></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="mne-editorial.css">
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function(){});
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   </script>
 </head>
-<body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex flex-col justify-between p-4 py-8 sm:p-8 overflow-x-hidden overflow-y-auto">
+<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:px-6">
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <!-- Asymmetric Editorial Split Gate (42/58 Cols Desktop, Scrollable Stacked Mobile) -->
-  <main id="main-content" class="w-full max-w-5xl mx-auto my-auto border border-ink bg-paper-card shadow-ink-offset grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-    <!-- Left 5 Cols: Dark Ink Photographic Folio -->
-    <div class="lg:col-span-5 bg-ink text-paper p-7 sm:p-9 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-ink">
-      <div class="space-y-6">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <span class="w-9 h-9 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
-            <i data-lucide="utensils" class="h-4 w-4"></i>
-          </span>
-          <span class="font-display font-bold text-xl text-paper">Món <span class="italic text-primary-400">Ngon</span> Express</span>
-        </a>
-
-        <div class="border border-paper/25 p-1.5 bg-paper/5">
-          <img src="images/banners/hero-banner.jpg" alt="Ẩm thực Món Ngon Express" class="w-full h-40 lg:h-52 object-cover">
-        </div>
-
-        <blockquote class="font-display italic text-lg sm:text-xl text-paper/90 leading-snug">
-          “Đăng nhập để lưu khẩu vị riêng, áp mã ưu đãi thành viên và đặt lại món quen chỉ với một chạm.”
-        </blockquote>
+  <main id="main-content" class="w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
+    <aside class="au-art hidden lg:flex" aria-hidden="true">
+      <img src="images/external/com-suon.jpg" alt="Cơm tấm sườn nướng Món Ngon Express" class="au-art-img">
+      <div class="au-art-body">
+        <span class="au-art-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 4.4 1 7.1 8 8-7 .9-7.7 3.6-8 8-.3-4.4-1-7.1-8-8 7-.9 7.7-3.6 8-8Z"/></svg></span>
+        <p class="ed-serif au-art-quote">Bữa trưa của bạn <span class="ed-italic">đang chờ</span> sẵn trong bếp.</p>
+        <p class="au-art-sub">Đăng nhập để đặt lại món quen chỉ một chạm.</p>
       </div>
-
-      <div class="pt-6 mt-6 border-t border-paper/15 font-mono text-[11px] text-paper/65 flex items-center justify-between">
-        <span>MÓN NGON PRESS</span>
-        <span>HỖ TRỢ 1900 123 456</span>
-      </div>
+    </aside>
+    <div class="w-full max-w-md mx-auto self-center">
+    <div class="mb-6 flex items-center justify-between">
+      <a href="index.html" class="inline-flex min-h-9 items-center gap-2 text-sm text-muted hover:text-foreground transition-colors">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        <span>Về trang chủ</span>
+      </a>
     </div>
 
-    <!-- Right 7 Cols: Sharp Rice-Paper Login Form -->
-    <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 bg-paper-card flex flex-col justify-center">
-      <div class="mb-7 pb-5 border-b border-ink/15">
-        <p class="editorial-kicker text-primary-600 mb-1.5">Thành viên · Đăng nhập</p>
-        <h1 class="font-display font-bold text-3xl text-ink mb-1">Chào mừng trở lại!</h1>
-        <p class="text-sm text-ink-muted">Nhập email và mật khẩu để tiếp tục đặt món.</p>
+    <div class="rounded-[28px] bg-surface p-6 sm:p-10 border border-border-strong">
+      <div class="mb-6">
+        <a href="index.html" class="inline-flex items-center gap-2.5 mb-5">
+          <span class="inline-flex size-9 items-center justify-center rounded-full bg-foreground text-background">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+          </span>
+          <span class="text-base font-semibold text-foreground">Món Ngon Express</span>
+        </a>
+        <h1 class="ed-serif text-4xl leading-tight">Chào bạn <span class="ed-italic">quay lại</span></h1>
+        <p class="mt-1 text-sm text-muted text-pretty">Nhập email và mật khẩu để tiếp tục đặt món.</p>
       </div>
 
-      <form id="login-form" class="space-y-5">
-        <div id="error-message" class="hidden bg-primary-50 border border-primary-600/30 text-primary-700 text-xs font-medium p-3 rounded-[2px] flex items-center gap-2" role="alert">
-          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+      <form id="login-form" class="space-y-4" novalidate>
+        <div id="error-message" class="hidden rounded-xl bg-error-bg px-3.5 py-3 text-sm text-error-text flex items-start gap-2.5" role="alert">
+          <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 mt-0.5"></i>
           <span></span>
         </div>
 
-        <div id="info-message" class="hidden bg-secondary-50 border border-secondary-600/30 text-secondary-900 text-xs p-3 rounded-[2px] flex items-start gap-2" role="status">
-          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-secondary-700"></i>
+        <div id="info-message" class="hidden rounded-xl bg-neutral-bg px-3.5 py-3 text-sm text-foreground flex items-start gap-2.5" role="status">
+          <i data-lucide="info" class="h-4 w-4 shrink-0 mt-0.5 text-muted"></i>
           <span></span>
         </div>
 
-        <div>
-          <label for="email" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Email</label>
+        <div class="space-y-1.5">
+          <label for="email" class="block text-sm font-medium text-foreground">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required
+            class="ui-input w-full !h-12"
+            placeholder="tenban@example.com">
+        </div>
+
+        <div class="relative space-y-1.5">
+          <label for="password" class="block text-sm font-medium text-foreground">Mật khẩu</label>
           <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="mail" class="h-4 w-4 text-ink-subtle"></i>
-            </div>
-            <input type="email" id="email" name="email" autocomplete="email" required
-              class="block w-full pl-10 pr-3.5 py-3 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-              placeholder="nhaptenban@example.com">
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="password" class="block editorial-kicker text-[10px] text-ink-muted">Mật khẩu</label>
-            <button type="button" id="forgot-password-btn" class="font-mono text-[11px] font-medium text-primary-600 hover:underline">
-              Quên mật khẩu?
+            <input type="password" id="password" name="password" autocomplete="current-password" required
+              class="ui-input w-full !h-12 pr-12"
+              placeholder="Nhập mật khẩu">
+            <button type="button" id="toggle-password-btn"
+              class="absolute right-1 top-1/2 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-lg text-muted hover:text-foreground transition-colors"
+              aria-label="Hiện mật khẩu" aria-pressed="false">
+              <i data-lucide="eye" class="h-4 w-4"></i>
             </button>
           </div>
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="lock" class="h-4 w-4 text-ink-subtle"></i>
-            </div>
-            <input type="password" id="password" name="password" autocomplete="current-password" required
-              class="block w-full pl-10 pr-3.5 py-3 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-              placeholder="••••••••">
-          </div>
+          <button type="button" id="forgot-password-btn"
+            class="absolute right-0 -top-1.5 !mt-0 inline-flex min-h-8 items-center text-sm text-muted hover:text-foreground transition-colors">
+            Quên mật khẩu?
+          </button>
         </div>
 
-        <button type="submit" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold">
+        <button type="submit" class="ui-btn ui-btn-primary w-full !h-11 mt-2">
           Đăng nhập
         </button>
       </form>
 
-      <div class="mt-7 pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p class="text-ink-muted">
-          Chưa có tài khoản?
-          <a href="register.html" class="editorial-link font-semibold text-primary-600 ml-1">Đăng ký ngay</a>
-        </p>
-        <a href="index.html" class="editorial-link font-mono text-xs uppercase text-ink-muted hover:text-ink">← Trang chủ</a>
+      <div class="my-6 flex items-center gap-3">
+        <div class="h-px flex-1 bg-border-strong"></div>
+        <span class="text-xs text-muted">hoặc</span>
+        <div class="h-px flex-1 bg-border-strong"></div>
       </div>
+
+      <button type="button" id="google-login-btn" class="ui-btn ui-btn-outline w-full !h-11">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Tiếp tục với Google</span>
+      </button>
+
+      <p class="mt-6 text-center text-sm text-muted">
+        Chưa có tài khoản?
+        <a href="register.html" class="inline-flex min-h-8 items-center font-medium text-primary hover:underline ml-1">Đăng ký ngay</a>
+      </p>
+    </div>
     </div>
   </main>
 
-  <footer class="mt-6 text-center font-mono text-xs text-ink-muted">
-    © 2026 Món Ngon Express by <span class="font-semibold text-ink">MNE Teams</span>.
-  </footer>
-
   <script src="auth.js"></script>
-  <script src="mne-fx.js"></script>
+  <script src="app.js"></script>
   <script>
-    if (window.lucide) lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
 
-    if (Auth.isLoggedIn()) {
-      window.location.href = 'index.html';
-    }
-
-    document.getElementById('forgot-password-btn').addEventListener('click', function () {
-      const infoDiv = document.getElementById('info-message');
-      const errorDiv = document.getElementById('error-message');
-      errorDiv.classList.add('hidden');
-      infoDiv.querySelector('span').textContent =
-        'Dữ liệu tài khoản demo được lưu trên trình duyệt của bạn. Nếu quên mật khẩu, bạn có thể đăng ký tài khoản mới hoặc liên hệ hotline 1900 123 456.';
-      infoDiv.classList.remove('hidden');
-    });
-
-    document.getElementById('login-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      const errorDiv = document.getElementById('error-message');
-      const infoDiv = document.getElementById('info-message');
-      infoDiv.classList.add('hidden');
-
-      const result = Auth.login(email, password);
-      if (result.success) {
+      if (window.Auth && Auth.isLoggedIn()) {
         window.location.href = 'index.html';
-      } else {
-        errorDiv.querySelector('span').textContent = result.message;
-        errorDiv.classList.remove('hidden');
+        return;
       }
-    });
-  </script>
 
-  <!-- MNE Header Scroll State -->
-  <script>
-    (function () {
-      var h = document.querySelector('header');
-      if (h) {
-        var fn = function () { h.classList.toggle('is-scrolled', window.scrollY > 12); };
-        window.addEventListener('scroll', fn, { passive: true });
-        fn();
-      }
-      document.querySelectorAll('[data-reveal-group]').forEach(function (g) {
-        if (!('IntersectionObserver' in window)) return;
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-revealed'); } });
-        }, { threshold: 0.1 }).observe(g);
-      });
-      document.querySelectorAll('.category-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.category-btn').forEach(function (b) { b.setAttribute('data-active', 'false'); });
-          btn.setAttribute('data-active', 'true');
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+          toggleBtn.innerHTML = isHidden
+            ? '<i data-lucide="eye-off" class="h-4 w-4"></i>'
+            : '<i data-lucide="eye" class="h-4 w-4"></i>';
+          if (window.lucide) lucide.createIcons({ nodes: [toggleBtn] });
         });
+      }
+
+      document.getElementById('forgot-password-btn').addEventListener('click', function () {
+        const infoDiv = document.getElementById('info-message');
+        const errorDiv = document.getElementById('error-message');
+        errorDiv.classList.add('hidden');
+        infoDiv.querySelector('span').textContent =
+          'Tài khoản demo được lưu trên trình duyệt của bạn. Bạn có thể tạo tài khoản mới hoặc gọi hotline 1900 123 456 để được hỗ trợ.';
+        infoDiv.classList.remove('hidden');
       });
-    })();
+
+      const googleBtn = document.getElementById('google-login-btn');
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function () {
+          if (typeof window.showToast === 'function') {
+            window.showToast('Chưa nối OAuth Google', 'Cần cấu hình máy chủ OAuth để dùng nút này.', 'info', 'info');
+          }
+        });
+      }
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('error-message');
+        const infoDiv = document.getElementById('info-message');
+        infoDiv.classList.add('hidden');
+        errorDiv.classList.add('hidden');
+
+        if (!email || !password) {
+          errorDiv.querySelector('span').textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.';
+          errorDiv.classList.remove('hidden');
+          return;
+        }
+
+        const result = Auth.login(email, password);
+        if (result.success) {
+          window.location.href = 'index.html';
+        } else {
+          errorDiv.querySelector('span').textContent = result.message;
+          errorDiv.classList.remove('hidden');
+        }
+      });
+    });
   </script>
 </body>
 </html>

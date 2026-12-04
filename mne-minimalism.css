@@ -1,851 +1,195 @@
 /* ==========================================================================
-   MNE Peak Minimalism Layer — Editorial Magazine Refinements
-   Philosophy: Every pixel has purpose. Restraint is luxury.
+   MNE Clean Flat Extensions — Helpers aligned with ui-ux skill
+   Zero conflicts with styles.css (no card shadows, no tilt, no serif, no blur)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. REFINED TYPE SCALE — Tighter hero on mobile, editorial serif rhythm
-   -------------------------------------------------------------------------- */
-
-:root {
-  /* Tighter hero on very small screens to prevent overflow */
-  --text-hero: clamp(2.1rem, 7.5vw + 0.5rem, 5.5rem);
-  --text-h1: clamp(1.75rem, 4.5vw + 0.4rem, 3.85rem);
-  --text-h2: clamp(1.35rem, 2.8vw + 0.3rem, 2.75rem);
-  --text-h3: clamp(1.1rem, 1.6vw + 0.2rem, 1.55rem);
-
-  /* 8-pt grid spacing tokens */
-  --space-xs:   4px;
-  --space-sm:   8px;
-  --space-md:  16px;
-  --space-lg:  24px;
-  --space-xl:  32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --space-4xl: 80px;
-  --space-5xl: 96px;
-
-  /* Editorial transition preset */
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Unified card strategy: border-only (no combined border+shadow on small cards) */
-  --card-border: 1px solid rgba(24, 20, 18, 0.14);
-  --card-shadow-hover: 0 8px 32px rgba(24, 20, 18, 0.09), 0 2px 8px rgba(24, 20, 18, 0.05);
-}
-
-/* --------------------------------------------------------------------------
-   2. TYPOGRAPHY — Enhanced editorial hierarchy & readability
-   -------------------------------------------------------------------------- */
-
-/* Refined hero on mobile to prevent text overflow & maintain readability */
-@media (max-width: 480px) {
-  .type-hero {
-    font-size: clamp(1.9rem, 10vw, 2.6rem);
-    line-height: 1.0;
-    letter-spacing: -0.025em;
-  }
-
-  .type-h1 {
-    font-size: clamp(1.5rem, 6vw, 1.9rem);
-    line-height: 1.1;
-  }
-}
-
-/* Editorial body prose: optimal line length + relaxed line height */
-.mne-prose {
-  font-size: 1rem;
-  line-height: 1.65;
-  letter-spacing: 0.01em;
-  max-width: 68ch;
-  color: var(--ink-muted);
-}
-
-/* Chapter number / issue number — oversized tabular editorial detail */
-.mne-chapter-num {
-  font-family: "JetBrains Mono", monospace;
-  font-size: clamp(5rem, 15vw, 10rem);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: rgba(24, 20, 18, 0.07);
-  user-select: none;
-  pointer-events: none;
-}
-
-html[data-theme="dark"] .mne-chapter-num {
-  color: rgba(244, 238, 229, 0.06);
-}
-
-/* Editorial section heading with side rule */
-.mne-section-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.mne-section-heading::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(24, 20, 18, 0.14);
-}
-
-html[data-theme="dark"] .mne-section-heading::after {
-  background: rgba(244, 238, 229, 0.12);
-}
-
-/* Tight editorial kicker + headline combo */
-.mne-eyebrow-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mne-eyebrow-group .editorial-kicker {
-  color: var(--crimson);
-}
-
-/* --------------------------------------------------------------------------
-   3. CARD SYSTEM — Unified strategy: no combined border+heavy shadow
-   -------------------------------------------------------------------------- */
-
-/* Clean minimal product card — border only, elevation on hover only */
-.mne-card-minimal {
-  background: rgb(var(--rgb-paper-card));
-  border: var(--card-border);
-  position: relative;
-  transition:
-    border-color 0.2s var(--ease-editorial),
-    box-shadow 0.26s var(--ease-editorial),
-    transform 0.22s var(--ease-editorial);
-}
-
-.mne-card-minimal:hover {
-  border-color: rgba(24, 20, 18, 0.32);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
-}
-
-html[data-theme="dark"] .mne-card-minimal {
-  background: rgb(var(--rgb-paper-card));
-  border-color: rgba(244, 238, 229, 0.1);
-}
-
-html[data-theme="dark"] .mne-card-minimal:hover {
-  border-color: rgba(244, 238, 229, 0.24);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-/* Featured editorial card — full-bleed image, no border on the frame */
-.mne-card-editorial {
-  overflow: hidden;
-  position: relative;
-  background: var(--ink);
-}
-
-.mne-card-editorial .mne-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s var(--ease-editorial), opacity 0.4s ease;
-  transform-origin: center;
-}
-
-.mne-card-editorial:hover .mne-card-img {
-  transform: scale(1.03);
-}
-
-/* --------------------------------------------------------------------------
-   4. BADGE DISCIPLINE — Single badge per card, reduced diversity
-   -------------------------------------------------------------------------- */
-
-/* Universal badge: minimal, single-weight */
-.mne-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 2px;
-  line-height: 1.4;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Badge variants — only 3 allowed */
-.mne-badge-hot {
-  background: #c8232c;
-  color: #fffdfa;
-}
-
-.mne-badge-new {
-  background: var(--ink);
-  color: var(--ochre);
-  border: 1px solid rgba(183, 121, 31, 0.5);
-}
-
-.mne-badge-seasonal {
-  background: rgba(30, 77, 59, 0.12);
-  color: #1e4d3b;
-  border: 1px solid rgba(30, 77, 59, 0.3);
-}
-
-html[data-theme="dark"] .mne-badge-new {
-  background: rgba(244, 238, 229, 0.1);
-  color: #eabd59;
-  border-color: rgba(234, 189, 89, 0.4);
-}
-
-html[data-theme="dark"] .mne-badge-seasonal {
-  background: rgba(30, 77, 59, 0.3);
-  color: #74b299;
-  border-color: rgba(76, 166, 124, 0.4);
-}
-
-/* --------------------------------------------------------------------------
-   5. CATEGORY SIDEBAR — Simplified active state: bg only, no compound border
-   -------------------------------------------------------------------------- */
-
-/* Category button — cleaner active state */
+/* Active category item inside catalog sidebar or filter sheet */
 .category-btn {
-  position: relative;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(var(--rgb-foreground) / 0.75);
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.category-btn::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: #c8232c;
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform 0.2s var(--ease-editorial);
+.category-btn:hover {
+  background-color: var(--button-hover);
+  color: var(--foreground);
 }
 
-.category-btn[data-active="true"]::before,
-.category-btn.bg-ink::before {
-  transform: scaleY(1);
+.category-btn[data-active="true"],
+.category-btn.is-active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 500;
 }
 
-/* Remove compound border+bg when active, use clean accent strip instead */
-.category-btn.bg-ink {
-  background-color: rgba(24, 20, 18, 0.06) !important;
-  color: #c8232c !important;
-  border-color: transparent !important;
-  font-weight: 700;
-}
-
-html[data-theme="dark"] .category-btn.bg-ink {
-  background-color: rgba(200, 35, 44, 0.12) !important;
-  color: #e3747a !important;
-}
-
-/* --------------------------------------------------------------------------
-   6. FILTER PILL CHIPS — Crisp, minimal pill style for mobile filter bar
-   -------------------------------------------------------------------------- */
-
-.mne-filter-chip {
+/* Segmented tab rail (small-controls.md) */
+.ui-segmented {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(24, 20, 18, 0.18);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  background: transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
-  min-height: 32px;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--tab-rail);
 }
 
-.mne-filter-chip:hover,
-.mne-filter-chip.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-html[data-theme="dark"] .mne-filter-chip {
-  border-color: rgba(244, 238, 229, 0.2);
-  color: var(--ink-muted);
-}
-
-html[data-theme="dark"] .mne-filter-chip:hover,
-html[data-theme="dark"] .mne-filter-chip.is-active {
-  background: rgba(244, 238, 229, 0.1);
-  border-color: rgba(244, 238, 229, 0.4);
-  color: var(--ink);
-}
-
-/* --------------------------------------------------------------------------
-   7. EDITORIAL SECTION DIVIDERS — Newspaper horizontal rule system
-   -------------------------------------------------------------------------- */
-
-/* Triple rule (broadsheet section break) */
-.mne-rule-broadsheet {
-  border: none;
-  display: grid;
-  gap: 3px;
-  margin-block: var(--space-2xl);
-}
-
-.mne-rule-broadsheet::before,
-.mne-rule-broadsheet::after {
-  content: "";
-  display: block;
-  height: 1px;
-  background: rgba(24, 20, 18, 0.12);
-}
-
-.mne-rule-broadsheet::before {
-  height: 3px;
-}
-
-html[data-theme="dark"] .mne-rule-broadsheet::before,
-html[data-theme="dark"] .mne-rule-broadsheet::after {
-  background: rgba(244, 238, 229, 0.1);
-}
-
-/* Classic editorial hairline with label */
-.mne-rule-labeled {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink-subtle);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.mne-rule-labeled::before,
-.mne-rule-labeled::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(24, 20, 18, 0.12);
-}
-
-html[data-theme="dark"] .mne-rule-labeled::before,
-html[data-theme="dark"] .mne-rule-labeled::after {
-  background: rgba(244, 238, 229, 0.1);
-}
-
-/* --------------------------------------------------------------------------
-   8. WHITESPACE & BREATHING ROOM — 8pt grid vertical rhythm enforcement
-   -------------------------------------------------------------------------- */
-
-/* Section breathing: editorial padding scale */
-.mne-section-tight   { padding-block: var(--space-2xl); }  /* 48px */
-.mne-section-normal  { padding-block: var(--space-3xl); }  /* 64px */
-.mne-section-spacious{ padding-block: var(--space-4xl); }  /* 80px */
-.mne-section-hero    { padding-block: var(--space-5xl); }  /* 96px */
-
-@media (min-width: 1024px) {
-  .mne-section-tight   { padding-block: var(--space-3xl); }
-  .mne-section-normal  { padding-block: var(--space-4xl); }
-  .mne-section-spacious{ padding-block: var(--space-5xl); }
-  .mne-section-hero    { padding-block: calc(var(--space-5xl) + 24px); }
-}
-
-/* --------------------------------------------------------------------------
-   9. ENHANCED SCROLL EXPERIENCE — Refined scrollbar + scroll snap helpers
-   -------------------------------------------------------------------------- */
-
-/* Thinner, more editorial scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(200, 35, 44, 0.65);
-  border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #c8232c;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* --------------------------------------------------------------------------
-   10. ENHANCED FOCUS & INTERACTIVE STATES — Premium feel
-   -------------------------------------------------------------------------- */
-
-/* Refined focus ring: editorial ink dot underline instead of generic outline */
-.editorial-btn-primary:focus-visible,
-.editorial-btn-ink:focus-visible,
-.editorial-btn-outline:focus-visible {
-  outline: 2px solid #c8232c;
-  outline-offset: 3px;
-}
-
-/* Input focus: single clean bottom border treatment */
-.mne-input-editorial {
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  border-bottom: 2px solid rgba(24, 20, 18, 0.2);
-  border-radius: 0;
-  background: transparent;
-  padding: 10px 0;
-  font-size: 0.95rem;
-  transition: border-color 0.2s ease;
-}
-
-.mne-input-editorial:focus {
-  outline: none;
-  border-bottom-color: #c8232c;
-}
-
-/* --------------------------------------------------------------------------
-   11. IMAGE TREATMENT — Premium photography presentation
-   -------------------------------------------------------------------------- */
-
-/* Subtle warm vignette on editorial imagery */
-.mne-img-editorial {
-  position: relative;
-  overflow: hidden;
-}
-
-.mne-img-editorial::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(24, 20, 18, 0.18) 100%);
-  pointer-events: none;
-}
-
-/* Zoom-on-hover for product images */
-.mne-img-zoom {
-  overflow: hidden;
-}
-
-.mne-img-zoom img {
-  transition: transform 0.65s var(--ease-editorial);
-  transform-origin: center;
-}
-
-.mne-img-zoom:hover img {
-  transform: scale(1.04);
-}
-
-/* --------------------------------------------------------------------------
-   12. NAVIGATION REFINEMENTS — Cleaner active state treatment
-   -------------------------------------------------------------------------- */
-
-/* Active nav link: subtle bottom stroke instead of full border-b */
-header nav a.text-primary-600 {
-  position: relative;
-}
-
-header nav a.text-primary-600::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #c8232c;
-  border-radius: 0;
-}
-
-/* Remove the inline border-b on active nav (use ::after instead) */
-header nav a.border-b.border-primary-600 {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-/* Smoother header transition on scroll */
-header {
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-/* Elevated header state on scroll */
-header.is-scrolled {
-  box-shadow: 0 1px 0 rgba(24, 20, 18, 0.08), 0 4px 16px rgba(24, 20, 18, 0.06);
-}
-
-html[data-theme="dark"] header.is-scrolled {
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-/* --------------------------------------------------------------------------
-   13. FOOTER REFINEMENTS — Tighter, cleaner grid
-   -------------------------------------------------------------------------- */
-
-/* Footer link hover: editorial underline reveal */
-footer a {
-  position: relative;
-  transition: color 0.2s ease;
-}
-
-footer a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.26s var(--ease-editorial);
-}
-
-footer a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Footer social icons — compact grid */
-.mne-footer-social {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.mne-footer-social a {
+.ui-segmented-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(244, 238, 229, 0.18);
-  color: rgba(244, 238, 229, 0.65);
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background 0.2s ease;
+  gap: 0.5rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.mne-footer-social a::after {
-  display: none; /* override footer link underline for icon-only links */
+.ui-segmented-btn:hover {
+  color: var(--foreground);
 }
 
-.mne-footer-social a:hover {
-  border-color: #c8232c;
-  color: #fffdfa;
-  background: rgba(200, 35, 44, 0.15);
+.ui-segmented-btn[aria-selected="true"],
+.ui-segmented-btn.is-active {
+  background-color: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* --------------------------------------------------------------------------
-   14. MOBILE REFINEMENTS — Tighter spacing on xs screens
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 374px) {
-  /* Extra small phones: compress dateline */
-  body > div.bg-ink.font-mono {
-    display: none;
-  }
-
-  /* Compress header logo on xs */
-  header a[href="index.html"] > div.w-10 {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  header a[href="index.html"] .font-display {
-    font-size: 1.1rem;
-  }
-}
-
-/* Mobile bottom nav: refined dock appearance */
-#mne-mobile-bottom-nav a,
-#mne-mobile-bottom-nav button {
-  position: relative;
-  transition: color 0.18s ease;
-}
-
-#mne-mobile-bottom-nav a.text-primary-600::before,
-#mne-mobile-bottom-nav button.text-primary-600::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 20px;
-  height: 2px;
-  background: #c8232c;
-  border-radius: 0 0 2px 2px;
-}
-
-/* --------------------------------------------------------------------------
-   15. PRICING DISPLAY — Anchoring & visual hierarchy
-   -------------------------------------------------------------------------- */
-
-.mne-price-display {
+/* Underline tabs (small-controls.md: 2px active bar, no focus ring) */
+.ui-tabs-bar {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-strong);
+  overflow-x: auto;
 }
 
-.mne-price-current {
-  font-family: "Playfair Display", serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #c8232c;
-  letter-spacing: -0.02em;
-}
-
-.mne-price-original {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--ink-subtle);
-  text-decoration: line-through;
-  text-decoration-color: rgba(24, 20, 18, 0.4);
-}
-
-.mne-price-saving {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #1e4d3b;
-  background: rgba(30, 77, 59, 0.1);
-  padding: 2px 6px;
-  border-radius: 2px;
-}
-
-html[data-theme="dark"] .mne-price-current {
-  color: #e3747a;
-}
-
-html[data-theme="dark"] .mne-price-saving {
-  color: #74b299;
-  background: rgba(30, 77, 59, 0.3);
-}
-
-/* --------------------------------------------------------------------------
-   16. AMBIENT CURSOR — Minimal reading progress indicator
-   -------------------------------------------------------------------------- */
-
-/* Reading time estimate display (editorial magazine convention) */
-.mne-reading-info {
+.ui-tab-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-subtle);
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease;
 }
 
-.mne-reading-info::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  background: currentColor;
-  border-radius: 50%;
-  opacity: 0.6;
+.ui-tab-btn:hover {
+  color: var(--foreground);
 }
 
-/* --------------------------------------------------------------------------
-   17. TOAST & NOTIFICATION — Minimal anchored to corner
-   -------------------------------------------------------------------------- */
-
-#toast {
-  border-radius: 2px !important;
-  font-size: 0.8rem !important;
-  padding: 10px 16px !important;
-  gap: 8px !important;
-  letter-spacing: 0.01em !important;
-  box-shadow: 4px 4px 0 0 rgba(24, 20, 18, 0.08) !important;
+.ui-tab-btn[aria-selected="true"],
+.ui-tab-btn.is-active {
+  color: var(--foreground);
 }
 
-/* --------------------------------------------------------------------------
-   18. QUICK-VIEW & MODALS — Subtle backdrop refinement
-   -------------------------------------------------------------------------- */
-
-#mne-search-modal .mne-modal-panel,
-#mne-quickview-modal .mne-modal-panel,
-#mne-voucher-modal .mne-modal-panel {
-  /* Warm tint over default white */
-  background-color: rgb(var(--rgb-paper-card)) !important;
-}
-
-/* --------------------------------------------------------------------------
-   19. HOVER MICRO-INTERACTIONS — Page-wide cursor area upgrade
-   -------------------------------------------------------------------------- */
-
-/* Invisible touch-friendly hit areas expansion for small interactive items */
-.mne-hit-area {
-  position: relative;
-}
-
-.mne-hit-area::before {
+.ui-tab-btn[aria-selected="true"]::after,
+.ui-tab-btn.is-active::after {
   content: "";
   position: absolute;
-  inset: -8px;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--primary);
 }
 
-/* --------------------------------------------------------------------------
-   20. SKELETON LOADING — Warm-tinted shimmer (matches brand palette)
-   -------------------------------------------------------------------------- */
-
-@keyframes mneSkeletonWarm {
-  0% {
-    background-position: -400px 0;
-  }
-  100% {
-    background-position: 400px 0;
-  }
+/* Tracking stage stepper states */
+#stage-stepper li[data-stage-state="active"] {
+  background-color: var(--primary-light);
+  border-color: var(--primary);
 }
 
-.mne-skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(var(--rgb-paper-alt), 1) 25%,
-    rgba(var(--rgb-paper-border), 0.6) 50%,
-    rgba(var(--rgb-paper-alt), 1) 75%
+#stage-stepper li[data-stage-state="done"] {
+  background-color: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success) 30%, transparent);
+}
+
+/* Ensure images inside cards stay crisp with zero jump */
+.mne-dish-thumb {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--item-hover);
+}
+
+.mne-dish-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Clean prose width guard (T11) */
+.mne-prose {
+  max-width: 55ch;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--muted);
+}
+
+/* Receipt barcode (thank-you.html) */
+.barcode {
+  background-image: linear-gradient(
+    to right,
+    var(--foreground) 0%,
+    var(--foreground) 5%,
+    transparent 5%,
+    transparent 10%,
+    var(--foreground) 10%,
+    var(--foreground) 20%,
+    transparent 20%,
+    transparent 22%,
+    var(--foreground) 22%,
+    var(--foreground) 30%,
+    transparent 30%,
+    transparent 32%,
+    var(--foreground) 32%,
+    var(--foreground) 40%,
+    transparent 40%,
+    transparent 45%,
+    var(--foreground) 45%,
+    var(--foreground) 50%,
+    transparent 50%,
+    transparent 55%,
+    var(--foreground) 55%,
+    var(--foreground) 65%,
+    transparent 65%,
+    transparent 68%,
+    var(--foreground) 68%,
+    var(--foreground) 80%,
+    transparent 80%,
+    transparent 85%,
+    var(--foreground) 85%,
+    var(--foreground) 90%,
+    transparent 90%,
+    transparent 95%,
+    var(--foreground) 95%,
+    var(--foreground) 100%
   );
-  background-size: 800px 100%;
-  animation: mneSkeletonWarm 1.8s ease-in-out infinite;
-  border-radius: 2px;
-}
-
-html[data-theme="dark"] .mne-skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(var(--rgb-paper-alt), 1) 25%,
-    rgba(var(--rgb-paper-border), 0.5) 50%,
-    rgba(var(--rgb-paper-alt), 1) 75%
-  );
-  background-size: 800px 100%;
-}
-
-/* --------------------------------------------------------------------------
-   21. GRID LAYOUT — Enhanced editorial asymmetric helpers
-   -------------------------------------------------------------------------- */
-
-/* Golden ratio content split for editorial layouts */
-.mne-grid-golden {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-xl);
-}
-
-@media (min-width: 1024px) {
-  .mne-grid-golden {
-    /* 62% / 38% golden ratio split */
-    grid-template-columns: 61.8fr 38.2fr;
-    gap: var(--space-2xl);
-  }
-
-  .mne-grid-golden.mne-grid-reverse {
-    grid-template-columns: 38.2fr 61.8fr;
-  }
-}
-
-/* Vertical masonry-feel stagger */
-.mne-stagger-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-xl);
-}
-
-@media (min-width: 768px) {
-  .mne-stagger-grid > *:nth-child(2n) {
-    margin-top: var(--space-xl);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   22. SCROLL-LINKED SECTION TRANSITION — Staggered reveal upgrade
-   -------------------------------------------------------------------------- */
-
-/* Stagger children automatically */
-html.editorial-js [data-reveal-group] > * {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 0.6s var(--ease-editorial),
-    transform 0.6s var(--ease-editorial);
-}
-
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 80ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 160ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 240ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 320ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 400ms; }
-html.editorial-js [data-reveal-group].is-revealed > *:nth-child(n+7) { opacity: 1; transform: none; transition-delay: 480ms; }
-
-/* Reduced motion: instant reveal */
-@media (prefers-reduced-motion: reduce) {
-  html.editorial-js [data-reveal-group] > * {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   23. PAGE TRANSITIONS — Subtle editorial cross-fade
-   -------------------------------------------------------------------------- */
-
-@keyframes mnePageIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-main {
-  animation: mnePageIn 0.4s var(--ease-editorial) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  main {
-    animation: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   24. PRINT OPTIMIZATION — Clean editorial tearsheet
-   -------------------------------------------------------------------------- */
-
-@media print {
-  .mne-filter-chip,
-  .mne-badge,
-  #mne-mobile-bottom-nav,
-  .mne-footer-social {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+  height: 32px;
+  width: 100%;
+  opacity: 0.65;
 }

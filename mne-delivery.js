@@ -289,8 +289,8 @@
         iconAnchor: [19, 34],
         html:
           '<div class="relative flex flex-col items-center">' +
-          '<div class="w-9 h-9 rounded-[2px] bg-[#1E4D3B] text-[#FAF6F0] border-2 border-[#FAF6F0] shadow-lg flex items-center justify-center font-mono text-[10px] font-bold tracking-wider">BẾP</div>' +
-          (safeLabel ? '<span class="mt-1 px-1.5 py-0.5 bg-[#181412] text-[#FAF6F0] text-[9px] font-mono uppercase tracking-wider rounded-[2px] whitespace-nowrap shadow">' + safeLabel + "</span>" : "") +
+          '<div class="w-9 h-9 rounded-lg bg-[#007a55] text-white border-2 border-white shadow-popover flex items-center justify-center text-xs font-semibold">Bếp</div>' +
+          (safeLabel ? '<span class="mt-1 px-2 py-0.5 bg-[#171a26] text-white text-xs font-medium rounded-full whitespace-nowrap shadow-popover">' + safeLabel + "</span>" : "") +
           "</div>"
       });
     }
@@ -302,8 +302,8 @@
         html:
           '<div class="relative flex items-center justify-center w-10 h-10">' +
           '<span class="mne-radar-ping"></span>' +
-          '<span class="relative z-10 w-7 h-7 rounded-full bg-[#C8232C] text-[#FAF6F0] border-2 border-[#FAF6F0] shadow-lg flex items-center justify-center font-mono text-[10px] font-bold">BẠN</span>' +
-          (safeLabel ? '<span class="absolute top-9 px-1.5 py-0.5 bg-[#C8232C] text-[#FAF6F0] text-[9px] font-mono uppercase tracking-wider rounded-[2px] whitespace-nowrap shadow">' + safeLabel + "</span>" : "") +
+          '<span class="relative z-10 w-8 h-8 rounded-full bg-[#c8232c] text-white border-2 border-white shadow-popover flex items-center justify-center text-xs font-semibold">Bạn</span>' +
+          (safeLabel ? '<span class="absolute top-10 px-2 py-0.5 bg-[#c8232c] text-white text-xs font-medium rounded-full whitespace-nowrap shadow-popover">' + safeLabel + "</span>" : "") +
           "</div>"
       });
     }
@@ -314,7 +314,7 @@
       iconAnchor: [22, 22],
       html:
         '<div class="relative flex items-center justify-center w-11 h-11">' +
-        '<span class="w-10 h-10 rounded-full bg-[#181412] text-[#FAF6F0] border-2 border-[#C8232C] shadow-xl flex items-center justify-center" title="Tài xế đang giao">' +
+        '<span class="w-10 h-10 rounded-full bg-[#171a26] text-white border-2 border-[#c8232c] shadow-popover flex items-center justify-center" title="Tài xế đang giao">' +
         '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>' +
         "</span>" +
         "</div>"

@@ -1,10 +1,19 @@
-// Shared Tailwind CSS Configuration — Editorial Culinary Magazine System
+// Shared Tailwind CSS Configuration — Món Ngon Express (Clean Flat UI-UX System)
 (function () {
   try {
-    if (localStorage.getItem("mne_theme") === "dark") {
+    var pref = localStorage.getItem("mne_theme") || "system";
+    var prefersDark =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = pref === "dark" || (pref !== "light" && prefersDark);
+    document.documentElement.classList.toggle("dark", isDark);
+    if (isDark) {
       document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
     }
-  } catch {}
+    document.documentElement.setAttribute("data-theme-pref", pref);
+  } catch (_) {}
 })();
 
 tailwind.config = {
@@ -12,125 +21,111 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', "Georgia", "serif"],
-        sans: ['"Be Vietnam Pro"', "sans-serif"],
-        mono: ['"JetBrains Mono"', "monospace"],
+        sans: ['"Inter"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        display: ['"Inter"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        paper: {
-          DEFAULT: "rgb(var(--rgb-paper) / <alpha-value>)",
-          alt: "rgb(var(--rgb-paper-alt) / <alpha-value>)",
-          card: "rgb(var(--rgb-paper-card) / <alpha-value>)",
-          border: "rgb(var(--rgb-paper-border) / <alpha-value>)",
-        },
-        ink: {
-          DEFAULT: "rgb(var(--rgb-ink) / <alpha-value>)",
-          soft: "rgb(var(--rgb-ink-soft) / <alpha-value>)",
-          muted: "rgb(var(--rgb-ink-muted) / <alpha-value>)",
-          subtle: "rgb(var(--rgb-ink-subtle) / <alpha-value>)",
-        },
+        /* Core UI-UX Skill Semantic Tokens */
+        background: "var(--background)",
+        "background-hover": "var(--background-hover)",
+        surface: "var(--surface)",
+        "surface-hover": "var(--surface-hover)",
+        "surface-overlay": "var(--surface-overlay)",
+        "item-hover": "var(--item-hover)",
+        foreground: "rgb(var(--rgb-foreground) / <alpha-value>)",
+        muted: "rgb(var(--rgb-muted) / <alpha-value>)",
+        border: "var(--border)",
+        "border-strong": "var(--border-strong)",
+        "tab-rail": "var(--tab-rail)",
+        "tab-selected": "var(--tab-selected)",
         primary: {
+          DEFAULT: "var(--primary)",
+          hover: "var(--primary-hover)",
+          foreground: "var(--primary-foreground)",
+          light: "var(--primary-light)",
           50: "#FBE9EA",
           100: "#F7D2D4",
           200: "#EEA4A8",
           300: "#E3747A",
-          400: "#D94B53",
+          400: "#EF5350",
           500: "#D13039",
-          600: "#C8232C",
-          700: "#A61B23",
+          600: "var(--primary)",
+          700: "var(--primary-hover)",
           800: "#85151C",
           900: "#631015",
           950: "#3D080B",
         },
         secondary: {
-          50: "#FDF6E7",
-          100: "#FAEBC8",
-          200: "#F4D58D",
-          300: "#EABD59",
-          400: "#DFAA3A",
-          500: "#C98F24",
-          600: "#B7791F",
-          700: "#925D18",
-          800: "#744A16",
-          900: "#5C3B14",
-          950: "#352009",
+          DEFAULT: "var(--secondary)",
+          hover: "var(--secondary-hover)",
+          50: "#FFFBEB",
+          100: "#FEF3C7",
+          200: "#FDE68A",
+          300: "#FCD34D",
+          400: "#FBBF24",
+          500: "#F59E0B",
+          600: "#D97706",
+          700: "#BB4D00",
+          800: "#92400E",
+          900: "#78350F",
+        },
+        "button-hover": "var(--button-hover)",
+        danger: "var(--danger)",
+        "danger-bg": "var(--danger-bg)",
+        "danger-bg-hover": "var(--danger-bg-hover)",
+        error: "var(--error)",
+        "error-bg": "var(--error-bg)",
+        "error-text": "var(--error-text)",
+        "error-strong": "var(--error-strong)",
+        success: "var(--success)",
+        "success-bg": "var(--success-bg)",
+        warning: "var(--warning)",
+        "warning-bg": "var(--warning-bg)",
+        neutral: "var(--neutral)",
+        "neutral-bg": "var(--neutral-bg)",
+
+        /* Compatibility aliases mapped cleanly to new design tokens */
+        paper: {
+          DEFAULT: "var(--background)",
+          alt: "var(--item-hover)",
+          card: "var(--surface)",
+          border: "var(--border-strong)",
+        },
+        ink: {
+          DEFAULT: "rgb(var(--rgb-foreground) / <alpha-value>)",
+          soft: "rgb(var(--rgb-foreground) / <alpha-value>)",
+          muted: "rgb(var(--rgb-muted) / <alpha-value>)",
+          subtle: "rgb(var(--rgb-muted) / <alpha-value>)",
         },
         accent: {
-          50: "#EAF3EF",
-          100: "#D1E6DD",
-          200: "#A5CEBD",
-          300: "#74B299",
-          400: "#499478",
-          500: "#317A5F",
-          600: "#26614B",
-          700: "#1E4D3B",
-          800: "#173C2E",
-          900: "#112E23",
-          950: "#091A14",
+          50: "var(--success-bg)",
+          100: "var(--success-bg)",
+          400: "var(--success)",
+          500: "var(--success)",
+          600: "var(--success)",
+          700: "var(--success)",
+          800: "var(--success)",
         },
       },
-      animation: {
-        "fade-in": "fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
-        "slide-up": "slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
-        "slide-down": "slideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-        "scale-in": "scaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-        "bounce-in": "bounceIn 0.5s ease-out",
-        "spin-slow": "spin 8s linear infinite",
-        float: "float 4s ease-in-out infinite",
-        "pulse-slow": "pulse 3s ease-in-out infinite",
-        wiggle: "wiggle 1s ease-in-out infinite",
-        "bounce-slow": "bounceSlow 2.6s ease-in-out infinite",
-        marquee: "marquee 34s linear infinite",
+      borderColor: {
+        focus: "var(--border-focus)",
       },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { transform: "translateY(24px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        slideDown: {
-          "0%": { transform: "translateY(-16px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        scaleIn: {
-          "0%": { transform: "scale(0.95)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
-        bounceIn: {
-          "0%": { transform: "scale(0.85)", opacity: "0" },
-          "70%": { transform: "scale(1.03)", opacity: "0.9" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
-        wiggle: {
-          "0%, 100%": { transform: "rotate(-3deg)" },
-          "50%": { transform: "rotate(3deg)" },
-        },
-        bounceSlow: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-6px)" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
+      ringColor: {
+        focus: "var(--ring-focus)",
       },
       boxShadow: {
-        editorial: "0 14px 36px -14px rgba(24, 20, 18, 0.14)",
-        "editorial-lg": "0 24px 56px -18px rgba(24, 20, 18, 0.22)",
-        "ink-offset": "6px 6px 0 0 #181412",
-        "ink-offset-sm": "4px 4px 0 0 #181412",
-        "crimson-offset": "6px 6px 0 0 #C8232C",
-        soft: "0 10px 28px -12px rgba(24, 20, 18, 0.12)",
-        hover: "0 18px 36px -14px rgba(24, 20, 18, 0.18)",
-        card: "0 10px 28px -12px rgba(24, 20, 18, 0.10)",
-        "card-hover": "0 20px 44px -14px rgba(24, 20, 18, 0.20)",
+        popover: "var(--shadow-popover)",
+        modal: "var(--shadow-modal)",
+      },
+      animation: {
+        "progress-slide": "progressSlide 1.2s ease-in-out infinite",
+      },
+      keyframes: {
+        progressSlide: {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(300%)" },
+        },
       },
     },
   },

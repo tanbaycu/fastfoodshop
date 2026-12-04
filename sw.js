@@ -1,9 +1,9 @@
 /**
- * sw.js — Món Ngon Express Service Worker
+ * sw.js - Món Ngon Express Service Worker
  * Stale-while-revalidate for static assets; network-first with offline fallback for navigation.
  */
 
-const CACHE_NAME = 'mne-v3';
+const CACHE_NAME = 'mne-v5';
 const STATIC_ASSETS = [
   '/index.html',
   '/menu.html',
@@ -30,6 +30,7 @@ const STATIC_ASSETS = [
   '/tailwind-config.js',
   '/styles.css',
   '/mne-minimalism.css',
+  '/mne-editorial.css',
   '/skeleton.css',
   '/manifest.json',
   '/menu-hero.png',

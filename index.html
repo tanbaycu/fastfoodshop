@@ -7,31 +7,25 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="Món Ngon Express - Đặt đồ ăn trực tuyến | MNE Teams">
-  <meta name="description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express - Tạp chí & bếp giao món Việt Nam đích thực thiết kế bởi tanbaycu.">
+  <meta name="description" content="Đặt đồ ăn Việt Nam nóng hổi, giao nhanh trong 30 phút tận nhà với Món Ngon Express từ MNE Teams.">
   <meta name="keywords" content="món ngon, đồ ăn ngon, đặt đồ ăn online, món ngon express, đồ ăn việt nam, cơm tấm, phở, bánh mì">
   <meta name="author" content="Món Ngon Express">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="revisit-after" content="7 days">
   <meta name="language" content="Vietnamese">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fastfoodshop.vercel.app/">
   <meta property="og:title" content="Món Ngon Express - Đặt đồ ăn trực tuyến">
-  <meta property="og:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express - Dịch vụ đặt đồ ăn trực tuyến chất lượng từ MNE Teams. Thưởng thức các món ăn Việt Nam đích thực.">
+  <meta property="og:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express từ MNE Teams.">
   <meta property="og:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Món Ngon Express by tanbaycu">
-  <meta property="og:site_name" content="Món Ngon Express by tanbaycu">
   <meta property="og:locale" content="vi_VN">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://fastfoodshop.vercel.app/">
   <meta name="twitter:title" content="Món Ngon Express - Đặt đồ ăn trực tuyến">
-  <meta name="twitter:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express - Dịch vụ đặt đồ ăn trực tuyến chất lượng từ MNE Teams. Thưởng thức các món ăn Việt Nam đích thực.">
+  <meta name="twitter:description" content="Đặt đồ ăn ngon, giao hàng nhanh chóng tận nhà với Món Ngon Express.">
   <meta name="twitter:image" content="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
   <!-- Canonical & Favicon -->
@@ -50,9 +44,9 @@
     "telephone": "+84 1900 123 456",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Ấp 9A, xã Mỹ Thành Nam",
-      "addressLocality": "Huyện Cai Lậy",
-      "addressRegion": "Tiền Giang",
+      "streetAddress": "123 Nguyễn Văn Linh, Quận 7",
+      "addressLocality": "TP. Hồ Chí Minh",
+      "addressRegion": "TP. Hồ Chí Minh",
       "postalCode": "700000",
       "addressCountry": "VN"
     },
@@ -71,766 +65,355 @@
     "priceRange": "$$",
     "paymentAccepted": "Cash, Credit Card, Mobile Payment",
     "founder": "tanbaycu",
-    "foundingDate": "2023",
-    "sameAs": [
-      "https://facebook.com/monngonexpress.tanbaycu",
-      "https://instagram.com/monngonexpress.tanbaycu",
-      "https://twitter.com/monngonexpress_tanbaycu"
-    ]
+    "foundingDate": "2015"
   }
   </script>
 
-  <!-- Tailwind CSS & Unified Config -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind-config.js"></script>
-  <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <script src="mne-icons.js" defer></script>
 
-  <!-- Editorial Google Fonts: Playfair Display + Be Vietnam Pro + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
-
-  <!-- PWA Manifest & Theme Color -->
   <meta name="theme-color" content="#C8232C">
   <link rel="manifest" href="manifest.json">
 
-  <!-- Lenis Smooth Scroll CSS & Shared Editorial Styles -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="mne-editorial.css">
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function(){});
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   </script>
 </head>
-<body class="editorial-grain bg-paper text-ink font-sans min-h-screen flex flex-col">
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col">
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <!-- Editorial Top Dateline Bar -->
-  <div class="bg-ink text-paper text-[11px] font-mono tracking-[0.14em] uppercase border-b border-ink-soft">
-    <div class="container mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 truncate">
-        <span class="inline-block w-1.5 h-1.5 bg-primary-600 shrink-0"></span>
-        <span>Bếp Trung Tâm · Mở cửa 07:00 – 22:00 mỗi ngày</span>
+  <!-- Shared Topbar Header -->
+  <header class="ed-header sticky top-0 z-40 w-full">
+    <div class="ed-header-bar mx-auto flex w-full max-w-[1720px] items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+        <button type="button" id="mobile-menu-button" class="lg:hidden shrink-0 inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground hover:bg-button-hover transition-colors" aria-label="Mở menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+        <a href="index.html" class="ed-brand flex items-center gap-2.5 shrink-0" aria-label="Món Ngon Express, về trang chủ">
+          <span class="ed-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 4.4 1 7.1 8 8-7 .9-7.7 3.6-8 8-.3-4.4-1-7.1-8-8 7-.9 7.7-3.6 8-8Z"/></svg>
+          </span>
+          <span class="ed-serif hidden min-[420px]:inline text-xl sm:text-[1.4rem] leading-none whitespace-nowrap">Món Ngon<span class="hidden xl:inline ed-italic"> Express</span></span>
+        </a>
       </div>
-      <div class="hidden sm:flex items-center gap-5 text-paper/80 shrink-0">
-        <span>Giao nóng 15–30 phút</span>
-        <span class="text-paper/30">|</span>
-        <span>Hotline: <a href="tel:1900123456" class="text-secondary-300 hover:text-white transition-colors">1900 123 456</a></span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Editorial Masthead Header -->
-  <header class="sticky top-0 z-50 w-full bg-paper/95 backdrop-blur-sm border-b border-ink/15 transition-colors duration-300">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-[2px] border border-ink/20 hover:border-ink hover:bg-paper-alt transition-colors" aria-label="Mở menu">
-            <i data-lucide="menu" class="h-5 w-5 text-ink"></i>
-            <span class="sr-only">Mở menu</span>
-          </button>
+      <nav class="hidden lg:flex items-center gap-1 ed-nav" aria-label="Điều hướng chính">
+        <a href="index.html" aria-current="page" class="ed-nav-link is-active">Trang chủ</a>
+        <a href="menu.html" class="ed-nav-link">Thực đơn</a>
+        <a href="shop.html" class="ed-nav-link">Cửa hàng</a>
+        <a href="tracking.html" class="ed-nav-link">Theo dõi</a>
+        <a href="gioithieu.html" class="ed-nav-link">Giới thiệu</a>
+        <a href="lienhe.html" class="ed-nav-link">Liên hệ</a>
+      </nav>
 
-          <a href="index.html" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 flex items-center justify-center bg-ink text-paper rounded-[2px] border border-ink group-hover:bg-primary-600 group-hover:border-primary-600 transition-colors">
-              <i data-lucide="utensils" class="h-5 w-5"></i>
-            </div>
-            <div class="flex flex-col leading-none">
-              <span class="font-display font-bold text-2xl tracking-tight text-ink">
-                Món <span class="italic text-primary-600">Ngon</span>
-              </span>
-              <span class="editorial-kicker text-[9px] text-ink-muted mt-0.5">Số 04 · Culinary Express</span>
-            </div>
-          </a>
-        </div>
-
-        <nav class="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
-          <a href="index.html" class="editorial-link text-sm font-semibold text-primary-600">
-            Trang chủ
-          </a>
-          <a href="menu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">
-            Thực đơn
-          </a>
-          <a href="shop.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">
-            Cửa hàng
-          </a>
-          <a href="gioithieu.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">
-            Giới thiệu
-          </a>
-          <a href="lienhe.html" class="editorial-link text-sm font-medium text-ink-soft hover:text-primary-600 transition-colors">
-            Liên hệ
-          </a>
-        </nav>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-          <a href="menu.html" class="hidden lg:inline-flex items-center gap-2 editorial-btn-primary px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] font-semibold">
-            Đặt món ngay
-            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-          </a>
-
-          <div class="relative" id="gift-container">
-            <button type="button" id="gift-toggle" class="relative p-2.5 rounded-[2px] border border-primary-600/30 bg-primary-50 hover:bg-primary-600 text-primary-600 hover:text-white transition-colors" aria-label="Xem ưu đãi độc quyền" aria-expanded="false" aria-controls="gift-tooltip">
-              <i data-lucide="gift" class="h-5 w-5"></i>
-              <span class="absolute -top-1 -right-1 h-2.5 w-2.5 bg-primary-600 border border-paper rounded-[1px]"></span>
-            </button>
-          </div>
-
-          <div class="relative" id="user-menu-container">
-            <a href="login.html" class="flex items-center gap-2 px-3 py-2 rounded-[2px] border border-ink/15 hover:border-ink hover:bg-paper-alt transition-colors text-ink" aria-label="Đăng nhập">
-              <i data-lucide="user" class="h-4 w-4"></i>
-              <span class="hidden sm:inline text-xs font-mono uppercase tracking-wider font-medium">Tài khoản</span>
-            </a>
-          </div>
-
-          <a href="cart.html" class="relative p-2.5 rounded-[2px] border border-ink/20 bg-paper-card hover:border-ink hover:bg-ink hover:text-paper text-ink transition-colors group" aria-label="Giỏ hàng">
-            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
-            <span id="cart-count" class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 flex items-center justify-center text-[11px] font-mono font-bold text-paper bg-primary-600 border border-paper rounded-[2px]">0</span>
-            <span class="sr-only">Giỏ hàng</span>
-          </a>
-        </div>
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" data-header-actions>
+        <button type="button" id="gift-toggle" class="inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Xem mã ưu đãi" aria-expanded="false">
+          <i data-lucide="gift" class="h-[18px] w-[18px]"></i>
+        </button>
+        <a href="cart.html" class="ed-icon-btn relative inline-flex size-10 items-center justify-center rounded-full text-sm text-foreground/75 hover:bg-button-hover hover:text-foreground transition-colors" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
+          <span id="cart-count" class="hidden absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground tabular-nums">0</span>
+        </a>
+        <div id="user-menu-container" class="relative"></div>
+        <a href="menu.html" class="ed-pill ed-pill-ink hidden md:inline-flex !min-h-10 !pl-4 !pr-1.5 ml-1">
+          <span>Đặt món</span>
+          <span class="ed-pill-dot !border-0 bg-background text-foreground size-7" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs hidden" aria-hidden="true">
-    <div class="fixed inset-y-0 left-0 w-[300px] bg-paper border-r border-ink shadow-editorial-lg transform transition-transform duration-300 -translate-x-full flex flex-col" id="mobile-menu-container">
-      <div class="flex justify-between items-center p-5 border-b border-ink/15 shrink-0">
-        <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl">
-          <span class="w-8 h-8 flex items-center justify-center bg-ink text-paper rounded-[2px]">
-            <i data-lucide="utensils" class="h-4 w-4"></i>
-          </span>
-          <span class="text-ink">Món <span class="italic text-primary-600">Ngon</span></span>
-        </a>
-        <button type="button" id="close-mobile-menu" class="p-2 rounded-[2px] border border-ink/15 hover:bg-paper-alt transition-colors" aria-label="Đóng menu">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/15 opacity-0 transition-opacity duration-300 hidden" aria-hidden="true">
+    <div id="mobile-menu-container" class="fixed inset-y-0 left-0 w-72 bg-surface-overlay border-r border-border shadow-modal -translate-x-full flex flex-col">
+      <button type="button" id="close-mobile-menu" class="sr-only">Đóng menu</button>
+      <div class="flex h-14 items-center gap-2.5 border-b border-border px-4 shrink-0">
+        <span class="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <i data-lucide="utensils" class="h-4 w-4"></i>
+        </span>
+        <span class="text-base font-semibold text-foreground">Món Ngon Express</span>
       </div>
-
-      <div class="flex-1 overflow-y-auto" data-lenis-prevent>
-        <nav class="flex flex-col p-4 divide-y divide-ink/10">
-          <a href="index.html" class="py-3.5 px-2 text-primary-600 font-semibold flex items-center justify-between">
-            <span class="flex items-center gap-3"><i data-lucide="home" class="h-4 w-4"></i> Trang chủ</span>
-            <span class="editorial-kicker text-[10px]">01</span>
-          </a>
-          <a href="menu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
-            <span class="flex items-center gap-3"><i data-lucide="utensils" class="h-4 w-4"></i> Thực đơn</span>
-            <span class="editorial-kicker text-[10px] text-ink-subtle">02</span>
-          </a>
-          <a href="shop.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
-            <span class="flex items-center gap-3"><i data-lucide="store" class="h-4 w-4"></i> Cửa hàng</span>
-            <span class="editorial-kicker text-[10px] text-ink-subtle">03</span>
-          </a>
-          <a href="gioithieu.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
-            <span class="flex items-center gap-3"><i data-lucide="info" class="h-4 w-4"></i> Giới thiệu</span>
-            <span class="editorial-kicker text-[10px] text-ink-subtle">04</span>
-          </a>
-          <a href="lienhe.html" class="py-3.5 px-2 text-ink hover:text-primary-600 font-medium flex items-center justify-between transition-colors">
-            <span class="flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4"></i> Liên hệ</span>
-            <span class="editorial-kicker text-[10px] text-ink-subtle">05</span>
-          </a>
-          <a href="login.html" id="mobile-login-link" class="py-3.5 px-2 text-ink font-medium hover:text-primary-600 transition-colors flex items-center gap-3">
-            <i data-lucide="user" class="h-4 w-4 text-primary-600"></i>
-            Đăng nhập
-          </a>
-          <a href="wishlist.html" class="py-3.5 px-2 text-ink font-medium hover:text-primary-600 transition-colors flex items-center gap-3">
-            <i data-lucide="heart" class="h-4 w-4 text-primary-600"></i>
-            Yêu thích
-          </a>
-          <div class="pt-4 border-t-0">
-            <a href="menu.html" class="editorial-btn-primary w-full py-3 text-sm font-mono uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
-              <i data-lucide="shopping-cart" class="h-4 w-4"></i>
-              Đặt món ngay
-            </a>
-          </div>
+      <div class="flex-1 overflow-y-auto p-3" data-lenis-prevent>
+        <nav class="flex flex-col gap-1" aria-label="Điều hướng di động">
+          <a href="index.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-primary-light px-3 py-2.5 text-sm font-medium text-primary"><i data-lucide="home" class="h-4 w-4"></i>Trang chủ</a>
+          <a href="menu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="utensils" class="h-4 w-4 text-muted"></i>Thực đơn</a>
+          <a href="shop.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="store" class="h-4 w-4 text-muted"></i>Cửa hàng</a>
+          <a href="tracking.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="navigation" class="h-4 w-4 text-muted"></i>Theo dõi đơn</a>
+          <a href="wishlist.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="heart" class="h-4 w-4 text-muted"></i>Món yêu thích</a>
+          <a href="gioithieu.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="info" class="h-4 w-4 text-muted"></i>Giới thiệu</a>
+          <a href="lienhe.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/80 hover:bg-item-hover hover:text-foreground"><i data-lucide="phone" class="h-4 w-4 text-muted"></i>Liên hệ</a>
         </nav>
-      </div>
-
-      <!-- Shipper Note (Banana-Leaf Editorial Callout) -->
-      <div class="p-4 border-t border-ink/15 bg-paper-alt shrink-0">
-        <div class="flex items-center gap-3 p-3 bg-accent-50 border border-accent-700/25 rounded-[2px]">
-          <div class="p-2 bg-accent-700 text-paper rounded-[2px]">
-            <i data-lucide="bike" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="editorial-kicker text-[10px] text-accent-800">Tuyển dụng Shipper</p>
-            <p class="text-[11px] text-ink-muted mb-0.5">Thu nhập hấp dẫn. Gọi ngay!</p>
-            <a href="tel:1900123456" class="text-xs font-mono font-bold text-primary-600 hover:underline flex items-center gap-1">
-              <i data-lucide="phone-call" class="w-3 h-3"></i> 1900 123 456
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
-  <main id="main-content" class="flex-1">
-    <!-- 1. Editorial Broadsheet Display Hero (Asymmetric Spread — Zero 50/50 Split) -->
-    <section class="relative border-b border-ink/15 overflow-hidden bg-paper">
-      <div class="container mx-auto px-4 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
-        <!-- Editorial Vol Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-ink/15 mb-8" data-reveal>
-          <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 bg-accent-700 text-paper editorial-kicker rounded-[2px]">Bếp Nóng Hôm Nay</span>
-            <span class="editorial-kicker text-ink-muted">Sài Gòn · Hà Nội · Miền Tây</span>
-          </div>
-          <span class="editorial-kicker text-ink-muted">Thực đơn 2026 — Chọn lọc nguyên liệu tươi sáng sớm</span>
-        </div>
+  <main id="main-content" class="flex-1 w-full">
+    <!-- 1. Editorial Hero: display serif with inline photo capsules -->
+    <section class="px-3 sm:px-6 pt-4 sm:pt-6" data-enter>
+      <div class="ed-sheet mx-auto w-full max-w-[1720px] px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16">
+        <h1 class="ed-hero-title">
+          <span class="ed-line ed-rise">
+            <span>Món Việt</span>
+            <span class="ed-capsule" aria-hidden="true">
+              <img src="images/external/pho-bo.jpg" alt="Phở bò Hà Nội" width="180" height="300">
+              <span class="ed-capsule-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M5 12H2m20 0h-3M12 22v-3"/><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+            </span>
+            <span>nấu</span>
+          </span>
+          <span class="ed-line ed-rise">
+            <span class="ed-capsule" aria-hidden="true">
+              <img src="images/external/com-suon.jpg" alt="Cơm tấm sườn nướng" width="180" height="300">
+              <span class="ed-capsule-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12H3m18 0h-4M7 12l3-3m-3 3 3 3m7-3-3-3m3 3-3 3"/></svg>
+              </span>
+            </span>
+            <svg class="ed-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.4 10.6 12 12-10.6 1.4-11.6 5.4-12 12-.4-6.6-1.4-10.6-12-12C10.6 10.6 11.6 6.6 12 0Z"/></svg>
+            <span>nóng, <span class="ed-italic">giao</span></span>
+          </span>
+          <span class="ed-line ed-rise">
+            <span>tận cửa</span>
+            <a href="menu.html" class="ed-seal ed-pop" aria-label="Đặt món ngay">
+              <span class="ed-seal-text">
+                Đặt món
+                <svg viewBox="0 0 60 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 7c12-6 30-6 56-3"/></svg>
+              </span>
+            </a>
+          </span>
+        </h1>
 
-        <!-- Massive Full-Width Display Serif Headline -->
-        <div class="max-w-6xl mb-10 lg:mb-14" data-reveal>
-          <h1 class="font-display font-bold type-hero text-ink">
-            Món ngon Việt <span class="italic font-semibold text-primary-600">nóng hổi,</span><br class="hidden md:block">
-            giao tận cửa trong <span class="underline decoration-secondary-500 decoration-2 underline-offset-8">tích tắc.</span>
-          </h1>
-        </div>
-
-        <!-- Asymmetric 12-Col Photographic & Manifesto Spread -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Left 7 Cols: Overlapping Photographic Artwork + Ink Dispatch Frame -->
-          <div class="lg:col-span-7 relative" data-reveal="left">
-            <div class="relative border border-ink bg-ink p-2 sm:p-3 shadow-ink-offset">
-              <div class="overflow-hidden aspect-[16/10] bg-ink">
-                <img
-                  src="menu-hero.png"
-                  alt="Thực đơn đặc sắc Món Ngon Express"
-                  class="w-full h-full object-cover"
-                  data-parallax="0.06"
-                >
-              </div>
-              <div class="flex items-center justify-between px-2 pt-2.5 pb-1 text-paper text-xs font-mono">
-                <span class="uppercase tracking-wider">Bìa số đặc biệt · Cơm Tấm, Phở & Bún Chả</span>
-                <span class="text-secondary-300">Tươi từ 05:30 AM</span>
-              </div>
-            </div>
-
-            <!-- Secondary Overlapping Dish Plate + Dark Dispatch Tag (Z-axis layer) -->
-            <div class="hidden sm:flex items-stretch gap-0 -mt-12 ml-6 lg:ml-10 relative z-20 max-w-lg border border-ink bg-paper-card shadow-ink-offset-sm">
-              <div class="w-28 h-28 shrink-0 overflow-hidden border-r border-ink">
-                <img src="images/bun-cha/bun-cha-1.jpg" alt="Bún chả nướng than hoa" class="w-full h-full object-cover">
-              </div>
-              <div class="p-4 flex flex-col justify-between flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="editorial-kicker text-[10px] text-primary-600">Đầu bếp gợi ý</span>
-                  <span class="font-mono text-xs font-bold text-accent-700">15–30 PHÚT</span>
-                </div>
-                <p class="font-display font-bold text-base text-ink leading-snug">Chế biến ngay khi bạn xác nhận đơn hàng</p>
-                <a href="product.html?id=bun-cha" class="editorial-link font-mono text-[11px] uppercase tracking-wider text-ink-soft hover:text-primary-600 w-fit">
-                  Xem món bán chạy →
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right 5 Cols: Manifesto Copy, CTAs, Social Ledger -->
-          <div class="lg:col-span-5 lg:pt-4 flex flex-col justify-between space-y-8" data-reveal="right">
-            <div class="space-y-5">
-              <p class="editorial-kicker text-accent-700">Triết lý bếp giao món</p>
-              <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-[65ch]">
-                Không hộp nhựa nguội lạnh, không hương vị công nghiệp. Từng phần sườn nướng mật ong, tô phở hầm xương 24 giờ hay ổ bánh mì giòn rụm đều rời bếp khi còn bốc khói và giữ nguyên hương vị nguyên bản khi đến tay bạn.
-              </p>
-
-              <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                <a href="menu.html" class="editorial-btn-primary px-7 py-4 text-sm font-mono uppercase tracking-[0.12em] font-semibold inline-flex items-center justify-center gap-2.5">
-                  <i data-lucide="utensils" class="h-4 w-4"></i>
-                  Xem thực đơn
-                </a>
-                <a href="lienhe.html#branches" class="editorial-btn-outline px-6 py-4 text-sm font-mono uppercase tracking-[0.12em] font-semibold inline-flex items-center justify-center gap-2">
-                  <i data-lucide="map-pin" class="h-4 w-4"></i>
-                  Tìm cửa hàng
-                </a>
-              </div>
-            </div>
-
-            <!-- Key Culinary Figures Strip -->
-            <div class="grid grid-cols-3 border border-ink/15 divide-x divide-ink/15 bg-paper-card">
-              <div class="p-4">
-                <p class="font-display font-bold text-2xl text-ink tabular-nums">17+</p>
-                <p class="text-xs text-ink-muted mt-1">Món chuẩn vị</p>
-              </div>
-              <div class="p-4">
-                <p class="font-display font-bold text-2xl text-primary-600 tabular-nums">22p</p>
-                <p class="text-xs text-ink-muted mt-1">Giao trung bình</p>
-              </div>
-              <div class="p-4">
-                <p class="font-display font-bold text-2xl text-accent-700 tabular-nums">4.9★</p>
-                <p class="text-xs text-ink-muted mt-1">Đánh giá thực</p>
-              </div>
-            </div>
-
-            <!-- Social Proof Bar -->
-            <div class="flex items-center gap-4 pt-2 border-t border-ink/15">
-              <div class="flex -space-x-2">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=NguyenThiHuong&amp;size=128&amp;backgroundColor=f7d2d4" alt="Khách hàng Nguyễn Thị Hương" class="w-10 h-10 rounded-[2px] border border-ink bg-paper-alt object-cover" loading="lazy">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=TranVanMinh&amp;size=128&amp;backgroundColor=faebc8" alt="Khách hàng Trần Văn Minh" class="w-10 h-10 rounded-[2px] border border-ink bg-paper-alt object-cover" loading="lazy">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=LeThiMaiAnh&amp;size=128&amp;backgroundColor=d1e6dd" alt="Khách hàng Lê Thị Mai Anh" class="w-10 h-10 rounded-[2px] border border-ink bg-paper-alt object-cover" loading="lazy">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=PhamQuocBao&amp;size=128&amp;backgroundColor=efe7da" alt="Khách hàng Phạm Quốc Bảo" class="w-10 h-10 rounded-[2px] border border-ink bg-paper-alt object-cover" loading="lazy">
-              </div>
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600">
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                </div>
-                <p class="text-xs text-ink-muted mt-0.5">Hơn <strong class="text-ink">1,000+</strong> thực khách đánh giá 5 sao</p>
-              </div>
-            </div>
+        <div class="ed-rise mt-10 sm:mt-14 flex flex-col items-center gap-5 text-center">
+          <p class="max-w-[46ch] text-base sm:text-lg text-muted text-pretty">
+            Cơm tấm than hoa, phở hầm xương 24 giờ, bánh mì giòn vỏ. Bếp mở 07:00 đến 22:00, giao trong 30 phút quanh Sài Gòn.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="menu.html" class="ed-pill ed-pill-ink">
+              <span>Xem thực đơn</span>
+              <span class="ed-pill-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </span>
+            </a>
+            <a href="lienhe.html#branches" class="ed-pill ed-pill-line">Tìm chi nhánh gần bạn</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Full-Bleed Editorial Ink Marquee -->
-    <div class="bg-ink text-paper border-b border-ink py-3.5" aria-label="Điểm nhấn thực đơn">
-      <div class="editorial-marquee">
-        <div class="editorial-marquee-track font-mono text-xs uppercase tracking-[0.2em]">
-          <span class="px-6 text-secondary-300">✦ Cơm Tấm Sườn Nướng Mật Ong</span>
-          <span class="px-6">Phở Bò Hầm Xương 24H</span>
-          <span class="px-6 text-secondary-300">✦ Bánh Mì Chả Cá Nha Trang</span>
-          <span class="px-6">Bún Chả Than Hoa Hà Nội</span>
-          <span class="px-6 text-secondary-300">✦ Cà Phê Phin Rang Xay</span>
-          <span class="px-6">Giao Nóng 15–30 Phút</span>
-          <span class="px-6 text-secondary-300">✦ Mã Ưu Đãi 12A4 Giảm 43%</span>
-          <!-- Duplicated seamlessly -->
-          <span class="px-6 text-secondary-300">✦ Cơm Tấm Sườn Nướng Mật Ong</span>
-          <span class="px-6">Phở Bò Hầm Xương 24H</span>
-          <span class="px-6 text-secondary-300">✦ Bánh Mì Chả Cá Nha Trang</span>
-          <span class="px-6">Bún Chả Than Hoa Hà Nội</span>
-          <span class="px-6 text-secondary-300">✦ Cà Phê Phin Rang Xay</span>
-          <span class="px-6">Giao Nóng 15–30 Phút</span>
-          <span class="px-6 text-secondary-300">✦ Mã Ưu Đãi 12A4 Giảm 43%</span>
+    <!-- 2. Approach: pill + copy / arched photo / category list -->
+    <section class="mx-auto w-full max-w-[1720px] px-4 sm:px-6 py-16 sm:py-24">
+      <h2 class="sr-only">Cách bếp làm món và danh mục</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-4">
+          <p class="text-base sm:text-lg leading-[2] text-foreground/85 text-pretty">
+            <a href="gioithieu.html" class="ed-pill ed-pill-ink !min-h-10 !px-4 mr-2 align-middle">
+              <span>Cách bếp làm</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            Mỗi phần chỉ lên bếp khi bạn xác nhận đơn. Sườn ướp từ tối hôm trước, nước phở ninh từ 4 giờ sáng, bánh mì nướng lại ngay trước khi đóng hộp giữ nhiệt.
+          </p>
+          <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-foreground pt-6">
+            <div>
+              <dt class="text-xs text-muted">Món trong thực đơn</dt>
+              <dd class="ed-serif text-3xl mt-1 tabular-nums">17+</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-muted">Giao trung bình</dt>
+              <dd class="ed-serif text-3xl mt-1 tabular-nums">22<span class="text-base"> phút</span></dd>
+            </div>
+            <div>
+              <dt class="text-xs text-muted">Điểm đánh giá</dt>
+              <dd class="ed-serif text-3xl mt-1 tabular-nums">4.9</dd>
+            </div>
+          </dl>
         </div>
+
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-full max-w-[340px]">
+            <span class="ed-stripes" aria-hidden="true"></span>
+            <div class="ed-arch">
+              <img src="images/banh-mi/banh-mi-thit-2.jpg" alt="Ổ bánh mì thịt nướng giòn với rau thơm và đồ chua" width="680" height="850" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <nav class="lg:col-span-4 ed-list" aria-label="Danh mục món ăn">
+          <a href="menu.html?category=com"><span>Cơm và Cơm tấm</span><span class="ed-list-count">10+ món</span></a>
+          <a href="menu.html?category=pho"><span>Phở và Bún</span><span class="ed-list-count">8+ món</span></a>
+          <a href="menu.html?category=banh-mi"><span>Bánh mì</span><span class="ed-list-count">6+ món</span></a>
+          <a href="menu.html?category=mon-an-nhanh"><span>Món ăn nhanh</span><span class="ed-list-count">12+ món</span></a>
+          <a href="menu.html?category=do-uong"><span>Đồ uống</span><span class="ed-list-count">Trà sữa, cà phê</span></a>
+          <a href="menu.html?category=trang-mieng"><span>Tráng miệng</span><span class="ed-list-count">Flan, chè</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. Marquee band of dish names (pauses on hover) -->
+    <div class="ed-marquee" aria-hidden="true">
+      <div class="ed-marquee-track">
+        <span class="ed-marquee-item">Cơm tấm sườn nướng <span>✦</span> Phở bò tái nạm <span>✦</span> Bún chả Hà Nội <span>✦</span> Bánh mì chả cá <span>✦</span> Cơm gà xối mỡ <span>✦</span> Cà phê sữa đá <span>✦</span></span>
+        <span class="ed-marquee-item">Cơm tấm sườn nướng <span>✦</span> Phở bò tái nạm <span>✦</span> Bún chả Hà Nội <span>✦</span> Bánh mì chả cá <span>✦</span> Cơm gà xối mỡ <span>✦</span> Cà phê sữa đá <span>✦</span></span>
       </div>
     </div>
 
-    <!-- 3. Asymmetric 5-Chapter Culinary Folio (Breaks the 5-card equal grid) -->
-    <section class="py-20 bg-paper border-b border-ink/15">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-12" data-reveal>
-          <div>
-            <p class="editorial-kicker text-primary-600 mb-2">Mục lục hương vị · 05 Chương</p>
-            <h2 class="font-display font-bold type-h2 text-ink">Khám phá danh mục món ăn</h2>
-          </div>
-          <p class="text-sm sm:text-base text-ink-muted max-w-[46ch]">
-            Từ bữa cơm gia đình tròn vị đến ly cà phê sáng pha phin — chọn nhanh từng chương ẩm thực.
-          </p>
-        </div>
+    <!-- 4. Featured dishes: one big arch + editorial index -->
+    <section class="mx-auto w-full max-w-[1720px] px-4 sm:px-6 py-16 sm:py-24">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10 sm:mb-14">
+        <h2 class="ed-serif text-4xl sm:text-6xl leading-[1.02] text-balance max-w-[14ch]">
+          Món được gọi <span class="ed-italic text-primary">nhiều nhất</span> tuần này
+        </h2>
+        <a href="menu.html" class="ed-pill ed-pill-line">
+          <span>Toàn bộ thực đơn</span>
+          <span class="ed-pill-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Chapter 01 Flagship Large Vertical Card (5 cols) -->
-          <a href="menu.html?category=com" class="lg:col-span-5 group border border-ink bg-paper-card flex flex-col overflow-hidden hover:-translate-y-1 transition-all duration-300 hover:shadow-ink-offset" data-reveal>
-            <div class="relative flex-1 min-h-[280px] lg:min-h-[380px] overflow-hidden border-b border-ink/15">
-              <img src="images/external/cat-com.jpg" alt="Cơm & Cơm tấm" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
-              <span class="absolute top-4 left-4 px-2.5 py-1 bg-ink text-paper editorial-kicker text-[10px]">Chương 01</span>
-            </div>
-            <div class="p-6 flex items-end justify-between gap-4 bg-paper-card">
-              <div>
-                <p class="editorial-kicker text-primary-600 mb-1">Chủ lực bữa trưa · 10+ món</p>
-                <h3 class="font-display font-bold text-2xl text-ink group-hover:text-primary-600 transition-colors">Cơm &amp; Cơm tấm</h3>
-              </div>
-              <span class="w-10 h-10 border border-ink flex items-center justify-center group-hover:bg-primary-600 group-hover:border-primary-600 group-hover:text-white transition-colors shrink-0">
-                <i data-lucide="arrow-right" class="h-4 w-4"></i>
-              </span>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <!-- Lead dish -->
+        <article class="lg:col-span-5 lg:sticky lg:top-24">
+          <a href="product.html?id=com-suon" class="ed-feature block">
+            <img src="images/external/com-suon.jpg" alt="Cơm tấm sườn nướng than hoa" width="900" height="1200" loading="lazy">
           </a>
-
-          <!-- Right 7 Cols: 2x2 Editorial Index Cells -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <a href="menu.html?category=pho" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
-              <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="images/external/cat-pho.jpg" alt="Phở & Bún" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">02</span>
-              </div>
-              <div class="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Phở &amp; Bún</h3>
-                  <p class="font-mono text-xs text-ink-muted mt-1">8+ món nước truyền thống</p>
-                </div>
-                <i data-lucide="soup" class="h-5 w-5 text-primary-600 shrink-0"></i>
-              </div>
-            </a>
-
-            <a href="menu.html?category=banh-mi" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
-              <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="images/external/cat-banh-mi.jpg" alt="Bánh mì" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">03</span>
-              </div>
-              <div class="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Bánh mì</h3>
-                  <p class="font-mono text-xs text-ink-muted mt-1">6+ ổ nóng giòn lò mới</p>
-                </div>
-                <i data-lucide="sandwich" class="h-5 w-5 text-secondary-600 shrink-0"></i>
-              </div>
-            </a>
-
-            <a href="menu.html?category=mon-an-nhanh" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
-              <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="images/external/cat-fastfood.jpg" alt="Món ăn nhanh" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">04</span>
-              </div>
-              <div class="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Món ăn nhanh</h3>
-                  <p class="font-mono text-xs text-ink-muted mt-1">12+ món ăn vặt &amp; chia sẻ</p>
-                </div>
-                <i data-lucide="pizza" class="h-5 w-5 text-primary-600 shrink-0"></i>
-              </div>
-            </a>
-
-            <a href="menu.html?category=do-uong" class="group border border-ink/20 bg-paper-card flex flex-col overflow-hidden hover:border-ink hover:shadow-ink-offset-sm transition-all duration-300" data-reveal>
-              <div class="h-44 overflow-hidden relative border-b border-ink/15">
-                <img src="images/external/cat-drinks.jpg" alt="Đồ uống" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                <span class="absolute top-3 left-3 px-2 py-0.5 bg-paper text-ink border border-ink editorial-kicker text-[10px]">05</span>
-              </div>
-              <div class="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Đồ uống</h3>
-                  <p class="font-mono text-xs text-ink-muted mt-1">15+ trà sữa, sinh tố, phin</p>
-                </div>
-                <i data-lucide="coffee" class="h-5 w-5 text-accent-700 shrink-0"></i>
-              </div>
-            </a>
+          <div class="mt-6 flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <span class="ui-badge ui-badge-warning">Bán chạy · 4.9 (120)</span>
+              <h3 class="ed-serif text-3xl mt-3">
+                <a href="product.html?id=com-suon" class="hover:text-primary transition-colors">Cơm tấm sườn nướng</a>
+              </h3>
+              <p class="mt-1.5 text-sm text-muted text-pretty max-w-[42ch]">Sườn cốt lết ướp mật ong, nướng than hồng, kèm bì, chả trứng và mỡ hành.</p>
+            </div>
+            <p class="ed-serif text-2xl tabular-nums shrink-0">55.000₫</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Curated Featured Dishes Spread (Spotlight Editorial Plates + Crisp Hairline Grid) -->
-    <section class="py-20 bg-paper-alt border-b border-ink/15">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-12" data-reveal>
-          <div>
-            <p class="editorial-kicker text-primary-600 mb-2">Tuyển chọn của bếp trưởng</p>
-            <h2 class="font-display font-bold type-h2 text-ink">Món ăn nổi bật</h2>
+          <div class="mt-5 flex items-center gap-2">
+            <button type="button" data-quick-add="com-suon" class="ed-pill ed-pill-ink" aria-label="Thêm Cơm tấm sườn nướng vào giỏ hàng">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Thêm vào giỏ</span>
+            </button>
+            <button type="button" data-quick-view="com-suon" class="ed-pill ed-pill-line" aria-label="Xem nhanh Cơm tấm sườn nướng">Xem nhanh</button>
+            <button type="button" data-wishlist-id="com-suon" aria-label="Lưu Cơm tấm sườn nướng vào yêu thích" class="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-border-strong text-muted hover:text-primary transition-colors">
+              <i data-lucide="heart" class="h-4 w-4"></i>
+            </button>
           </div>
-          <a href="menu.html" class="editorial-link font-mono text-xs uppercase tracking-[0.14em] font-semibold text-ink hover:text-primary-600 inline-flex items-center gap-2 w-fit">
-            Xem toàn bộ thực đơn
-            <i data-lucide="arrow-right" class="h-4 w-4"></i>
-          </a>
-        </div>
+        </article>
 
-        <!-- Top 2 Asymmetric Feature Plates (7 / 5 Cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
-          <!-- 1. Cơm tấm sườn nướng (Spotlight Horizontal 7-col Card) -->
-          <article class="lg:col-span-7 border border-ink bg-paper-card grid grid-cols-1 md:grid-cols-12 overflow-hidden group hover:shadow-ink-offset transition-all duration-300" data-reveal>
-            <div class="md:col-span-7 relative min-h-[260px] overflow-hidden border-b md:border-b-0 md:border-r border-ink/15">
-              <a href="product.html?id=com-suon" class="block w-full h-full">
-                <img src="images/external/com-suon.jpg" alt="Cơm tấm sườn nướng" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-primary-600 text-paper editorial-kicker text-[10px] px-2.5 py-1">Bán chạy #1</span>
-              <button type="button" data-wishlist-id="com-suon" aria-label="Thêm Cơm tấm sườn nướng vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:border-ink transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="md:col-span-5 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-3">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(120)</span>
-                </div>
-                <p class="editorial-kicker text-[10px] text-ink-subtle mb-1">Chủ lực Sài Gòn</p>
-                <a href="product.html?id=com-suon" class="block">
-                  <h3 class="font-display font-bold text-2xl text-ink group-hover:text-primary-600 transition-colors">Cơm tấm sườn nướng</h3>
-                </a>
-                <p class="text-sm text-ink-muted mt-3 leading-relaxed">
-                  Sườn cốt lết ướp mật ong nướng than hồng, kèm bì thính, chả trứng hấp và trứng ốp la lòng đào.
-                </p>
+        <!-- Index list -->
+        <div class="lg:col-span-7">
+          <article class="ed-dish">
+            <a href="product.html?id=pho-bo" class="ed-dish-photo"><img src="images/external/pho-bo.jpg" alt="Phở bò tái nạm" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=pho-bo" class="hover:text-primary transition-colors">Phở bò tái nạm</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Nước dùng xương ống ninh 24 giờ, quế hồi, bò tái mềm.</p>
               </div>
-              <div class="flex items-center justify-between pt-5 mt-6 border-t border-ink/15">
-                <span class="font-mono font-bold text-xl text-primary-600 tabular-nums">55.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="com-suon" aria-label="Xem nhanh Cơm tấm sườn nướng" title="Xem nhanh" class="editorial-btn-outline p-2">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="com-suon" aria-label="Thêm Cơm tấm sườn nướng vào giỏ hàng" class="editorial-btn-ink px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                    Thêm
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">65.000₫</span>
+                <button type="button" data-quick-view="pho-bo" aria-label="Xem nhanh Phở bò tái nạm" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="pho-bo" aria-label="Thêm Phở bò tái nạm vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 2. Phở bò tái nạm (Spotlight 5-col Card) -->
-          <article class="lg:col-span-5 border border-ink bg-paper-card flex flex-col overflow-hidden group hover:shadow-ink-offset transition-all duration-300" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/15">
-              <a href="product.html?id=pho-bo" class="block w-full h-full">
-                <img src="images/external/pho-bo.jpg" alt="Phở bò tái nạm" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-accent-700 text-paper editorial-kicker text-[10px] px-2.5 py-1">Nước dùng 24h</span>
-              <button type="button" data-wishlist-id="pho-bo" aria-label="Thêm Phở bò tái nạm vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:border-ink transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-6 flex flex-col justify-between flex-1">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="editorial-kicker text-[10px] text-accent-700">Món nước đặc trưng</span>
-                  <span class="font-mono text-xs text-secondary-700 flex items-center gap-1">
-                    <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i> 4.8 (86)
-                  </span>
-                </div>
-                <a href="product.html?id=pho-bo" class="block">
-                  <h3 class="font-display font-bold text-2xl text-ink group-hover:text-primary-600 transition-colors">Phở bò tái nạm</h3>
-                </a>
-                <p class="text-sm text-ink-muted mt-2 leading-relaxed">
-                  Nước dùng xương ống ninh 24 giờ thơm thảo quả quế hồi, thịt bò tái mềm ngọt.
-                </p>
+          <article class="ed-dish">
+            <a href="product.html?id=bun-cha" class="ed-dish-photo"><img src="images/bun-cha/bun-cha-1.jpg" alt="Bún chả Hà Nội" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=bun-cha" class="hover:text-primary transition-colors">Bún chả Hà Nội</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Chả miếng, chả băm nướng than, nước mắm tỏi ớt.</p>
               </div>
-              <div class="flex items-center justify-between pt-4 mt-5 border-t border-ink/15">
-                <span class="font-mono font-bold text-xl text-primary-600 tabular-nums">65.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="pho-bo" aria-label="Xem nhanh Phở bò tái nạm" title="Xem nhanh" class="editorial-btn-outline p-2">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="pho-bo" aria-label="Thêm Phở bò tái nạm vào giỏ hàng" class="editorial-btn-ink px-4 py-2 text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                    Thêm
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Remaining 6 Dishes: Border-Collapsed Hairline Print Ledger (3 cols desktop) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/20">
-          <!-- 3. Bánh mì thịt -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=banh-mi-thit" class="block w-full h-full">
-                <img src="images/banh-mi/banh-mi-thit-2.jpg" alt="Bánh mì thịt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-secondary-600 text-paper editorial-kicker text-[10px] px-2 py-1">-15%</span>
-              <button type="button" data-wishlist-id="banh-mi-thit" aria-label="Thêm Bánh mì thịt vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(64)</span>
-                </div>
-                <a href="product.html?id=banh-mi-thit"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Bánh mì thịt</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Full topping thịt nguội, pate gan tự làm, đồ chua giòn rụm.</p>
-              </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <div class="font-mono tabular-nums">
-                  <span class="font-bold text-primary-600 text-lg">25.000₫</span>
-                  <span class="text-xs text-ink-subtle line-through ml-1.5">30.000₫</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="banh-mi-thit" aria-label="Xem nhanh Bánh mì thịt" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="banh-mi-thit" aria-label="Thêm Bánh mì thịt vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">60.000₫</span>
+                <button type="button" data-quick-view="bun-cha" aria-label="Xem nhanh Bún chả Hà Nội" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="bun-cha" aria-label="Thêm Bún chả Hà Nội vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 4. Bún chả Hà Nội -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=bun-cha" class="block w-full h-full">
-                <img src="images/bun-cha/bun-cha-1.jpg" alt="Bún chả Hà Nội" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-ink text-paper editorial-kicker text-[10px] px-2 py-1">Must Try</span>
-              <button type="button" data-wishlist-id="bun-cha" aria-label="Thêm Bún chả Hà Nội vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(156)</span>
-                </div>
-                <a href="product.html?id=bun-cha"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Bún chả Hà Nội</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Chả miếng, chả băm nướng than hoa, nước mắm dấm tỏi ớt hài hòa.</p>
+          <article class="ed-dish">
+            <a href="product.html?id=banh-mi-thit" class="ed-dish-photo"><img src="images/banh-mi/banh-mi-thit-2.jpg" alt="Bánh mì thịt" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=banh-mi-thit" class="hover:text-primary transition-colors">Bánh mì thịt</a> <span class="ui-badge ui-badge-error align-middle ml-1">Giảm 15%</span></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Thịt nguội, pate gan tự làm, đồ chua giòn, rau thơm.</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">60.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="bun-cha" aria-label="Xem nhanh Bún chả Hà Nội" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="bun-cha" aria-label="Thêm Bún chả Hà Nội vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">25.000₫</span>
+                <button type="button" data-quick-view="banh-mi-thit" aria-label="Xem nhanh Bánh mì thịt" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="banh-mi-thit" aria-label="Thêm Bánh mì thịt vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 5. Cơm gà xối mỡ -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=com-ga" class="block w-full h-full">
-                <img src="images/com/com-ga-2.jpg" alt="Cơm gà xối mỡ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-primary-600 text-paper editorial-kicker text-[10px] px-2 py-1">Giòn rụm</span>
-              <button type="button" data-wishlist-id="com-ga" aria-label="Thêm Cơm gà xối mỡ vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(89)</span>
-                </div>
-                <a href="product.html?id=com-ga"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Cơm gà xối mỡ</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Đùi gà góc tư da giòn tan, cơm chiên tỏi nghệ dẻo thơm.</p>
+          <article class="ed-dish">
+            <a href="product.html?id=com-ga" class="ed-dish-photo"><img src="images/com/com-ga-2.jpg" alt="Cơm gà xối mỡ" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=com-ga" class="hover:text-primary transition-colors">Cơm gà xối mỡ</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Đùi gà góc tư da giòn, cơm chiên tỏi nghệ.</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">50.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="com-ga" aria-label="Xem nhanh Cơm gà xối mỡ" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="com-ga" aria-label="Thêm Cơm gà xối mỡ vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">50.000₫</span>
+                <button type="button" data-quick-view="com-ga" aria-label="Xem nhanh Cơm gà xối mỡ" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="com-ga" aria-label="Thêm Cơm gà xối mỡ vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 6. Bánh mì chả cá -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=banh-mi-cha-ca" class="block w-full h-full">
-                <img src="images/banh-mi/banh-mi-cha-ca-1.jpg" alt="Bánh mì chả cá" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-accent-700 text-paper editorial-kicker text-[10px] px-2 py-1">Vị biển</span>
-              <button type="button" data-wishlist-id="banh-mi-cha-ca" aria-label="Thêm Bánh mì chả cá vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(92)</span>
-                </div>
-                <a href="product.html?id=banh-mi-cha-ca"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Bánh mì chả cá</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Chả cá Nha Trang dai ngọt chiên nóng, rau răm &amp; tương ớt rim.</p>
+          <article class="ed-dish">
+            <a href="product.html?id=banh-mi-cha-ca" class="ed-dish-photo"><img src="images/banh-mi/banh-mi-cha-ca-1.jpg" alt="Bánh mì chả cá" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=banh-mi-cha-ca" class="hover:text-primary transition-colors">Bánh mì chả cá</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Chả cá Nha Trang chiên nóng, rau răm, tương ớt rim.</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">30.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="banh-mi-cha-ca" aria-label="Xem nhanh Bánh mì chả cá" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="banh-mi-cha-ca" aria-label="Thêm Bánh mì chả cá vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">30.000₫</span>
+                <button type="button" data-quick-view="banh-mi-cha-ca" aria-label="Xem nhanh Bánh mì chả cá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="banh-mi-cha-ca" aria-label="Thêm Bánh mì chả cá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 7. Trà Sữa Trân Châu -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=tra-sua" class="block w-full h-full">
-                <img src="images/drinks/tra-sua-2.jpg" alt="Trà Sữa Trân Châu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-secondary-600 text-paper editorial-kicker text-[10px] px-2 py-1">Yêu thích</span>
-              <button type="button" data-wishlist-id="tra-sua" aria-label="Thêm Trà Sữa Trân Châu vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(205)</span>
-                </div>
-                <a href="product.html?id=tra-sua"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Trà Sữa Trân Châu</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Trà đen ủ lạnh thơm dịu, sữa tươi béo ngậy, trân châu đường đen.</p>
+          <article class="ed-dish">
+            <a href="product.html?id=tra-sua" class="ed-dish-photo"><img src="images/drinks/tra-sua-2.jpg" alt="Trà sữa trân châu" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=tra-sua" class="hover:text-primary transition-colors">Trà sữa trân châu</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Trà đen ủ lạnh, sữa tươi, trân châu đường đen.</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">35.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="tra-sua" aria-label="Xem nhanh Trà Sữa Trân Châu" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="tra-sua" aria-label="Thêm Trà Sữa Trân Châu vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">35.000₫</span>
+                <button type="button" data-quick-view="tra-sua" aria-label="Xem nhanh Trà sữa trân châu" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="tra-sua" aria-label="Thêm Trà sữa trân châu vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
 
-          <!-- 8. Cà Phê Sữa Đá -->
-          <article class="bg-paper-card flex flex-col group" data-reveal>
-            <div class="relative h-56 overflow-hidden border-b border-ink/10">
-              <a href="product.html?id=ca-phe-sua-da" class="block w-full h-full">
-                <img src="images/drinks/ca-phe-sua-da-2.jpg" alt="Cà Phê Sữa Đá" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-              </a>
-              <span class="absolute top-3 left-3 bg-ink-soft text-paper editorial-kicker text-[10px] px-2 py-1">Đậm đà</span>
-              <button type="button" data-wishlist-id="ca-phe-sua-da" aria-label="Thêm Cà Phê Sữa Đá vào yêu thích" class="absolute top-3 right-3 w-9 h-9 bg-paper-card border border-ink/20 flex items-center justify-center text-gray-700 hover:text-primary-600 transition-colors">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-              </button>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-2">
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-3.5 w-3.5 fill-secondary-500"></i>
-                  <span class="font-mono text-xs text-ink-muted ml-1">(98)</span>
-                </div>
-                <a href="product.html?id=ca-phe-sua-da"><h3 class="font-display font-bold text-xl text-ink group-hover:text-primary-600 transition-colors">Cà Phê Sữa Đá</h3></a>
-                <p class="text-sm text-ink-muted mt-1.5 line-clamp-2">Cà phê Robusta &amp; Arabica rang mộc pha phin truyền thống.</p>
+          <article class="ed-dish border-b border-border-strong">
+            <a href="product.html?id=ca-phe-sua-da" class="ed-dish-photo"><img src="images/drinks/ca-phe-sua-da-2.jpg" alt="Cà phê sữa đá" width="176" height="216" loading="lazy"></a>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 min-w-0">
+              <div class="min-w-0 flex-1 basis-60">
+                <h3 class="ed-dish-name"><a href="product.html?id=ca-phe-sua-da" class="hover:text-primary transition-colors">Cà phê sữa đá</a></h3>
+                <p class="mt-1 text-sm text-muted line-clamp-1">Robusta và Arabica rang mộc, pha phin.</p>
               </div>
-              <div class="flex justify-between items-center mt-5 pt-4 border-t border-ink/10">
-                <span class="font-mono font-bold text-primary-600 text-lg tabular-nums">29.000₫</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-quick-view="ca-phe-sua-da" aria-label="Xem nhanh Cà Phê Sữa Đá" title="Xem nhanh" class="w-10 h-10 border border-ink/25 bg-paper hover:border-ink hover:bg-ink hover:text-paper flex items-center justify-center transition-colors">
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                  <button type="button" data-quick-add="ca-phe-sua-da" aria-label="Thêm Cà Phê Sữa Đá vào giỏ hàng" class="w-10 h-10 border border-ink/25 bg-paper hover:bg-primary-600 hover:border-primary-600 hover:text-paper flex items-center justify-center transition-colors" title="Thêm vào giỏ">
-                    <i data-lucide="plus" class="h-4 w-4"></i>
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="ed-serif text-xl tabular-nums mr-2">29.000₫</span>
+                <button type="button" data-quick-view="ca-phe-sua-da" aria-label="Xem nhanh Cà phê sữa đá" class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-button-hover hover:text-foreground transition-colors"><i data-lucide="eye" class="h-4 w-4"></i></button>
+                <button type="button" data-quick-add="ca-phe-sua-da" aria-label="Thêm Cà phê sữa đá vào giỏ hàng" class="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary transition-colors"><i data-lucide="plus" class="h-4 w-4"></i></button>
               </div>
             </div>
           </article>
@@ -838,414 +421,191 @@
       </div>
     </section>
 
-    <!-- 5. 3-Act Culinary Ordering Ritual (Colossal Display Numerals + Top Rules) -->
-    <section class="py-20 bg-paper border-b border-ink/15">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14" data-reveal>
-          <div class="lg:col-span-7">
-            <p class="editorial-kicker text-primary-600 mb-2">Quy trình bếp giao món</p>
-            <h2 class="font-display font-bold type-h2 text-ink">Từ gian bếp nóng đến bàn ăn nhà bạn trong 3 bước</h2>
-          </div>
-          <div class="lg:col-span-5 lg:text-right">
-            <a href="menu.html" class="editorial-btn-primary inline-flex items-center gap-2 px-6 py-3.5 text-xs font-mono uppercase tracking-[0.14em] font-semibold">
-              Bắt đầu đặt món
-              <i data-lucide="utensils" class="h-4 w-4"></i>
-            </a>
-          </div>
-        </div>
+    <!-- 5. How it works: big serif numerals -->
+    <section class="px-3 sm:px-6">
+      <div class="mx-auto w-full max-w-[1720px] rounded-[28px] bg-foreground text-background px-6 sm:px-12 py-16 sm:py-24">
+        <h2 class="ed-serif text-4xl sm:text-6xl leading-[1.02] max-w-[16ch] text-balance">
+          Từ lúc chọn món tới lúc <span class="ed-italic">mở hộp</span>
+        </h2>
+        <ol class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+          <li class="border-t border-background/25 pt-6">
+            <span class="ed-numeral !text-background">01</span>
+            <h3 class="mt-5 text-lg font-semibold">Chọn món theo khẩu vị</h3>
+            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Chọn cỡ phần, thêm trứng hay sườn, ghi chú riêng cho bếp.</p>
+          </li>
+          <li class="border-t border-background/25 pt-6">
+            <span class="ed-numeral !text-background">02</span>
+            <h3 class="mt-5 text-lg font-semibold">Áp mã và thanh toán</h3>
+            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Dùng mã <span class="font-mono text-background">12A4</span> hoặc <span class="font-mono text-background">FREESHIP</span>, trả thẻ hoặc tiền mặt khi nhận.</p>
+          </li>
+          <li class="border-t border-background/25 pt-6">
+            <span class="ed-numeral !text-background">03</span>
+            <h3 class="mt-5 text-lg font-semibold">Xem tài xế trên bản đồ</h3>
+            <p class="mt-2 text-sm text-background/70 text-pretty max-w-[36ch]">Theo dõi từng chặng, nhắn tin trực tiếp với tài xế tới khi nhận món.</p>
+          </li>
+        </ol>
+        <a href="tracking.html" class="ed-pill mt-12 bg-background text-foreground hover:bg-primary hover:text-primary-foreground">
+          <span>Thử theo dõi một đơn</span>
+          <span class="ed-pill-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div class="border-t-2 border-ink pt-6" data-reveal>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display font-bold text-5xl text-ink/20 leading-none">01</span>
-              <span class="w-10 h-10 border border-ink/20 flex items-center justify-center bg-paper-card">
-                <i data-lucide="book-open" class="h-5 w-5 text-primary-600"></i>
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-2xl text-ink mb-2">Chọn món từ thực đơn</h3>
-            <p class="text-sm text-ink-muted leading-relaxed max-w-[42ch]">
-              Duyệt theo từng chương ẩm thực, tùy chỉnh kích cỡ khẩu phần, topping thêm và ghi chú khẩu vị riêng của bạn.
-            </p>
-          </div>
-
-          <div class="border-t-2 border-primary-600 pt-6" data-reveal>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display font-bold text-5xl text-primary-600/30 leading-none">02</span>
-              <span class="w-10 h-10 border border-ink/20 flex items-center justify-center bg-paper-card">
-                <i data-lucide="shopping-bag" class="h-5 w-5 text-primary-600"></i>
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-2xl text-ink mb-2">Xác nhận &amp; áp ưu đãi</h3>
-            <p class="text-sm text-ink-muted leading-relaxed max-w-[42ch]">
-              Nhập mã khuyến mãi như <span class="font-mono font-bold text-ink">12A4</span> hoặc <span class="font-mono font-bold text-ink">FREESHIP</span>, chọn giao tận nơi hoặc ghé bếp lấy không phí.
-            </p>
-          </div>
-
-          <div class="border-t-2 border-accent-700 pt-6" data-reveal>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display font-bold text-5xl text-accent-700/30 leading-none">03</span>
-              <span class="w-10 h-10 border border-ink/20 flex items-center justify-center bg-paper-card">
-                <i data-lucide="bike" class="h-5 w-5 text-accent-700"></i>
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-2xl text-ink mb-2">Thưởng thức nóng hổi</h3>
-            <p class="text-sm text-ink-muted leading-relaxed max-w-[42ch]">
-              Đơn hàng được đóng hộp giữ nhiệt giấy thân thiện môi trường và giao hỏa tốc trong vòng 15–30 phút.
-            </p>
-          </div>
+    <!-- 6. Voices: one large quote, switch between guests -->
+    <section class="mx-auto w-full max-w-[1720px] px-4 sm:px-6 py-16 sm:py-24">
+      <h2 class="sr-only">Khách hàng nói về Món Ngon Express</h2>
+      <div class="mx-auto max-w-[980px] text-center">
+        <span class="ed-quote-mark" aria-hidden="true">“</span>
+        <blockquote id="ed-quote-text" class="ed-quote mt-2 text-balance" aria-live="polite">
+          Cơm tấm mở hộp còn nóng, thơm mùi than hoa đúng vị Sài Gòn.
+        </blockquote>
+        <div class="mt-10 flex flex-wrap justify-center gap-3" role="group" aria-label="Chọn lời nhận xét">
+          <button type="button" class="ed-voice" aria-pressed="true" data-quote="Cơm tấm mở hộp còn nóng, thơm mùi than hoa đúng vị Sài Gòn.">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=NguyenThiHuong&amp;size=96&amp;backgroundColor=f7d2d4" alt="Khách hàng Nguyễn Thị Hương" class="size-9 rounded-full bg-background" width="36" height="36" loading="lazy">
+            <span><span class="block text-sm font-semibold">Nguyễn Thị Hương</span><span class="block text-xs text-muted">Quận 1</span></span>
+          </button>
+          <button type="button" class="ed-voice" aria-pressed="false" data-quote="Phở bò đậm đà, thịt mềm ngọt, tài xế giao đúng giờ hẹn.">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=TranVanMinh&amp;size=96&amp;backgroundColor=faebc8" alt="Khách hàng Trần Văn Minh" class="size-9 rounded-full bg-background" width="36" height="36" loading="lazy">
+            <span><span class="block text-sm font-semibold">Trần Văn Minh</span><span class="block text-xs text-muted">Quận 7</span></span>
+          </button>
+          <button type="button" class="ed-voice" aria-pressed="false" data-quote="Đặt bánh mì cho cả văn phòng, vỏ giòn rụm mà giá vẫn dễ chịu.">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=LeThiMaiAnh&amp;size=96&amp;backgroundColor=d1e6dd" alt="Khách hàng Lê Thị Mai Anh" class="size-9 rounded-full bg-background" width="36" height="36" loading="lazy">
+            <span><span class="block text-sm font-semibold">Lê Thị Mai Anh</span><span class="block text-xs text-muted">Quận 3</span></span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 6. Editorial Voices / Pull-Quotes Spread -->
-    <section class="py-20 bg-paper-alt border-b border-ink/15">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="pb-8 border-b border-ink/15 mb-12" data-reveal>
-          <p class="editorial-kicker text-primary-600 mb-2">Nhật ký thực khách</p>
-          <h2 class="font-display font-bold type-h2 text-ink">Khách hàng nói gì về chúng tôi</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Featured Charcoal Ink Quote Card (6 Cols) -->
-          <blockquote class="lg:col-span-6 bg-ink text-paper p-8 sm:p-10 flex flex-col justify-between border border-ink shadow-ink-offset" data-reveal>
-            <div>
-              <div class="flex items-center justify-between mb-6">
-                <span class="editorial-kicker text-secondary-300">Đánh giá tiêu biểu</span>
-                <div class="flex gap-1 text-secondary-400">
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-400"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-400"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-400"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-400"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-400"></i>
-                </div>
-              </div>
-              <p class="font-display italic text-2xl sm:text-3xl leading-snug text-paper">
-                “Món ăn ngon như nấu tại nhà, giao hàng nhanh và đóng gói cẩn thận. Cơm tấm sườn nướng mở nắp vẫn còn thơm lừng mùi than hoa đúng vị Sài Gòn.”
-              </p>
-            </div>
-            <footer class="flex items-center gap-4 pt-8 mt-8 border-t border-paper/15">
-              <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=NguyenThiHuong&amp;size=128&amp;backgroundColor=f7d2d4" alt="Nguyễn Thị Hương" class="w-12 h-12 rounded-[2px] border border-paper/30 bg-paper-alt object-cover" loading="lazy">
-              <div>
-                <p class="font-semibold text-paper">Nguyễn Thị Hương</p>
-                <p class="font-mono text-xs text-paper/65">Khách hàng thân thiết · Q.1</p>
-              </div>
-            </footer>
-          </blockquote>
-
-          <!-- Two Stacked Editorial Paper Pull-Quotes (6 Cols) -->
-          <div class="lg:col-span-6 grid grid-cols-1 gap-6">
-            <blockquote class="bg-paper-card border border-ink/20 p-7 flex flex-col justify-between" data-reveal>
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-3">
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                </div>
-                <p class="text-ink-soft leading-relaxed italic">
-                  “Phở bò tại đây thực sự xuất sắc, nước dùng đậm đà và thịt bò tươi ngọt. Giao hàng đúng giờ và nhân viên rất thân thiện.”
-                </p>
-              </div>
-              <footer class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=TranVanMinh&amp;size=128&amp;backgroundColor=faebc8" alt="Trần Văn Minh" class="w-10 h-10 rounded-[2px] border border-ink/20 bg-paper-alt object-cover" loading="lazy">
-                <div>
-                  <p class="font-semibold text-sm text-ink">Trần Văn Minh</p>
-                  <p class="font-mono text-[11px] text-ink-muted">Khách hàng mới · Q.7</p>
-                </div>
-              </footer>
-            </blockquote>
-
-            <blockquote class="bg-paper-card border border-ink/20 p-7 flex flex-col justify-between" data-reveal>
-              <div>
-                <div class="flex items-center gap-1 text-secondary-600 mb-3">
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star" class="h-4 w-4 fill-secondary-500"></i>
-                  <i data-lucide="star-half" class="h-4 w-4 fill-secondary-500"></i>
-                </div>
-                <p class="text-ink-soft leading-relaxed italic">
-                  “Tôi thường xuyên đặt bánh mì cho cả văn phòng và chưa bao giờ thất vọng. Bánh mì giòn, nhân đầy đặn và giá cả hợp lý.”
-                </p>
-              </div>
-              <footer class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=LeThiMaiAnh&amp;size=128&amp;backgroundColor=d1e6dd" alt="Lê Thị Mai Anh" class="w-10 h-10 rounded-[2px] border border-ink/20 bg-paper-alt object-cover" loading="lazy">
-                <div>
-                  <p class="font-semibold text-sm text-ink">Lê Thị Mai Anh</p>
-                  <p class="font-mono text-[11px] text-ink-muted">Khách hàng doanh nghiệp</p>
-                </div>
-              </footer>
-            </blockquote>
+    <!-- 7. Newsletter + app, set as a split editorial band -->
+    <section class="px-3 sm:px-6 pb-4">
+      <div class="ed-sheet mx-auto w-full max-w-[1720px] grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 sm:px-12 py-14 sm:py-20 items-end">
+        <div class="lg:col-span-7">
+          <span class="ui-badge ui-badge-neutral">Ứng dụng di động · Sắp ra mắt</span>
+          <h2 class="ed-serif text-4xl sm:text-6xl leading-[1.02] mt-5 text-balance">
+            Món mới mỗi tuần, <span class="ed-italic text-primary">gửi thẳng</span> vào hộp thư
+          </h2>
+          <div class="mt-8 flex flex-wrap gap-2.5">
+            <button type="button" class="js-app-download ed-pill ed-pill-line">
+              <i data-lucide="smartphone" class="h-4 w-4"></i>
+              <span>Báo tôi khi có App Store</span>
+            </button>
+            <button type="button" class="js-app-download ed-pill ed-pill-line">
+              <i data-lucide="play" class="h-4 w-4"></i>
+              <span>Báo tôi khi có Google Play</span>
+            </button>
           </div>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm text-muted text-pretty">Một email vào trưa thứ Sáu: món theo mùa và mã ưu đãi thành viên.</p>
+          <form class="mt-4 flex flex-col sm:flex-row gap-2.5 js-newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Địa chỉ email nhận mã</label>
+            <input type="email" id="newsletter-email" placeholder="tenban@example.com" class="ui-input sm:flex-1 min-w-0 !rounded-full !px-5" required>
+            <button type="submit" class="ed-pill ed-pill-ink justify-center shrink-0">Đăng ký nhận tin</button>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- 7. Ink Monolith App Showcase & Editorial Newsletter Coupon -->
-    <section class="py-20 bg-ink text-paper border-b border-ink-soft">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-7 space-y-6" data-reveal>
-            <p class="editorial-kicker text-secondary-300">Trải nghiệm di động · Sắp ra mắt</p>
-            <h2 class="font-display font-bold type-h1 text-paper">
-              Tải ứng dụng <span class="italic text-primary-400">Món Ngon Express</span>
-            </h2>
-            <p class="text-paper/75 text-base sm:text-lg leading-relaxed max-w-[56ch]">
-              Đặt món ăn chỉ với 2 chạm, theo dõi tài xế theo thời gian thực và mở khóa ưu đãi độc quyền mỗi trưa thứ Sáu.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 pt-2">
-              <button type="button" class="js-app-download bg-paper text-ink hover:bg-primary-600 hover:text-paper border border-paper px-6 py-3.5 rounded-[2px] flex items-center gap-3 transition-colors text-left">
-                <i data-lucide="apple" class="h-7 w-7"></i>
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider opacity-70">Tải về trên</p>
-                  <p class="font-semibold">App Store</p>
-                </div>
-              </button>
-              <button type="button" class="js-app-download bg-transparent text-paper hover:bg-paper hover:text-ink border border-paper/40 px-6 py-3.5 rounded-[2px] flex items-center gap-3 transition-colors text-left">
-                <i data-lucide="play" class="h-7 w-7"></i>
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider opacity-70">Tải về trên</p>
-                  <p class="font-semibold">Google Play</p>
-                </div>
-              </button>
-            </div>
-            <div class="flex items-center gap-4 pt-2 font-mono text-xs text-paper/75">
-              <span class="flex items-center gap-1 text-secondary-300">
-                <i data-lucide="star" class="h-4 w-4 fill-secondary-300"></i> 4.8/5
-              </span>
-              <span>•</span>
-              <span>Hơn 10,000+ lượt đăng ký sớm</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 flex justify-center lg:justify-end" data-reveal="right">
-            <div class="relative bg-paper p-2 border border-paper shadow-crimson-offset">
-              <img
-                src="images/banners/app-preview.jpg"
-                alt="Ứng dụng Món Ngon Express"
-                class="w-64 sm:w-72 h-auto object-cover" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Newsletter Dispatch Card -->
-    <section class="py-20 bg-paper">
-      <div class="container mx-auto px-4 lg:px-8">
-        <div class="border border-ink bg-paper-card shadow-ink-offset grid grid-cols-1 lg:grid-cols-12" data-reveal>
-          <div class="lg:col-span-7 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-ink/15 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex items-center gap-2 px-3 py-1 bg-primary-50 border border-primary-600/30 editorial-kicker text-primary-600 mb-5">
-                <i data-lucide="bell-ring" class="h-3.5 w-3.5"></i>
-                Bản tin ẩm thực tuần
-              </span>
-              <h2 class="font-display font-bold type-h2 text-ink mb-4">
-                Đừng bỏ lỡ <span class="italic text-primary-600">món mới &amp; voucher bí mật</span>
-              </h2>
-              <p class="text-ink-muted leading-relaxed max-w-[54ch]">
-                Đăng ký email để nhận thông báo món theo mùa, suất giảm giá 50% cho đơn đầu tiên và lịch sự kiện bếp mở cuối tuần.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-6 pt-8 font-mono text-xs text-ink-soft">
-              <span class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-accent-700"></i> Không gửi thư rác</span>
-              <span class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-accent-700"></i> Hủy bất cứ lúc nào</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 p-8 sm:p-12 bg-paper-alt flex flex-col justify-center">
-            <form class="space-y-4 js-newsletter-form" novalidate>
-              <div>
-                <label for="newsletter-email" class="block editorial-kicker text-ink mb-2">Địa chỉ email nhận mã</label>
-                <div class="relative">
-                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                    <i data-lucide="mail" class="h-4 w-4 text-ink-muted"></i>
-                  </div>
-                  <input
-                    type="email"
-                    id="newsletter-email"
-                    placeholder="vidu@email.com"
-                    class="w-full pl-10 pr-4 py-3.5 bg-paper-card border border-ink/30 rounded-[2px] focus:outline-none focus:border-primary-600 text-ink placeholder-ink-subtle font-sans text-sm"
-                    required
-                  >
-                </div>
-              </div>
-              <button type="submit" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
-                <span>Đăng ký nhận ưu đãi</span>
-                <i data-lucide="arrow-right" class="h-4 w-4"></i>
-              </button>
-              <p class="text-xs text-ink-muted">
-                Bằng cách đăng ký, bạn đồng ý với <a href="lienhe.html" class="underline text-ink hover:text-primary-600">Điều khoản &amp; Chính sách</a>.
-              </p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
+    <script>
+      (function () {
+        var quoteEl = document.getElementById('ed-quote-text');
+        var voices = document.querySelectorAll('.ed-voice');
+        voices.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            voices.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            if (quoteEl) quoteEl.textContent = btn.getAttribute('data-quote');
+          });
+        });
+      })();
+    </script>
   </main>
 
-  <!-- Broadsheet Ink Footer -->
-  <footer class="bg-ink text-paper border-t-2 border-primary-600">
-    <div class="container mx-auto px-4 lg:px-8 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div class="md:col-span-1 space-y-5">
-          <a href="index.html" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
-              <i data-lucide="utensils" class="h-5 w-5"></i>
-            </div>
-            <div class="flex flex-col leading-none">
-              <span class="font-display text-xl font-bold text-paper">Món <span class="italic text-primary-400">Ngon</span></span>
-              <span class="editorial-kicker text-[9px] text-paper/60 mt-1">Express Food</span>
-            </div>
-          </a>
-          <p class="text-paper/70 text-sm leading-relaxed">
-            Trải nghiệm ẩm thực Việt Nam nóng hổi, chuẩn vị và tinh tế giao đến tận bàn ăn gia đình bạn.
+  <!-- Shared Clean Footer -->
+  <footer class="ed-footer mt-20 px-3 sm:px-6 pb-3 sm:pb-6">
+    <div class="ed-footer-sheet mx-auto w-full max-w-[1720px] px-6 sm:px-12 pt-14 sm:pt-20 pb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-background/15">
+        <div class="lg:col-span-6">
+          <p class="ed-serif text-4xl sm:text-6xl leading-[1.02] text-balance">
+            Đói bụng rồi? <span class="ed-italic text-primary">Bếp</span> đang đỏ lửa tới 22:00.
           </p>
-          <div class="flex gap-3">
-            <a href="lienhe.html" class="w-9 h-9 rounded-[2px] border border-paper/20 flex items-center justify-center text-paper/75 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors" aria-label="Facebook">
-              <i data-lucide="facebook" class="h-4 w-4"></i>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="menu.html" class="ed-pill bg-background text-foreground hover:bg-primary hover:text-primary-foreground">
+              <span>Đặt món ngay</span>
+              <span class="ed-pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </a>
-            <a href="lienhe.html" class="w-9 h-9 rounded-[2px] border border-paper/20 flex items-center justify-center text-paper/75 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors" aria-label="Instagram">
-              <i data-lucide="instagram" class="h-4 w-4"></i>
-            </a>
-            <a href="lienhe.html" class="w-9 h-9 rounded-[2px] border border-paper/20 flex items-center justify-center text-paper/75 hover:bg-primary-600 hover:border-primary-600 hover:text-paper transition-colors" aria-label="Youtube">
-              <i data-lucide="youtube" class="h-4 w-4"></i>
-            </a>
+            <a href="tracking.html" class="ed-pill border border-background/30 text-background hover:border-background">Theo dõi đơn</a>
           </div>
         </div>
-
-        <div>
-          <h3 class="editorial-kicker text-secondary-300 mb-5">Thực đơn</h3>
-          <ul class="space-y-3 text-sm text-paper/75">
-            <li><a href="menu.html?category=com" class="hover:text-paper transition-colors">Cơm &amp; Cơm tấm</a></li>
-            <li><a href="menu.html?category=pho" class="hover:text-paper transition-colors">Phở &amp; Bún</a></li>
-            <li><a href="menu.html?category=banh-mi" class="hover:text-paper transition-colors">Bánh mì</a></li>
-            <li><a href="menu.html?category=mon-an-nhanh" class="hover:text-paper transition-colors">Món ăn nhanh</a></li>
-            <li><a href="menu.html?category=do-uong" class="hover:text-paper transition-colors">Đồ uống</a></li>
-            <li><a href="menu.html?category=trang-mieng" class="hover:text-paper transition-colors">Tráng miệng</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="editorial-kicker text-secondary-300 mb-5">Khám phá</h3>
-          <ul class="space-y-3 text-sm text-paper/75">
-            <li><a href="gioithieu.html" class="hover:text-paper transition-colors">Về chúng tôi</a></li>
-            <li><a href="shop.html" class="hover:text-paper transition-colors">Cửa hàng tiện lợi</a></li>
-            <li><a href="lienhe.html#branches" class="hover:text-paper transition-colors">Hệ thống chi nhánh</a></li>
-            <li><a href="lienhe.html#careers" class="hover:text-paper transition-colors">Tuyển dụng</a></li>
-            <li><a href="lienhe.html" class="hover:text-paper transition-colors">Liên hệ</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="editorial-kicker text-secondary-300 mb-5">Kết nối nhanh</h3>
-          <p class="text-paper/70 text-sm mb-4">Nhận voucher giảm giá cho đơn hàng đầu tiên.</p>
-          <form class="relative js-newsletter-form" novalidate>
-            <label for="footer-newsletter-email" class="sr-only">Email đăng ký nhận tin</label>
-            <input
-              id="footer-newsletter-email"
-              type="email"
-              placeholder="Email của bạn..."
-              aria-label="Email đăng ký nhận tin"
-              class="w-full px-3.5 py-3 bg-paper/5 border border-paper/20 rounded-[2px] focus:outline-none focus:border-primary-400 text-paper placeholder-paper/45 text-sm"
-            >
-            <button type="submit" class="absolute right-1 top-1 bottom-1 bg-primary-600 hover:bg-primary-700 text-paper px-4 rounded-[2px] font-mono text-xs uppercase font-semibold transition-colors">
-              Gửi
-            </button>
-          </form>
-          <div class="mt-6 space-y-2.5 text-sm">
-            <div class="flex items-center gap-2.5 text-paper/80">
-              <i data-lucide="headphones" class="h-4 w-4 text-primary-400"></i>
-              <a href="tel:1900123456" class="font-mono hover:text-paper transition-colors">1900 123 456</a>
-            </div>
-            <div class="flex items-center gap-2.5 text-paper/80">
-              <i data-lucide="mail" class="h-4 w-4 text-primary-400"></i>
-              <a href="mailto:contact@monngon.com" class="hover:text-paper transition-colors">contact@monngon.com</a>
-            </div>
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thực đơn</h2>
+            <ul class="space-y-0.5">
+              <li><a href="menu.html?category=com" class="ed-foot-link">Cơm và Cơm tấm</a></li>
+              <li><a href="menu.html?category=pho" class="ed-foot-link">Phở và Bún</a></li>
+              <li><a href="menu.html?category=banh-mi" class="ed-foot-link">Bánh mì</a></li>
+              <li><a href="menu.html?category=do-uong" class="ed-foot-link">Đồ uống</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Khám phá</h2>
+            <ul class="space-y-0.5">
+              <li><a href="shop.html" class="ed-foot-link">Cửa hàng đặc sản</a></li>
+              <li><a href="gioithieu.html" class="ed-foot-link">Về chúng tôi</a></li>
+              <li><a href="lienhe.html#branches" class="ed-foot-link">5 chi nhánh</a></li>
+              <li><a href="wishlist.html" class="ed-foot-link">Món yêu thích</a></li>
+            </ul>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <h2 class="text-xs uppercase tracking-[0.14em] text-background/50 mb-4">Thư mỗi thứ Sáu</h2>
+            <form class="js-newsletter-form flex items-center gap-1 rounded-full border border-background/25 p-1 focus-within:border-background" novalidate>
+              <label for="footer-newsletter" class="sr-only">Email nhận ưu đãi</label>
+              <input id="footer-newsletter" type="email" required placeholder="Email của bạn" class="min-w-0 flex-1 bg-transparent px-3 h-9 text-sm text-background placeholder:text-background/45 outline-none">
+              <button type="submit" class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-colors" aria-label="Đăng ký nhận tin"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            </form>
+            <p class="mt-4 text-background/60"><a href="mailto:cskh@monngonexpress.example" class="ed-foot-link">cskh@monngonexpress.example</a></p>
           </div>
         </div>
       </div>
 
-      <div class="border-t border-paper/15 my-10"></div>
+      <p class="ed-wordmark ed-serif" aria-hidden="true">Món Ngon<span class="ed-italic">.</span></p>
 
-      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-paper/65">
-        <p>© 2026 Món Ngon Express. Thiết kế bởi <span class="text-paper font-semibold">tanbaycu</span>.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-background/15 text-xs text-background/55">
+        <p>© 2026 Món Ngon Express · MNE Teams</p>
         <div class="flex items-center gap-4">
-          <img src="images/ui/visa.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="Visa" loading="lazy">
-          <img src="images/ui/mastercard.svg" class="h-5 opacity-75 hover:opacity-100 transition-opacity" alt="Mastercard" loading="lazy">
-          <img src="images/ui/paypal.svg" class="h-4 opacity-75 hover:opacity-100 transition-opacity" alt="PayPal" loading="lazy">
+          <img src="images/ui/visa.svg" class="h-4 opacity-80" alt="Visa" loading="lazy">
+          <img src="images/ui/mastercard.svg" class="h-5 opacity-80" alt="Mastercard" loading="lazy">
+          <img src="images/ui/paypal.svg" class="h-4 opacity-80" alt="PayPal" loading="lazy">
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Editorial Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-paper-card text-ink border border-ink px-5 py-4 rounded-[2px] shadow-ink-offset-sm transform translate-y-20 opacity-0 hidden pointer-events-none transition-all duration-300 flex items-center gap-3 z-50 max-w-sm">
-    <div id="toast-icon-container" class="w-9 h-9 rounded-[2px] flex items-center justify-center bg-accent-100 shrink-0">
-      <i data-lucide="check" class="h-4 w-4 text-accent-700" id="toast-icon"></i>
-    </div>
-    <div class="flex-1 min-w-0">
-      <h4 class="font-display font-bold text-sm text-ink" id="toast-title">Thành công!</h4>
-      <p class="text-xs text-ink-muted truncate" id="toast-message">Món ăn đã được thêm vào giỏ hàng.</p>
-    </div>
-    <button type="button" class="text-ink-muted hover:text-ink transition-colors" id="close-toast" aria-label="Đóng thông báo">
-      <i data-lucide="x" class="h-4 w-4"></i>
-    </button>
-  </div>
-
-  <!-- Back to Top Button -->
-  <button type="button" id="back-to-top" class="fixed bottom-6 right-6 bg-ink text-paper border border-ink p-3 rounded-[2px] shadow-ink-offset-sm opacity-0 invisible translate-y-10 transition-all duration-300 hover:bg-primary-600 hover:border-primary-600 z-40" aria-label="Cuộn lên đầu trang">
-    <i data-lucide="chevron-up" class="h-5 w-5"></i>
-  </button>
-
-  <!-- Editorial Gift Coupon Modal -->
-  <div id="gift-tooltip" class="fixed inset-0 z-[9999] flex items-center justify-center invisible opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
-    <div class="js-gift-backdrop fixed inset-0 bg-ink/75 backdrop-blur-xs transition-opacity duration-300"></div>
-
-    <div class="relative w-[94vw] max-w-3xl bg-paper border-2 border-ink rounded-[2px] shadow-ink-offset transform scale-95 transition-all duration-300 z-10 overflow-hidden flex flex-col md:flex-row">
-      <button type="button" class="js-gift-close absolute top-3.5 right-3.5 text-ink hover:text-primary-600 z-30 p-2 bg-paper border border-ink/20 rounded-[2px] transition-colors" aria-label="Đóng hộp quà ưu đãi">
-        <i data-lucide="x" class="h-5 w-5"></i>
-      </button>
-
-      <div class="w-full md:w-5/12 h-48 md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-ink">
-        <img src="images/banners/hero-banner.jpg" alt="Ưu đãi đặc biệt Món Ngon Express" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"></div>
-        <div class="absolute bottom-5 left-5 text-paper z-10">
-          <p class="editorial-kicker text-[10px] text-secondary-300 mb-1">Thẻ mời đầu bếp</p>
-          <p class="font-display font-bold text-2xl leading-tight">Món ngon<br>Mỗi ngày</p>
-        </div>
+  <!-- Gift Voucher Modal (overlay.md) -->
+  <div id="gift-tooltip" class="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-6 invisible opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="js-gift-backdrop fixed inset-0 bg-black/45"></div>
+    <div class="mne-gift-panel gf-ticket relative z-10 transform scale-95 opacity-0">
+      <div class="gf-stub">
+        <span class="gf-stub-label">Quà thành viên mới</span>
+        <p class="gf-big ed-serif"><span>43</span><sup>%</sup></p>
+        <span class="gf-stub-foot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.4 10.6 12 12-10.6 1.4-11.6 5.4-12 12-.4-6.6-1.4-10.6-12-12C10.6 10.6 11.6 6.6 12 0Z"/></svg><span>Đơn đầu tiên</span></span>
       </div>
-
-      <div class="w-full md:w-7/12 p-7 md:p-9 flex flex-col justify-center bg-paper-card">
-        <span class="inline-flex items-center gap-1.5 py-1 px-2.5 bg-primary-50 border border-primary-600/30 editorial-kicker text-primary-600 w-fit mb-4">
-          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-          Ưu đãi độc quyền
-        </span>
-        <h4 class="font-display font-bold text-3xl text-ink mb-2 leading-tight">Quà gặp mặt xịn xò!</h4>
-        <p class="text-sm text-ink-muted leading-relaxed mb-6">Nhận ngay ưu đãi <strong class="text-primary-600">giảm 43%</strong> cho đơn hàng đầu tiên. Không ngon không lấy tiền!</p>
-
-        <button type="button" id="coupon-box" class="w-full text-left relative flex items-stretch border-2 border-dashed border-ink/35 rounded-[2px] overflow-hidden bg-paper-alt mb-6 group/coupon hover:border-primary-600 transition-colors cursor-pointer" aria-label="Sao chép mã giảm giá 12A4">
-          <div class="flex-1 p-4 flex flex-col justify-center">
-            <span class="editorial-kicker text-[10px] text-ink-muted mb-1">Mã giảm giá</span>
-            <span class="text-3xl font-black text-primary-600 font-mono tracking-wider">12A4</span>
-          </div>
-          <div class="bg-paper-card border-l-2 border-dashed border-ink/25 flex flex-col items-center justify-center px-6 group-hover/coupon:bg-primary-600 group-hover/coupon:text-paper transition-colors">
-            <i data-lucide="copy" class="h-5 w-5"></i>
-            <span class="font-mono text-[10px] font-bold mt-1 uppercase">Copy</span>
-          </div>
-          <div id="copy-success" class="hidden absolute inset-0 bg-accent-700 flex items-center justify-center text-paper z-20">
-            <div class="flex items-center gap-2">
-              <i data-lucide="check" class="h-5 w-5"></i>
-              <span class="font-mono font-bold text-sm uppercase tracking-wider">Đã lưu mã!</span>
-            </div>
-          </div>
+      <div class="gf-perf" aria-hidden="true"></div>
+      <div class="gf-body">
+        <button type="button" class="js-gift-close gf-close" aria-label="Đóng hộp quà"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <h3 id="gift-modal-title" class="ed-serif gf-title">Bữa đầu tiên, <span class="ed-italic">bếp mời</span> bớt gần nửa.</h3>
+        <p class="gf-sub">Áp mã ở bước thanh toán. Mỗi tài khoản dùng một lần.</p>
+        <button type="button" id="coupon-box" aria-label="Sao chép mã giảm giá 12A4" class="gf-code">
+          <span class="gf-code-label">Mã của bạn</span>
+          <span class="gf-code-value">12A4</span>
+          <span class="gf-code-hint">Chạm để sao chép</span>
+          <span id="copy-success" class="hidden gf-code-done">Đã sao chép mã 12A4</span>
         </button>
-
-        <a href="menu.html" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2">
-          <span>Dùng ngay kẻo lỡ</span>
-          <i data-lucide="arrow-right" class="h-4 w-4"></i>
-        </a>
+        <div class="gf-actions">
+          <button type="button" class="js-gift-close ed-pill ed-pill-line">Để sau</button>
+          <a href="menu.html" class="js-gift-close ed-pill ed-pill-ink">Dùng mã ngay</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1261,8 +621,7 @@
   <!-- Homepage Actions (Quick Add, Wishlist, App Download) -->
   <script>
     (function () {
-      const quickButtons = document.querySelectorAll('[data-quick-add]');
-      quickButtons.forEach((btn) => {
+      document.querySelectorAll('[data-quick-add]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-quick-add');
           const p = window.products && window.products[id];
@@ -1279,6 +638,7 @@
               name: p.name,
               price: p.price,
               image: p.image,
+              category: p.category,
               quantity: 1,
               totalPrice: p.price,
               size: 'Thường'
@@ -1287,37 +647,34 @@
           localStorage.setItem('cart', JSON.stringify(cart));
           if (window.updateCartCount) window.updateCartCount();
           if (window.showToast) {
-            window.showToast('Đã thêm vào giỏ!', p.name + ' đã được thêm vào giỏ hàng.', 'check', 'success');
+            window.showToast('Đã thêm vào giỏ hàng', p.name + ' đã được thêm vào giỏ.', 'check', 'success');
           }
         });
       });
 
       function syncWishlistIcons() {
-        const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+        let wishlist = [];
+        try { wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]'); } catch {}
         document.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
           const id = btn.getAttribute('data-wishlist-id');
-          const icon = btn.querySelector('svg, i');
           const isFav = wishlist.includes(id);
-          btn.classList.toggle('text-primary-600', isFav);
-          btn.classList.toggle('text-gray-700', !isFav);
+          btn.classList.toggle('text-primary', isFav);
+          btn.classList.toggle('text-muted', !isFav);
           btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-          if (icon) {
-            icon.classList.toggle('fill-primary-600', isFav);
-            icon.classList.toggle('text-primary-600', isFav);
-          }
         });
       }
 
       document.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-wishlist-id');
-          let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+          let wishlist = [];
+          try { wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]'); } catch {}
           if (wishlist.includes(id)) {
             wishlist = wishlist.filter((item) => item !== id);
-            if (window.showToast) window.showToast('Đã bỏ yêu thích', 'Món ăn đã được gỡ khỏi danh sách yêu thích.', 'heart', 'info');
+            if (window.showToast) window.showToast('Đã bỏ yêu thích', 'Món đã được gỡ khỏi danh sách đã lưu.', 'heart', 'info');
           } else {
             wishlist.push(id);
-            if (window.showToast) window.showToast('Đã yêu thích!', 'Món ăn đã được lưu vào danh sách yêu thích.', 'heart', 'success');
+            if (window.showToast) window.showToast('Đã lưu yêu thích', 'Món đã được thêm vào danh sách yêu thích.', 'heart', 'success');
           }
           localStorage.setItem('wishlist', JSON.stringify(wishlist));
           syncWishlistIcons();
@@ -1327,57 +684,13 @@
       document.querySelectorAll('.js-app-download').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (window.showToast) {
-            window.showToast('Ứng dụng sắp ra mắt!', 'Bạn có thể đặt món trực tiếp trên website Món Ngon Express ngay lúc này.', 'smartphone', 'info');
+            window.showToast('Ứng dụng sắp ra mắt', 'Bạn có thể đặt món trực tiếp trên web ngay lúc này.', 'smartphone', 'info');
           }
         });
       });
 
       syncWishlistIcons();
       if (window.initSafeImages) window.initSafeImages(document);
-    })();
-  </script>
-
-  <!-- MNE Peak Minimalism Enhancements: Header Scroll State + Reveal Group Observer -->
-  <script>
-    (function () {
-      'use strict';
-
-      /* 1. Header scroll elevation */
-      const header = document.querySelector('header');
-      if (header) {
-        const onScroll = () => {
-          header.classList.toggle('is-scrolled', window.scrollY > 12);
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-      }
-
-      /* 2. data-reveal-group stagger observer */
-      const revealGroups = document.querySelectorAll('[data-reveal-group]');
-      if (revealGroups.length && 'IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-revealed');
-              obs.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        revealGroups.forEach((g) => obs.observe(g));
-      }
-
-      /* 3. Category sidebar active state: apply data-active="true" on click */
-      document.querySelectorAll('.category-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.category-btn').forEach((b) => b.setAttribute('data-active', 'false'));
-          btn.setAttribute('data-active', 'true');
-        });
-      });
-
-      /* 4. Auto-detect active category on page load */
-      const activeCat = document.querySelector('.category-btn.bg-ink');
-      if (activeCat) activeCat.setAttribute('data-active', 'true');
-
     })();
   </script>
 </body>

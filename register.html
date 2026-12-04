@@ -15,287 +15,277 @@
 
   <link rel="icon" type="image/png" href="https://i.postimg.cc/X7hKdt1R/Thi-t-k-ch-a-c-t-n-1.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind-config.js"></script>
-  <!-- Phosphor Icons Duotone + MNE Icon Adapter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <script src="mne-icons.js" defer></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mne-minimalism.css">
+  <link rel="stylesheet" href="mne-editorial.css">
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function(){});
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   </script>
 </head>
-<body class="editorial-grain bg-paper-alt text-ink font-sans min-h-screen flex flex-col justify-between p-4 py-8 sm:p-8 overflow-x-hidden overflow-y-auto">
+<body class="ed-page antialiased bg-background text-foreground font-sans min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:px-6">
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
-  <!-- Asymmetric Editorial Split Registration Gate -->
-  <main id="main-content" class="w-full max-w-5xl mx-auto my-auto border border-ink bg-paper-card shadow-ink-offset grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-    <!-- Left 5 Cols: Culinary Pass Intro -->
-    <div class="lg:col-span-5 bg-ink text-paper p-7 sm:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-ink">
-      <div class="space-y-6">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <span class="w-9 h-9 flex items-center justify-center bg-primary-600 text-paper rounded-[2px]">
-            <i data-lucide="utensils" class="h-4 w-4"></i>
-          </span>
-          <span class="font-display font-bold text-xl text-paper">Món <span class="italic text-primary-400">Ngon</span> Express</span>
-        </a>
-
-        <div class="border border-paper/25 p-1.5 bg-paper/5">
-          <img src="images/banners/hero-banner.jpg" alt="Thành viên Món Ngon Express" class="w-full h-40 lg:h-52 object-cover">
-        </div>
-
-        <div class="space-y-2">
-          <p class="editorial-kicker text-secondary-300">Đặc quyền thành viên mới</p>
-          <p class="font-display italic text-lg text-paper/90 leading-snug">
-            “Nhận mã chào mừng giảm 43%, lưu nhiều địa chỉ giao hàng và theo dõi lịch sử mọi bữa ăn.”
-          </p>
-        </div>
+  <main id="main-content" class="w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
+    <aside class="au-art hidden lg:flex" aria-hidden="true">
+      <img src="images/external/pho-bo.jpg" alt="Phở bò Món Ngon Express" class="au-art-img">
+      <div class="au-art-body">
+        <span class="au-art-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 4.4 1 7.1 8 8-7 .9-7.7 3.6-8 8-.3-4.4-1-7.1-8-8 7-.9 7.7-3.6 8-8Z"/></svg></span>
+        <p class="ed-serif au-art-quote">Một tài khoản, <span class="ed-italic">mọi bữa ngon</span> được nhớ giúp bạn.</p>
+        <p class="au-art-sub">Lưu địa chỉ, món yêu thích và mã ưu đãi thành viên.</p>
       </div>
-
-      <div class="pt-6 mt-6 border-t border-paper/15 font-mono text-[11px] text-paper/65 flex items-center justify-between">
-        <span>ĐĂNG KÝ MIỄN PHÍ</span>
-        <span>2026 EDITION</span>
-      </div>
+    </aside>
+    <div class="w-full max-w-md mx-auto self-center">
+    <div class="mb-6 flex items-center justify-between">
+      <a href="index.html" class="inline-flex min-h-9 items-center gap-2 text-sm text-muted hover:text-foreground transition-colors">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        <span>Về trang chủ</span>
+      </a>
     </div>
 
-    <!-- Right 7 Cols: Registration Ledger Form -->
-    <div class="lg:col-span-7 p-7 sm:p-10 bg-paper-card flex flex-col justify-center">
-      <div class="mb-6 pb-4 border-b border-ink/15">
-        <p class="editorial-kicker text-primary-600 mb-1.5">Thành viên · Đăng ký</p>
-        <h1 class="font-display font-bold text-3xl text-ink mb-1">Tạo tài khoản mới</h1>
-        <p class="text-sm text-ink-muted">Tham gia cùng chúng tôi để thưởng thức món Việt nóng hổi mỗi ngày.</p>
+    <div class="rounded-[28px] bg-surface p-6 sm:p-10 border border-border-strong">
+      <div class="mb-6">
+        <a href="index.html" class="inline-flex items-center gap-2.5 mb-5">
+          <span class="inline-flex size-9 items-center justify-center rounded-full bg-foreground text-background">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+          </span>
+          <span class="text-base font-semibold text-foreground">Món Ngon Express</span>
+        </a>
+        <h1 class="ed-serif text-4xl leading-tight">Tạo <span class="ed-italic">tài khoản</span></h1>
+        <p class="mt-1 text-sm text-muted text-pretty">Lưu món quen, quản lý địa chỉ và theo dõi đơn hàng dễ dàng.</p>
       </div>
 
-      <form id="register-form" class="space-y-4">
-        <div id="error-message" class="hidden bg-primary-50 border border-primary-600/30 text-primary-700 text-xs font-medium p-3 rounded-[2px] flex items-center gap-2" role="alert">
-          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+      <form id="register-form" class="space-y-4" novalidate>
+        <div id="error-message" class="hidden rounded-xl bg-error-bg px-3.5 py-3 text-sm text-error-text flex items-start gap-2.5" role="alert">
+          <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 mt-0.5"></i>
           <span></span>
         </div>
 
-        <div id="policy-box" class="hidden bg-secondary-50 border border-secondary-600/30 text-secondary-900 text-xs p-3.5 rounded-[2px] space-y-1.5" role="region" aria-label="Điều khoản và chính sách">
-          <div class="flex items-center justify-between font-bold text-secondary-900">
-            <span id="policy-title">Điều khoản &amp; Chính sách</span>
-            <button type="button" id="close-policy-box" class="font-mono underline text-xs">Đóng</button>
+        <div id="policy-box" class="hidden rounded-xl border border-border-strong bg-background p-3.5 text-sm space-y-1.5" role="region" aria-label="Điều khoản và chính sách">
+          <div class="flex items-center justify-between font-medium text-foreground">
+            <span id="policy-title">Điều khoản và chính sách</span>
+            <button type="button" id="close-policy-box" class="text-xs text-muted hover:text-foreground">Đóng</button>
           </div>
-          <p id="policy-text" class="leading-relaxed"></p>
+          <p id="policy-text" class="text-xs text-muted leading-relaxed"></p>
         </div>
 
-        <div>
-          <label for="name" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Họ và tên</label>
+        <div class="space-y-1.5">
+          <label for="name" class="block text-sm font-medium text-foreground">Họ và tên</label>
+          <input type="text" id="name" name="name" autocomplete="name" required
+            class="ui-input w-full !h-12"
+            placeholder="Nguyễn Văn A">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="email" class="block text-sm font-medium text-foreground">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required
+            class="ui-input w-full !h-12"
+            placeholder="tenban@example.com">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="password" class="block text-sm font-medium text-foreground">Mật khẩu</label>
           <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="user" class="h-4 w-4 text-ink-subtle"></i>
+            <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8"
+              class="ui-input w-full !h-12 pr-12"
+              placeholder="Tối thiểu 8 ký tự">
+            <button type="button" id="toggle-password-btn"
+              class="absolute right-1 top-1/2 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-lg text-muted hover:text-foreground transition-colors"
+              aria-label="Hiện mật khẩu" aria-pressed="false">
+              <i data-lucide="eye" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div id="strength-wrap" class="hidden pt-1 space-y-1">
+            <div class="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
+              <div id="password-strength" class="h-full w-0 rounded-full transition-all duration-200" style="background-color: var(--error);"></div>
             </div>
-            <input type="text" id="name" name="name" autocomplete="name" required
-              class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-              placeholder="Nguyễn Văn A">
+            <p id="password-strength-label" class="text-xs text-muted">Tối thiểu 8 ký tự</p>
           </div>
         </div>
 
-        <div>
-          <label for="email" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Email</label>
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="mail" class="h-4 w-4 text-ink-subtle"></i>
-            </div>
-            <input type="email" id="email" name="email" autocomplete="email" required
-              class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-              placeholder="email@example.com">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="password" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Mật khẩu</label>
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <i data-lucide="lock" class="h-4 w-4 text-ink-subtle"></i>
-              </div>
-              <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8"
-                class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-                placeholder="Tối thiểu 8 ký tự">
-            </div>
-            <div class="mt-2 space-y-1">
-              <div class="h-1.5 w-full bg-ink/10 rounded-[2px] overflow-hidden">
-                <div id="password-strength" class="h-full w-0 transition-all duration-300" style="background-color:#C8232C;"></div>
-              </div>
-              <p id="password-strength-label" class="font-mono text-[10px] text-ink-muted">Tối thiểu 8 ký tự</p>
-            </div>
-          </div>
-
-          <div>
-            <label for="confirm-password" class="block editorial-kicker text-[10px] text-ink-muted mb-1.5">Xác nhận mật khẩu</label>
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <i data-lucide="check-circle" class="h-4 w-4 text-ink-subtle"></i>
-              </div>
-              <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required
-                class="block w-full pl-10 pr-3.5 py-2.5 bg-paper border border-ink/25 rounded-[2px] focus:outline-none focus:border-ink text-sm"
-                placeholder="Nhập lại mật khẩu">
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 pt-1">
-          <input id="terms" name="terms" type="checkbox" required class="mt-0.5 h-4 w-4 accent-[#C8232C] border-ink/30 rounded-[2px]">
-          <label for="terms" class="block text-xs text-ink-muted leading-relaxed">
+        <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+          <input id="terms" name="terms" type="checkbox" required class="ui-checkbox mt-0.5">
+          <span class="text-xs text-muted leading-relaxed">
             Tôi đồng ý với
-            <button type="button" id="show-terms-btn" class="text-primary-600 hover:underline font-medium">Điều khoản sử dụng</button>
+            <button type="button" id="show-terms-btn" class="font-medium text-primary hover:underline">Điều khoản sử dụng</button>
             và
-            <button type="button" id="show-privacy-btn" class="text-primary-600 hover:underline font-medium">Chính sách bảo mật</button>
-          </label>
-        </div>
+            <button type="button" id="show-privacy-btn" class="font-medium text-primary hover:underline">Chính sách bảo mật</button>
+          </span>
+        </label>
 
-        <button type="submit" class="editorial-btn-primary w-full py-3.5 font-mono text-xs uppercase tracking-[0.14em] font-semibold">
+        <button type="submit" class="ui-btn ui-btn-primary w-full !h-11 mt-1">
           Đăng ký tài khoản
         </button>
       </form>
 
-      <div class="mt-6 pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p class="text-ink-muted">
-          Đã có tài khoản?
-          <a href="login.html" class="editorial-link font-semibold text-primary-600 ml-1">Đăng nhập</a>
-        </p>
-        <a href="index.html" class="editorial-link font-mono text-xs uppercase text-ink-muted hover:text-ink">← Trang chủ</a>
+      <div class="my-6 flex items-center gap-3">
+        <div class="h-px flex-1 bg-border-strong"></div>
+        <span class="text-xs text-muted">hoặc</span>
+        <div class="h-px flex-1 bg-border-strong"></div>
       </div>
+
+      <button type="button" id="google-register-btn" class="ui-btn ui-btn-outline w-full !h-11">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Đăng ký với Google</span>
+      </button>
+
+      <p class="mt-6 text-center text-sm text-muted">
+        Đã có tài khoản?
+        <a href="login.html" class="inline-flex min-h-8 items-center font-medium text-primary hover:underline ml-1">Đăng nhập</a>
+      </p>
+    </div>
     </div>
   </main>
 
-  <footer class="text-center font-mono text-xs text-ink-muted py-4 mt-4">
-    © 2026 Món Ngon Express. Thiết kế bởi <span class="font-semibold text-ink">tanbaycu</span>.
-  </footer>
-
   <script src="auth.js"></script>
-  <script src="mne-fx.js"></script>
+  <script src="app.js"></script>
   <script>
-    if (window.lucide) lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
 
-    if (Auth.isLoggedIn()) {
-      window.location.href = 'index.html';
-    }
-
-    const policyBox = document.getElementById('policy-box');
-    const policyTitle = document.getElementById('policy-title');
-    const policyText = document.getElementById('policy-text');
-
-    document.getElementById('show-terms-btn').addEventListener('click', () => {
-      policyTitle.textContent = 'Điều khoản sử dụng';
-      policyText.textContent = 'Khi đăng ký tài khoản tại Món Ngon Express, bạn đồng ý cung cấp thông tin giao hàng chính xác và tuân thủ quy định đặt món của cửa hàng.';
-      policyBox.classList.remove('hidden');
-    });
-
-    document.getElementById('show-privacy-btn').addEventListener('click', () => {
-      policyTitle.textContent = 'Chính sách bảo mật';
-      policyText.textContent = 'Thông tin tài khoản, đơn hàng và món yêu thích của bạn được lưu cục bộ trên trình duyệt (LocalStorage) nhằm phục vụ trải nghiệm đặt món và không chia sẻ cho bên thứ ba.';
-      policyBox.classList.remove('hidden');
-    });
-
-    document.getElementById('close-policy-box').addEventListener('click', () => {
-      policyBox.classList.add('hidden');
-    });
-
-    const passwordInput = document.getElementById('password');
-    const strengthBar = document.getElementById('password-strength');
-    const strengthLabel = document.getElementById('password-strength-label');
-
-    function updatePasswordStrength(pw) {
-      if (!strengthBar || !strengthLabel) return;
-      if (!pw) {
-        strengthBar.style.width = '0%';
-        strengthBar.style.backgroundColor = '#C8232C';
-        strengthLabel.textContent = 'Tối thiểu 8 ký tự';
-        strengthLabel.style.color = '';
-        return;
-      }
-      let score = 0;
-      if (pw.length >= 8) score += 1;
-      if (pw.length >= 12) score += 1;
-      if (/[a-zA-Z]/.test(pw)) score += 1;
-      if (/\d/.test(pw)) score += 1;
-      if (/[^A-Za-z0-9]/.test(pw)) score += 1;
-
-      const levels = [
-        { width: '20%', color: '#C8232C', text: 'Rất yếu (cần ít nhất 8 ký tự)' },
-        { width: '40%', color: '#B7791F', text: 'Yếu' },
-        { width: '65%', color: '#B7791F', text: 'Trung bình' },
-        { width: '85%', color: '#1E4D3B', text: 'Mạnh' },
-        { width: '100%', color: '#1E4D3B', text: 'Rất mạnh' },
-      ];
-      const tier = pw.length < 8
-        ? levels[0]
-        : levels[Math.min(Math.max(score - 1, 0), levels.length - 1)];
-      strengthBar.style.width = tier.width;
-      strengthBar.style.backgroundColor = tier.color;
-      strengthLabel.textContent = tier.text;
-      strengthLabel.style.color = tier.color;
-    }
-
-    if (passwordInput) {
-      passwordInput.addEventListener('input', (e) => updatePasswordStrength(e.target.value));
-    }
-
-    document.getElementById('register-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      const confirmPassword = document.getElementById('confirm-password').value;
-      const errorDiv = document.getElementById('error-message');
-
-      errorDiv.classList.add('hidden');
-
-      if (password.length < 8) {
-        errorDiv.querySelector('span').textContent = 'Mật khẩu phải có ít nhất 8 ký tự!';
-        errorDiv.classList.remove('hidden');
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        errorDiv.querySelector('span').textContent = 'Mật khẩu xác nhận không khớp!';
-        errorDiv.classList.remove('hidden');
-        return;
-      }
-
-      const result = Auth.register(name, email, password);
-      if (result.success) {
+      if (window.Auth && Auth.isLoggedIn()) {
         window.location.href = 'index.html';
-      } else {
-        errorDiv.querySelector('span').textContent = result.message;
-        errorDiv.classList.remove('hidden');
+        return;
       }
-    });
-  </script>
 
-  <!-- MNE Header Scroll State -->
-  <script>
-    (function () {
-      var h = document.querySelector('header');
-      if (h) {
-        var fn = function () { h.classList.toggle('is-scrolled', window.scrollY > 12); };
-        window.addEventListener('scroll', fn, { passive: true });
-        fn();
-      }
-      document.querySelectorAll('[data-reveal-group]').forEach(function (g) {
-        if (!('IntersectionObserver' in window)) return;
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-revealed'); } });
-        }, { threshold: 0.1 }).observe(g);
+      const policyBox = document.getElementById('policy-box');
+      const policyTitle = document.getElementById('policy-title');
+      const policyText = document.getElementById('policy-text');
+
+      document.getElementById('show-terms-btn').addEventListener('click', function () {
+        policyTitle.textContent = 'Điều khoản sử dụng';
+        policyText.textContent = 'Khi đăng ký tài khoản tại Món Ngon Express, bạn đồng ý cung cấp thông tin giao hàng chính xác và tuân thủ quy định đặt món của cửa hàng.';
+        policyBox.classList.remove('hidden');
       });
-      document.querySelectorAll('.category-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.category-btn').forEach(function (b) { b.setAttribute('data-active', 'false'); });
-          btn.setAttribute('data-active', 'true');
+
+      document.getElementById('show-privacy-btn').addEventListener('click', function () {
+        policyTitle.textContent = 'Chính sách bảo mật';
+        policyText.textContent = 'Thông tin tài khoản, đơn hàng và món yêu thích của bạn được lưu cục bộ trên trình duyệt (LocalStorage) nhằm phục vụ trải nghiệm đặt món và không chia sẻ cho bên thứ ba.';
+        policyBox.classList.remove('hidden');
+      });
+
+      document.getElementById('close-policy-box').addEventListener('click', function () {
+        policyBox.classList.add('hidden');
+      });
+
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+          toggleBtn.innerHTML = isHidden
+            ? '<i data-lucide="eye-off" class="h-4 w-4"></i>'
+            : '<i data-lucide="eye" class="h-4 w-4"></i>';
+          if (window.lucide) lucide.createIcons({ nodes: [toggleBtn] });
         });
+      }
+
+      const strengthWrap = document.getElementById('strength-wrap');
+      const strengthBar = document.getElementById('password-strength');
+      const strengthLabel = document.getElementById('password-strength-label');
+
+      function updatePasswordStrength(pw) {
+        if (!strengthWrap || !strengthBar || !strengthLabel) return;
+        if (!pw) {
+          strengthWrap.classList.add('hidden');
+          strengthBar.style.width = '0%';
+          return;
+        }
+        strengthWrap.classList.remove('hidden');
+        let score = 0;
+        if (pw.length >= 8) score += 1;
+        if (pw.length >= 12) score += 1;
+        if (/[a-zA-Z]/.test(pw)) score += 1;
+        if (/\d/.test(pw)) score += 1;
+        if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+
+        const levels = [
+          { width: '20%', color: 'var(--error)', text: 'Quá ngắn, cần ít nhất 8 ký tự' },
+          { width: '40%', color: 'var(--warning)', text: 'Yếu' },
+          { width: '65%', color: 'var(--warning)', text: 'Trung bình' },
+          { width: '85%', color: 'var(--success)', text: 'Mạnh' },
+          { width: '100%', color: 'var(--success)', text: 'Rất mạnh' },
+        ];
+        const tier = pw.length < 8
+          ? levels[0]
+          : levels[Math.min(Math.max(score - 1, 0), levels.length - 1)];
+        strengthBar.style.width = tier.width;
+        strengthBar.style.backgroundColor = tier.color;
+        strengthLabel.textContent = tier.text;
+        strengthLabel.style.color = tier.color;
+      }
+
+      if (passwordInput) {
+        passwordInput.addEventListener('input', function (e) {
+          updatePasswordStrength(e.target.value);
+        });
+      }
+
+      const googleBtn = document.getElementById('google-register-btn');
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function () {
+          if (typeof window.showToast === 'function') {
+            window.showToast('Chưa nối OAuth Google', 'Cần cấu hình máy chủ OAuth để dùng nút này.', 'info', 'info');
+          }
+        });
+      }
+
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const termsChecked = document.getElementById('terms').checked;
+        const errorDiv = document.getElementById('error-message');
+
+        errorDiv.classList.add('hidden');
+
+        if (!name || !email) {
+          errorDiv.querySelector('span').textContent = 'Vui lòng nhập đầy đủ họ tên và email.';
+          errorDiv.classList.remove('hidden');
+          return;
+        }
+
+        if (password.length < 8) {
+          errorDiv.querySelector('span').textContent = 'Mật khẩu phải có ít nhất 8 ký tự.';
+          errorDiv.classList.remove('hidden');
+          return;
+        }
+
+        if (!termsChecked) {
+          errorDiv.querySelector('span').textContent = 'Vui lòng đồng ý với điều khoản sử dụng trước khi đăng ký.';
+          errorDiv.classList.remove('hidden');
+          return;
+        }
+
+        const result = Auth.register(name, email, password);
+        if (result.success) {
+          window.location.href = 'index.html';
+        } else {
+          errorDiv.querySelector('span').textContent = result.message;
+          errorDiv.classList.remove('hidden');
+        }
       });
-    })();
+    });
   </script>
 </body>
 </html>
