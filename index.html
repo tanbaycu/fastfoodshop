@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#C8232C">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
-  <link rel="preload" as="image" href="images/banners/editorial-home-feast-sm.jpg" imagesrcset="images/banners/editorial-home-feast-sm.jpg 800w, images/banners/editorial-home-feast.jpg 1600w" imagesizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" fetchpriority="high">
   <link rel="stylesheet" href="styles-index.min.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400i-vietnamese.woff2" crossorigin>
@@ -219,22 +219,6 @@
   </div>
 
   <main id="main-content" class="flex-1 w-full">
-    <!-- Editorial Promo Campaign Strip -->
-    <div class="mx-auto w-full max-w-[1720px] px-3 sm:px-6 pt-3">
-      <div class="tk-ribbon" role="region" aria-label="Ưu đãi đơn đầu tiên">
-        <div class="tk-stub" aria-hidden="true"><span class="tk-minus">−</span><span class="tk-num">43</span><span class="tk-pct">%</span></div>
-        <div class="tk-body">
-          <p class="tk-title">Đơn đầu tiên, <span class="ed-italic">bếp mời</span> bớt gần nửa</p>
-          <p class="tk-sub">Freeship đơn từ 200.000₫ · Giao trung bình 22 phút</p>
-        </div>
-        <button type="button" class="tk-code" data-open-gift="true" aria-label="Nhận mã 12A4">
-          <span class="tk-code-label">Mã</span>
-          <span class="tk-code-val">12A4</span>
-        </button>
-        <a href="menu.html" class="tk-go">Đặt món ngay<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
-    </div>
-
     <!-- 1. Editorial Hero: display serif with inline photo capsules -->
     <section class="px-3 sm:px-6 pt-4 sm:pt-6" data-enter>
       <div class="ed-sheet hx-sheet mx-auto w-full max-w-[1720px] px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16">
@@ -293,39 +277,6 @@
             </a>
             <a href="lienhe.html#branches" class="ed-pill ed-pill-line">Tìm chi nhánh gần bạn</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Editorial Featured Feast & Welcome Offer Banner -->
-    <section class="mx-auto w-full max-w-[1720px] px-3 sm:px-6 pt-8 sm:pt-12" aria-label="Ưu đãi mâm cơm Sài Gòn">
-      <div class="ed-banner ed-banner-invert">
-        <div class="ed-banner-body">
-          <div class="ed-banner-copy">
-            <span class="ed-banner-tag">Ưu đãi đơn đầu tiên · Giảm 43%</span>
-            <h2 class="ed-banner-title">Mâm cơm Sài Gòn <span class="ed-italic">nóng hổi</span> giao tận bàn</h2>
-            <p class="ed-banner-desc">Cơm tấm sườn mật ong nướng than, phở bò hầm xương 24 giờ và bánh mì giòn rụm. Đóng hộp giữ nhiệt cẩn thận, giao nhanh trong 30 phút.</p>
-            <div class="ed-banner-actions">
-              <a href="menu.html" class="ed-pill ed-pill-ink">
-                <span>Đặt mâm ngay</span>
-                <span class="ed-pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-              </a>
-              <button type="button" class="ed-banner-code" data-open-gift="true">
-                <span>Mã:</span>
-                <code>12A4</code>
-                <span class="ed-banner-code-hint">Nhấn nhận mã</span>
-              </button>
-            </div>
-          </div>
-          <div class="ed-banner-meta">
-            <span>Giao trung bình 22 phút</span>
-            <span>Freeship đơn từ 200K</span>
-            <span>Bếp mở 07:00 - 22:00</span>
-          </div>
-        </div>
-        <div class="ed-banner-media">
-          <img src="images/banners/editorial-home-feast.jpg" srcset="images/banners/editorial-home-feast-sm.jpg 800w, images/banners/editorial-home-feast.jpg 1600w" sizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" alt="Mâm cơm Việt nóng hổi gồm cơm tấm sườn nướng, phở bò, bánh mì giòn và cà phê sữa đá" width="1600" height="700" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -831,13 +782,6 @@
           if (window.showToast) {
             window.showToast('Ứng dụng sắp ra mắt', 'Bạn có thể đặt món trực tiếp trên web ngay lúc này.', 'smartphone', 'info');
           }
-        });
-      });
-
-      document.querySelectorAll('[data-open-gift]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const giftToggle = document.getElementById('gift-toggle');
-          if (giftToggle) giftToggle.click();
         });
       });
 

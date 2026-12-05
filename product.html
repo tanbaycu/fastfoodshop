@@ -7,6 +7,7 @@
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <script>(function(){var m={"com-suon":"images/external/com-suon.jpg","com-ga":"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop","com-chien-hai-san":"images/com/com-chien-hai-san-1.jpg","pho-bo":"images/external/pho-bo.jpg","hu-tieu-nam-vang":"images/pho/hu-tieu-nam-vang-1.jpg","bun-cha":"images/bun-cha/bun-cha-1.jpg","banh-mi-thit":"images/banh-mi/banh-mi-thit-2.jpg","banh-mi-cha-ca":"images/banh-mi/banh-mi-cha-ca-1.jpg","banh-mi-xiu-mai":"images/banh-mi/banh-mi-xiu-mai-1.jpg","burger-ga":"images/external/burger-ga.jpg","pizza-hai-san":"images/external/pizza-hai-san.jpg","ga-ran-sot-cay":"images/fastfood/ga-ran-sot-cay-1.jpg","tra-sua":"images/external/tra-sua.jpg","ca-phe-sua-da":"images/external/ca-phe-sua-da.jpg","sinh-to-bo":"images/drinks/sinh-to-bo-1.jpg","banh-flan":"images/desserts/banh-flan-1.jpg","che-khuc-bach":"images/desserts/che-khuc-bach-1.jpg","nuoc-cham-bun-cha":"https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?q=80&w=800&auto=format&fit=crop","sot-uop-thit":"https://file.hstatic.net/200000700229/article/thit-xien-nuong_6a7113b291e94d46857cfa384a641f80.jpg?q=80&w=800&auto=format&fit=crop","nem-cua-be-hop":"images/shop/nem-cua-be-hop.jpg","cha-vien-nuong":"https://images.unsplash.com/photo-1594834749740-74b3f6764be4?q=80&w=800&auto=format&fit=crop","bun-kho":"images/shop/bun-kho.jpg","mang-kho":"images/shop/mang-kho.jpg","hop-qua-tet":"https://images.unsplash.com/photo-1546964124-0cce460f38ef?q=80&w=800&auto=format&fit=crop","bo-bat-dia":"https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=800&auto=format&fit=crop"};var r={"com-suon":"images/external/com-suon-m.jpg 680w, images/external/com-suon.jpg 800w"};var sz="(max-width: 1023px) min(92vw, 390px), 420px";var id=(new URLSearchParams(location.search)).get("id")||"bun-cha";var img=m[id]||m["bun-cha"];window.__MNE_LCP_IMG=img;var l=document.createElement("link");l.rel="preload";l.as="image";l.href=img;l.setAttribute("fetchpriority","high");if(r[id]){window.__MNE_LCP_SRCSET=r[id];window.__MNE_LCP_SIZES=sz;l.setAttribute("imagesrcset",r[id]);l.setAttribute("imagesizes",sz);}document.head.appendChild(l);})();</script>
   <link rel="stylesheet" href="styles-product.min.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400i-vietnamese.woff2" crossorigin>
@@ -277,7 +278,10 @@
                   <span class="pd-step-num">01</span>
                   <h3 class="pd-step-title">Chọn cỡ phần</h3>
                 </div>
-                <div id="product-sizes" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Chọn kích cỡ"></div>
+                <div id="product-sizes" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Chọn kích cỡ">
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="height:64px"></span>
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="height:64px"></span>
+                </div>
               </li>
 
               <li id="product-extras-container" class="pd-step">
@@ -285,7 +289,12 @@
                   <span class="pd-step-num">02</span>
                   <h3 class="pd-step-title">Thêm món kèm</h3>
                 </div>
-                <div id="product-extras" class="flex flex-wrap gap-2.5"></div>
+                <div id="product-extras" class="flex flex-wrap gap-2.5">
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="width:108px;height:40px"></span>
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="width:124px;height:40px"></span>
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="width:112px;height:40px"></span>
+                  <span class="mne-skel mne-skel-pill" aria-hidden="true" style="width:136px;height:40px"></span>
+                </div>
               </li>
 
               <li class="pd-step">
@@ -315,7 +324,11 @@
                 <span class="font-mono text-xs text-muted mt-1" id="pd-receipt-code">#MNE</span>
               </div>
 
-              <ul id="pd-receipt-lines" class="pd-receipt-lines mt-6"></ul>
+              <ul id="pd-receipt-lines" class="pd-receipt-lines mt-6">
+                <li aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:60%"></span><span class="mne-skel mne-skel-line" style="width:64px;margin-left:auto"></span></li>
+                <li aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:46%"></span><span class="mne-skel mne-skel-line" style="width:52px;margin-left:auto"></span></li>
+                <li aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:38%"></span><span class="mne-skel mne-skel-line" style="width:44px;margin-left:auto"></span></li>
+              </ul>
 
               <div class="pd-perf" aria-hidden="true"></div>
 
@@ -462,7 +475,12 @@
         <h2 class="ed-serif text-4xl sm:text-5xl leading-[1.04]" id="related-products-heading">Món ăn liên quan</h2>
         <a href="menu.html" class="ed-pill ed-pill-line">Xem toàn bộ</a>
       </div>
-      <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:78%"></span><span class="mne-skel mne-skel-line" style="width:52%"></span></div></article>
+        <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:72%"></span><span class="mne-skel mne-skel-line" style="width:58%"></span></div></article>
+        <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:80%"></span><span class="mne-skel mne-skel-line" style="width:48%"></span></div></article>
+        <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:70%"></span><span class="mne-skel mne-skel-line" style="width:54%"></span></div></article>
+      </div>
     </section>
   </main>
 
@@ -794,6 +812,11 @@
             mainImgEl.removeAttribute('srcset');
             mainImgEl.removeAttribute('sizes');
           }
+          if (mainImgEl.parentElement) {
+            mainImgEl.parentElement.classList.add('mne-img-pending');
+            mainImgEl.parentElement.classList.remove('is-loaded');
+          }
+          mainImgEl.classList.add('img-loading');
           mainImgEl.src = fullSrc;
           thumbContainer.querySelectorAll('.product-thumbnail').forEach((b) => {
             b.classList.remove('is-active');

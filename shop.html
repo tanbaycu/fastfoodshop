@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#C8232C">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
-  <link rel="preload" as="image" href="images/banners/editorial-shop-pantry-sm.jpg" imagesrcset="images/banners/editorial-shop-pantry-sm.jpg 800w, images/banners/editorial-shop-pantry.jpg 1600w" imagesizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" fetchpriority="high">
   <link rel="stylesheet" href="styles-catalog.min.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400i-vietnamese.woff2" crossorigin>
@@ -184,34 +184,6 @@
       </div>
     </div>
 
-    <!-- Editorial Specialty Gift Pantry Banner -->
-    <section class="mb-8" aria-label="Bộ đặc sản và quà biếu bếp Việt">
-      <div class="ed-banner ed-banner-invert">
-        <div class="ed-banner-body">
-          <div class="ed-banner-copy">
-            <span class="ed-banner-tag">Tủ gia vị · Quà biếu thủ công</span>
-            <h2 class="ed-banner-title">Mang hương vị <span class="ed-italic">đặc sản</span> về gian bếp nhà bạn</h2>
-            <p class="ed-banner-desc">Nem cua bể Hải Phòng, măng khô Tây Bắc phơi nắng, bún khô Hà Nội và nước chấm gia truyền. Hút chân không sạch sẽ, sẵn sàng làm quà biếu.</p>
-            <div class="ed-banner-actions">
-              <a href="#products-grid" class="ed-pill ed-pill-ink">
-                <span>Khám phá gian hàng</span>
-                <span class="ed-pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-              </a>
-              <a href="shop.html?category=qua-tang" class="ed-pill ed-pill-line">Xem bộ quà tặng</a>
-            </div>
-          </div>
-          <div class="ed-banner-meta">
-            <span>Không chất bảo quản</span>
-            <span>Hút chân không chuẩn sạch</span>
-            <span>Giao nhanh trong ngày</span>
-          </div>
-        </div>
-        <div class="ed-banner-media">
-          <img src="images/banners/editorial-shop-pantry.jpg" srcset="images/banners/editorial-shop-pantry-sm.jpg 800w, images/banners/editorial-shop-pantry.jpg 1600w" sizes="(max-width: 1023px) calc(100vw - 44px), min(860px, 58vw)" alt="Bộ đặc sản bếp Việt gồm nem cua bể, cà phê hạt rang, măng khô Tây Bắc, nước chấm ớt và bún khô thủ công" width="1600" height="700" fetchpriority="high" decoding="async">
-        </div>
-      </div>
-    </section>
-
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
       <!-- Sidebar Categories & Filters -->
       <aside class="lg:col-span-3 ed-invert hidden lg:block">
@@ -301,8 +273,8 @@
       </aside>
 
       <!-- Main Product Grid -->
-      <div class="lg:col-span-9 space-y-5">
-        <div id="mne-mobile-filter-bar" class="lg:hidden mb-4 space-y-3">
+      <div class="lg:col-span-9 min-w-0 space-y-5">
+        <div id="mne-mobile-filter-bar" class="lg:hidden mb-4 space-y-3 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <button type="button" id="mne-open-filter-sheet" class="ui-btn ui-btn-outline h-10">
               <i data-lucide="sliders" class="h-4 w-4 text-muted mne-ph-icon mne-icon-base" data-mne-icon="sliders-horizontal|0" data-mne-rendered="sliders|h-4 w-4 text-muted mne-ph-icon mne-icon-base" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface, #fff)"/><circle cx="15" cy="17" r="2" fill="var(--surface, #fff)"/></svg></i>
@@ -336,7 +308,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" id="products-grid"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" id="products-grid">
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:82%"></span><span class="mne-skel mne-skel-line" style="width:94%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:70%"></span><span class="mne-skel mne-skel-line" style="width:90%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:84%"></span><span class="mne-skel mne-skel-line" style="width:88%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:74%"></span><span class="mne-skel mne-skel-line" style="width:92%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:80%"></span><span class="mne-skel mne-skel-line" style="width:86%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+          <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><div class="mne-skel-row"><span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span><span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span></div><span class="mne-skel mne-skel-title" style="width:72%"></span><span class="mne-skel mne-skel-line" style="width:94%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span></div></div></article>
+        </div>
         <div class="pt-4 flex justify-center" id="pagination-container"></div>
       </div>
     </div>
@@ -547,7 +526,7 @@
           : (tagInfo ? `<span class="ui-badge ${tagInfo.badgeCls}">${esc(tagInfo.text)}</span>` : `<span class="ui-badge ui-badge-neutral">HSD ${esc(product.expiry || '6 tháng')}</span>`);
 
         return `
-          <article class="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface h-full">
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface">
             <div class="relative mne-dish-thumb skeleton image-wrapper bg-background">
               <a href="product.html?id=${encodeURIComponent(id)}" class="block w-full h-full">
                 <img src="${esc(product.image)}" alt="${esc(product.name)}" width="400" height="300" class="w-full h-full object-cover img-loading" loading="lazy" decoding="async" fetchpriority="low">
@@ -617,7 +596,7 @@
             const targetPage = Number(btn.getAttribute('data-page'));
             if (targetPage >= 1 && targetPage <= totalPages && targetPage !== currentPage) {
               currentPage = targetPage;
-              renderProductsGrid();
+              renderProductsGrid(true);
               const topEl = document.getElementById('category-title');
               if (topEl) {
                 if (window.lenis) window.lenis.scrollTo(topEl, { offset: -80 });
@@ -712,92 +691,94 @@
         renderProductsGrid();
       }
 
-      function renderProductsGrid(chunked = false) {
+      function renderProductsGrid(withSkeleton = false) {
         clearPendingRender();
         const productsGrid = document.getElementById('products-grid');
         const categoryTitle = document.getElementById('category-title');
         const productCount = document.getElementById('product-count');
         const catalog = window.shopProducts || {};
-
-        const priceFilters = Array.from(document.querySelectorAll('input[data-type="price"]:checked')).map((cb) => cb.dataset.value);
-        const ratingFilters = Array.from(document.querySelectorAll('input[data-type="rating"]:checked')).map((cb) => parseInt(cb.dataset.value, 10));
-        const tagFilters = Array.from(document.querySelectorAll('input[data-type="tag"]:checked')).map((cb) => cb.dataset.value);
-
-        let filteredProductsArray = Object.entries(catalog).map(([id, data]) => ({ id, ...data })).filter((product) => {
-          if (currentCategory !== 'all' && product.category !== currentCategory) return false;
-          if (searchQuery) {
-            const searchTerms = searchQuery.split(/\s+/).filter(Boolean);
-            const productText = `${product.name} ${product.description} ${getShopCategoryName(product.category)}`.toLowerCase();
-            if (!searchTerms.every((term) => productText.includes(term))) return false;
-          }
-          if (priceFilters.length > 0) {
-            const priceOk = priceFilters.some((range) => {
-              if (range === 'under-50') return product.price < 50000;
-              if (range === '50-100') return product.price >= 50000 && product.price <= 100000;
-              if (range === 'over-100') return product.price > 100000;
-              return true;
-            });
-            if (!priceOk) return false;
-          }
-          if (ratingFilters.length > 0) {
-            const ratingOk = ratingFilters.some((min) => product.rating >= min);
-            if (!ratingOk) return false;
-          }
-          if (tagFilters.length > 0) {
-            if (!product.tags || !product.tags.some((t) => tagFilters.includes(t))) return false;
-          }
-          return true;
-        });
-
-        filteredProductsArray.sort((a, b) => {
-          switch (currentSort) {
-            case 'price-asc':
-              return a.price - b.price;
-            case 'price-desc':
-              return b.price - a.price;
-            case 'rating':
-              return b.rating - a.rating;
-            case 'newest':
-              return ((b.tags || []).includes('new') ? 1 : 0) - ((a.tags || []).includes('new') ? 1 : 0);
-            default:
-              return b.reviewCount - a.reviewCount;
-          }
-        });
-
-        categoryTitle.textContent = searchQuery
-          ? 'Kết quả tìm kiếm'
-          : getShopCategoryName(currentCategory);
-        productCount.textContent = `Hiển thị ${filteredProductsArray.length} sản phẩm`;
-
-        if (filteredProductsArray.length === 0) {
-          productsGrid.innerHTML = `
-            <div class="col-span-full rounded-2xl border border-border bg-surface px-6 py-16 text-center">
-              <div class="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-background text-muted">
-                ${ICON_SEARCH_LG}
-              </div>
-              <h3 class="text-base font-semibold text-foreground">Không tìm thấy sản phẩm phù hợp</h3>
-              <p class="mt-1 text-sm text-muted">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm khác.</p>
-              <button type="button" id="reset-filters" class="ui-btn ui-btn-primary mt-5">
-                Đặt lại bộ lọc
-              </button>
-            </div>
-          `;
-          renderPagination(0);
-          const resetBtn = document.getElementById('reset-filters');
-          if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
-          return;
-        }
-
-        const totalPages = Math.ceil(filteredProductsArray.length / ITEMS_PER_PAGE);
-        if (currentPage > totalPages) currentPage = totalPages;
-        const start = (currentPage - 1) * ITEMS_PER_PAGE;
-        const pageItems = filteredProductsArray.slice(start, start + ITEMS_PER_PAGE);
-        const wishlistSet = getWishlistSet();
         const token = ++renderToken;
+        const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function appendDetachedChunk(items, replaceAll) {
+        const doRender = () => {
+          if (token !== renderToken) return;
+          const priceFilters = Array.from(document.querySelectorAll('input[data-type="price"]:checked')).map((cb) => cb.dataset.value);
+          const ratingFilters = Array.from(document.querySelectorAll('input[data-type="rating"]:checked')).map((cb) => parseInt(cb.dataset.value, 10));
+          const tagFilters = Array.from(document.querySelectorAll('input[data-type="tag"]:checked')).map((cb) => cb.dataset.value);
+
+          let filteredProductsArray = Object.entries(catalog).map(([id, data]) => ({ id, ...data })).filter((product) => {
+            if (currentCategory !== 'all' && product.category !== currentCategory) return false;
+            if (searchQuery) {
+              const searchTerms = searchQuery.split(/\s+/).filter(Boolean);
+              const productText = `${product.name} ${product.description} ${getShopCategoryName(product.category)}`.toLowerCase();
+              if (!searchTerms.every((term) => productText.includes(term))) return false;
+            }
+            if (priceFilters.length > 0) {
+              const priceOk = priceFilters.some((range) => {
+                if (range === 'under-50') return product.price < 50000;
+                if (range === '50-100') return product.price >= 50000 && product.price <= 100000;
+                if (range === 'over-100') return product.price > 100000;
+                return true;
+              });
+              if (!priceOk) return false;
+            }
+            if (ratingFilters.length > 0) {
+              const ratingOk = ratingFilters.some((min) => product.rating >= min);
+              if (!ratingOk) return false;
+            }
+            if (tagFilters.length > 0) {
+              if (!product.tags || !product.tags.some((t) => tagFilters.includes(t))) return false;
+            }
+            return true;
+          });
+
+          filteredProductsArray.sort((a, b) => {
+            switch (currentSort) {
+              case 'price-asc':
+                return a.price - b.price;
+              case 'price-desc':
+                return b.price - a.price;
+              case 'rating':
+                return b.rating - a.rating;
+              case 'newest':
+                return ((b.tags || []).includes('new') ? 1 : 0) - ((a.tags || []).includes('new') ? 1 : 0);
+              default:
+                return b.reviewCount - a.reviewCount;
+            }
+          });
+
+          categoryTitle.textContent = searchQuery
+            ? 'Kết quả tìm kiếm'
+            : getShopCategoryName(currentCategory);
+          productCount.textContent = `Hiển thị ${filteredProductsArray.length} sản phẩm`;
+
+          if (filteredProductsArray.length === 0) {
+            productsGrid.innerHTML = `
+              <div class="col-span-full rounded-2xl border border-border bg-surface px-6 py-16 text-center">
+                <div class="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-background text-muted">
+                  ${ICON_SEARCH_LG}
+                </div>
+                <h3 class="text-base font-semibold text-foreground">Không tìm thấy sản phẩm phù hợp</h3>
+                <p class="mt-1 text-sm text-muted">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm khác.</p>
+                <button type="button" id="reset-filters" class="ui-btn ui-btn-primary mt-5">
+                  Đặt lại bộ lọc
+                </button>
+              </div>
+            `;
+            renderPagination(0);
+            const resetBtn = document.getElementById('reset-filters');
+            if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+            return;
+          }
+
+          const totalPages = Math.ceil(filteredProductsArray.length / ITEMS_PER_PAGE);
+          if (currentPage > totalPages) currentPage = totalPages;
+          const start = (currentPage - 1) * ITEMS_PER_PAGE;
+          const pageItems = filteredProductsArray.slice(start, start + ITEMS_PER_PAGE);
+          const wishlistSet = getWishlistSet();
+
           const tmp = document.createElement('div');
-          tmp.innerHTML = items.map((product) => renderProductCard(product, product.id, wishlistSet)).join('');
+          tmp.innerHTML = pageItems.map((product) => renderProductCard(product, product.id, wishlistSet)).join('');
           const frag = document.createDocumentFragment();
           const nodes = [];
           while (tmp.firstElementChild) {
@@ -805,49 +786,18 @@
             nodes.push(card);
             frag.appendChild(card);
           }
-          if (replaceAll) productsGrid.innerHTML = '';
+          productsGrid.innerHTML = '';
           productsGrid.appendChild(frag);
           if (window.initSafeImages) nodes.forEach((c) => window.initSafeImages(c));
-        }
-
-        function finishPag() {
+          if (window.MNE_SKEL) window.MNE_SKEL.revealChildren(productsGrid);
           renderPagination(totalPages);
-        }
+        };
 
-        if (chunked && pageItems.length > 3 && window.scrollY === 0) {
-          appendDetachedChunk(pageItems.slice(0, 3), true);
-          let finished = false;
-          const onInteractFlush = () => {
-            if (flushPendingCards) flushPendingCards();
-          };
-          const flushEvents = ['scroll', 'wheel', 'touchmove', 'pointerdown'];
-          flushEvents.forEach((evt) => window.addEventListener(evt, onInteractFlush, { passive: true, once: true }));
-          detachFlushListeners = () => {
-            flushEvents.forEach((evt) => window.removeEventListener(evt, onInteractFlush));
-          };
-          flushPendingCards = () => {
-            if (finished || token !== renderToken) return;
-            finished = true;
-            clearPendingRender();
-            appendDetachedChunk(pageItems.slice(3), false);
-            finishPag();
-          };
-          const sentinelEl = document.getElementById('pagination-container');
-          if (typeof IntersectionObserver !== 'undefined' && sentinelEl) {
-            pendingObserver = new IntersectionObserver((entries) => {
-              if (entries.some((entry) => entry.isIntersecting)) {
-                if (flushPendingCards) flushPendingCards();
-              }
-            }, { rootMargin: '450px 0px' });
-            pendingObserver.observe(sentinelEl);
-          } else {
-            pendingTimer = setTimeout(() => {
-              if (flushPendingCards) flushPendingCards();
-            }, 120);
-          }
+        if (withSkeleton && !reducedMotion && window.MNE_SKEL) {
+          productsGrid.innerHTML = window.MNE_SKEL.dishCards(6);
+          pendingTimer = setTimeout(doRender, 160);
         } else {
-          appendDetachedChunk(pageItems, true);
-          finishPag();
+          doRender();
         }
       }
 
@@ -860,7 +810,7 @@
             button.setAttribute('data-active', 'true');
             currentCategory = button.getAttribute('data-category');
             currentPage = 1;
-            renderProductsGrid();
+            renderProductsGrid(true);
           });
         });
 
@@ -888,7 +838,7 @@
         document.querySelectorAll('.filter-checkbox').forEach((checkbox) => {
           checkbox.addEventListener('change', () => {
             currentPage = 1;
-            renderProductsGrid();
+            renderProductsGrid(true);
           });
         });
 
@@ -897,7 +847,7 @@
           sortSelect.addEventListener('change', (e) => {
             currentSort = e.target.value;
             currentPage = 1;
-            renderProductsGrid();
+            renderProductsGrid(true);
           });
         }
 

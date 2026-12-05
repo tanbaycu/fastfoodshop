@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#C8232C">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="mne-header.css">
@@ -190,7 +191,7 @@
 
           <!-- Leaflet Map Viewport -->
           <div class="relative">
-            <div id="tracking-map" data-lenis-prevent role="region" aria-label="Bản đồ theo dõi hành trình tài xế" class="w-full h-[360px] sm:h-[440px] bg-background"></div>
+            <div id="tracking-map" data-lenis-prevent role="region" aria-label="Bản đồ theo dõi hành trình tài xế" class="mne-map-skel w-full h-[360px] sm:h-[440px] bg-background"></div>
 
             <div class="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-overlay px-2.5 py-1 text-xs text-foreground shadow-popover">

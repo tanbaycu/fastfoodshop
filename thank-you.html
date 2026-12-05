@@ -7,6 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="mne-header.css">
@@ -134,7 +135,10 @@
 
         <div class="pd-perf" aria-hidden="true"></div>
 
-        <div class="py-2 space-y-3.5 text-sm" id="receipt-items"></div>
+        <div class="py-2 space-y-3.5 text-sm" id="receipt-items">
+          <div class="flex items-center justify-between gap-4 py-1" aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:60%"></span><span class="mne-skel mne-skel-line" style="width:62px"></span></div>
+          <div class="flex items-center justify-between gap-4 py-1" aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:46%"></span><span class="mne-skel mne-skel-line" style="width:54px"></span></div>
+        </div>
 
         <div class="pd-perf" aria-hidden="true"></div>
 

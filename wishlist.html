@@ -7,6 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="mne-header.css">
@@ -127,7 +128,12 @@
     </div>
 
     <h2 class="sr-only">Danh sách món yêu thích</h2>
-    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:78%"></span><span class="mne-skel mne-skel-line" style="width:92%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:82px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:84px;height:34px"></span></div></div></article>
+      <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:70%"></span><span class="mne-skel mne-skel-line" style="width:88%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:82px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:84px;height:34px"></span></div></div></article>
+      <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:82%"></span><span class="mne-skel mne-skel-line" style="width:90%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:82px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:84px;height:34px"></span></div></div></article>
+      <article class="mne-skel-dish" aria-hidden="true"><div class="mne-skel mne-skel-dish-thumb"></div><div class="mne-skel-dish-body"><span class="mne-skel mne-skel-title" style="width:74%"></span><span class="mne-skel mne-skel-line" style="width:86%"></span><div class="mne-skel-row" style="margin-top:auto;padding-top:8px"><span class="mne-skel mne-skel-title" style="width:82px;height:22px"></span><span class="mne-skel mne-skel-pill" style="width:84px;height:34px"></span></div></div></article>
+    </div>
 
     <div id="empty-wishlist" class="hidden flex flex-col items-center justify-center rounded-2xl border border-border bg-surface px-6 py-16 text-center max-w-lg mx-auto my-6">
       <div class="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-background text-muted">
@@ -296,6 +302,7 @@
         });
 
         window.initSafeImages(wishlistGrid);
+        if (window.MNE_SKEL) window.MNE_SKEL.revealChildren(wishlistGrid);
         if (window.lucide) lucide.createIcons({ nodes: [wishlistGrid] });
 
         wishlistGrid.querySelectorAll('.remove-btn').forEach(btn => {
@@ -316,7 +323,12 @@
         });
       }
 
-      renderWishlist();
+      const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        setTimeout(renderWishlist, 160);
+      } else {
+        renderWishlist();
+      }
     });
   </script>
 </body>

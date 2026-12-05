@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#C8232C">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="mne-header.css">
@@ -371,7 +372,7 @@
             </button>
           </div>
 
-          <div class="lg:col-span-7 min-h-[420px] bg-background relative">
+          <div class="lg:col-span-7 min-h-[420px] bg-background relative mne-map-skel">
             <iframe
               id="branch-map-iframe"
               title="Bản đồ chi nhánh Món Ngon Express"

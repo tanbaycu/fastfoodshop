@@ -1075,16 +1075,124 @@ html.dark .tst-x,html[data-theme=dark] .tst-x{color:rgba(29,29,31,.55)}
   };
 
   /* ========================================================================
-   * 7. Safe Images, Clipboard, Gift Modal, Mobile Menu, Newsletter
+   * 7. Entry Curtain Controller, Shared Skeleton Builder & Safe Images
    * ====================================================================== */
+  window.MNE_SKEL = {
+    dishCards(count = 6) {
+      const n = Math.max(1, Math.min(12, Number(count) || 6));
+      let html = "";
+      for (let i = 0; i < n; i++) {
+        html += `<article class="mne-skel-dish" aria-hidden="true">
+          <div class="mne-skel mne-skel-dish-thumb"></div>
+          <div class="mne-skel-dish-body">
+            <div class="mne-skel-row">
+              <span class="mne-skel mne-skel-pill" style="width:62px;height:20px"></span>
+              <span class="mne-skel mne-skel-line" style="width:68px;height:14px"></span>
+            </div>
+            <span class="mne-skel mne-skel-title" style="width:${i % 2 === 0 ? "82%" : "70%"}"></span>
+            <span class="mne-skel mne-skel-line" style="width:94%"></span>
+            <div class="mne-skel-row" style="margin-top:auto;padding-top:8px">
+              <span class="mne-skel mne-skel-title" style="width:86px;height:22px"></span>
+              <span class="mne-skel mne-skel-pill" style="width:74px;height:34px"></span>
+            </div>
+          </div>
+        </article>`;
+      }
+      return html;
+    },
+    cartRows(count = 2) {
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        html += `<div class="mne-skel-cart-row" aria-hidden="true">
+          <div class="mne-skel mne-skel-cart-photo"></div>
+          <div class="min-w-0 flex-1 space-y-2.5">
+            <span class="mne-skel mne-skel-title" style="width:68%"></span>
+            <span class="mne-skel mne-skel-line" style="width:48%"></span>
+            <span class="mne-skel mne-skel-pill" style="width:108px;height:34px;display:block"></span>
+          </div>
+        </div>`;
+      }
+      return html;
+    },
+    receiptLines(count = 3) {
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        html += `<div class="flex items-center justify-between gap-4 py-1.5" aria-hidden="true">
+          <span class="mne-skel mne-skel-line" style="width:${54 + (i % 3) * 12}%"></span>
+          <span class="mne-skel mne-skel-line" style="width:62px"></span>
+        </div>`;
+      }
+      return html;
+    },
+    chips(count = 6) {
+      const widths = [96, 118, 104, 132, 112, 124];
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        html += `<span class="mne-skel mne-skel-pill" aria-hidden="true" style="display:inline-block;width:${widths[i % widths.length]}px;height:40px"></span>`;
+      }
+      return html;
+    },
+    revealChildren(container) {
+      if (!container || !container.children) return;
+      const delays = [0, 30, 55, 75, 90, 100];
+      Array.from(container.children).forEach((el, idx) => {
+        el.style.setProperty("--mne-d", `${delays[Math.min(idx, delays.length - 1)]}ms`);
+        el.classList.add("mne-skel-reveal");
+      });
+    },
+  };
+
+  function initMapSkeletons() {
+    document.querySelectorAll(".mne-map-skel").forEach((box) => {
+      if (box.dataset.mapSkelBound === "1") return;
+      box.dataset.mapSkelBound = "1";
+      const clear = () => box.classList.add("is-map-ready");
+      const iframe = box.querySelector("iframe");
+      if (iframe) {
+        iframe.addEventListener("load", clear, { once: true });
+        setTimeout(clear, 1800);
+        return;
+      }
+      const checkTiles = () => {
+        if (box.querySelector(".leaflet-tile-loaded")) {
+          clear();
+          return true;
+        }
+        return false;
+      };
+      if (checkTiles()) return;
+      if (typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(() => {
+          if (checkTiles()) obs.disconnect();
+        });
+        obs.observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+        setTimeout(() => { obs.disconnect(); clear(); }, 1100);
+      } else {
+        setTimeout(clear, 900);
+      }
+    });
+  }
+
   window.initSafeImages = function (root = document) {
+    const FRAME_SEL =
+      ".skeleton, .image-wrapper, .mne-dish-thumb, .ed-capsule, .hx-snap, .ed-arch, .ed-feature, .ed-dish-photo, .pd-arch, .pd-thumb, .ct-photo, .ck-photo, .qv-photo, .qv-thumb, .rv-photo, .sr-thumb, .au-art";
     const imgs = root.querySelectorAll("img");
     imgs.forEach((img) => {
+      const wrapper = img.closest(FRAME_SEL);
+      const isTinyIcon =
+        img.classList.contains("h-4") ||
+        img.classList.contains("h-5") ||
+        img.closest("footer .flex.items-center.gap-4");
+
       const markLoaded = () => {
         img.classList.remove("img-loading");
         img.classList.add("img-loaded");
-        const wrapper = img.closest(".skeleton, .image-wrapper");
-        if (wrapper) wrapper.classList.remove("skeleton");
+        if (wrapper) {
+          wrapper.classList.remove("skeleton");
+          if (wrapper.classList.contains("mne-img-pending")) {
+            wrapper.classList.add("is-loaded");
+          }
+        }
       };
 
       if (!img.dataset.fallbackBound) {
@@ -1106,6 +1214,10 @@ html.dark .tst-x,html[data-theme=dark] .tst-x{color:rgba(29,29,31,.55)}
           img.src = FALLBACK_IMAGE;
           markLoaded();
         }
+      } else if (wrapper && !isTinyIcon) {
+        wrapper.classList.add("mne-img-pending");
+        wrapper.classList.remove("is-loaded");
+        img.classList.add("img-loading");
       }
     });
   };
@@ -1446,16 +1558,22 @@ html.dark .tst-x,html[data-theme=dark] .tst-x{color:rgba(29,29,31,.55)}
     const ink = document.createElement("span");
     ink.className = "ed-nav-ink";
     ink.setAttribute("aria-hidden", "true");
-    const moveTo = (el) => {
+    const moveTo = (el, instant) => {
       if (!el) { ink.style.opacity = "0"; return; }
+      if (instant) ink.style.transition = "none";
       ink.style.opacity = "1";
       ink.style.width = el.offsetWidth + "px";
       ink.style.transform = `translateX(${el.offsetLeft}px)`;
+      if (instant) {
+        void ink.offsetWidth;
+        ink.style.transition = "";
+      }
     };
     const arm = () => {
       if (!nav.offsetWidth) return;
-      if (!ink.isConnected) { nav.prepend(ink); nav.classList.add("has-ink"); }
-      moveTo(active);
+      const firstMount = !ink.isConnected;
+      if (firstMount) { nav.prepend(ink); nav.classList.add("has-ink"); }
+      moveTo(active, firstMount);
     };
     links.forEach((l) => {
       l.addEventListener("mouseenter", () => {
@@ -1478,6 +1596,8 @@ html.dark .tst-x,html[data-theme=dark] .tst-x{color:rgba(29,29,31,.55)}
     window.updateCartCount();
     initHeaderMotion();
     window.initCustomSelects(document);
+    window.initSafeImages(document);
+    initMapSkeletons();
 
     setTimeout(() => {
       initMobileMenu();

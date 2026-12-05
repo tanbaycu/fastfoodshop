@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Món Ngon Express — Site-Wide Editorial Skeleton Loading
+   100% GPU compositor (transform / opacity), zero paint thrashing.
+   ========================================================================== */
+
+:root {
+  --mne-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mne-skel-base: #eae2d3;
+  --mne-skel-sheen: rgba(255, 253, 248, 0.68);
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --mne-skel-base: #25231f;
+  --mne-skel-sheen: rgba(244, 241, 234, 0.085);
+}
+
+/* ==========================================================================
+   SITE-WIDE GPU EDITORIAL SKELETON SHIMMER
+   ========================================================================== */
+.mne-skel,
+.skeleton,
+.mne-img-pending,
+.mne-map-skel {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--mne-skel-base) !important;
+  animation: none !important;
+}
+
+.mne-skel::after,
+.skeleton::after,
+.mne-img-pending::after,
+.mne-map-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--mne-skel-sheen) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: mneShimmer 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Stop compositor layer once loaded */
+.mne-map-skel.is-map-ready::after,
+.mne-img-pending.is-loaded::after {
+  display: none !important;
+  animation: none !important;
+}
+
+.mne-img-pending > img,
+.mne-img-pending > a > img {
+  opacity: 0;
+}
+
+.mne-img-pending.is-loaded > img,
+.mne-img-pending.is-loaded > a > img,
+img.img-loaded {
+  opacity: 1 !important;
+  transition: opacity 240ms var(--mne-ease-out);
+}
+
+@keyframes mneShimmer {
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* Shape tokens */
+.mne-skel-arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+.mne-skel-pill {
+  border-radius: 999px;
+}
+
+.mne-skel-line {
+  display: block;
+  height: 0.8rem;
+  border-radius: 999px;
+}
+
+.mne-skel-title {
+  display: block;
+  height: 1.35rem;
+  border-radius: 10px;
+}
+
+.mne-skel-circle {
+  border-radius: 999px;
+}
+
+/* Dish skeleton card: matches exact editorial arch layout on desktop & mobile */
+.mne-skel-dish {
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.mne-skel-dish-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 24px 24px;
+}
+
+.mne-skel-dish-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 1.1rem 0.25rem 0;
+  min-width: 0;
+}
+
+.mne-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .mne-skel-dish {
+    display: grid !important;
+    grid-template-columns: 116px minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+  .mne-skel-dish-thumb {
+    width: 116px !important;
+    height: 145px !important;
+    min-height: 145px !important;
+    max-height: 145px !important;
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 999px 999px 20px 20px !important;
+  }
+  .mne-skel-dish-body {
+    padding: 4px 2px 4px 0 !important;
+    justify-content: space-between !important;
+    gap: 8px;
+  }
+}
+
+/* Cart / Checkout / Order skeleton rows */
+.mne-skel-cart-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mne-skel-cart-photo {
+  width: 84px;
+  height: 104px;
+  flex-shrink: 0;
+  border-radius: 999px 999px 16px 16px;
+}
+
+/* Choreographed content reveal when real DOM replaces skeleton (non-uniform shrinking gaps) */
+.mne-skel-reveal {
+  animation: mneReveal 260ms var(--mne-ease-out) both;
+  animation-delay: var(--mne-d, 0ms);
+}
+
+@keyframes mneReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced motion: drop movement, keep soft opacity only */
+@media (prefers-reduced-motion: reduce) {
+  .mne-skel::after,
+  .skeleton::after,
+  .mne-img-pending::after,
+  .mne-map-skel::after {
+    animation: none !important;
+    display: none;
+  }
+  .mne-skel-reveal {
+    animation: mneRevealFade 160ms ease both;
+    animation-delay: 0ms !important;
+  }
+  @keyframes mneRevealFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

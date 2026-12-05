@@ -1946,7 +1946,7 @@
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "mne-mobile-filter-bar";
-      bar.className = "lg:hidden mb-4 space-y-3";
+      bar.className = "lg:hidden mb-4 space-y-3 min-w-0";
 
       const realCatBtns = Array.from(filterBoxRef.querySelectorAll(".category-btn"));
       const pillsHtml = realCatBtns
@@ -2193,13 +2193,35 @@
       addBtn.click();
     });
 
+    let addBtnScrolledPast = false;
+    let inputFocused = false;
+
+    function updateStickyVisibility() {
+      const shouldShow = addBtnScrolledPast && !activeOverlay && !inputFocused;
+      bar.classList.toggle("is-visible", Boolean(shouldShow));
+      document.body.classList.toggle("mne-sticky-bar-visible", Boolean(shouldShow));
+    }
+
+    document.addEventListener("focusin", (e) => {
+      if (e.target && e.target.matches && e.target.matches("input, textarea, select")) {
+        inputFocused = true;
+        updateStickyVisibility();
+      }
+    });
+    document.addEventListener("focusout", () => {
+      setTimeout(() => {
+        const ae = document.activeElement;
+        inputFocused = Boolean(ae && ae.matches && ae.matches("input, textarea, select"));
+        updateStickyVisibility();
+      }, 60);
+    });
+
     if (typeof IntersectionObserver !== "undefined") {
       const io = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
-          const shouldShow = entry && !entry.isIntersecting && !activeOverlay;
-          bar.classList.toggle("is-visible", Boolean(shouldShow));
-          document.body.classList.toggle("mne-sticky-bar-visible", Boolean(shouldShow));
+          addBtnScrolledPast = Boolean(entry && !entry.isIntersecting && entry.boundingClientRect.top < 0);
+          updateStickyVisibility();
         },
         { threshold: 0.1 }
       );

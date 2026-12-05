@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#C8232C">
   <script>(function(){try{var p=localStorage.getItem("mne_theme")||"system",d=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-color-scheme: dark)").matches,k=p==="dark"||(p!=="light"&&d),r=document.documentElement;r.classList.toggle("dark",k);if(k)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");r.setAttribute("data-theme-pref",p);}catch(_){}})();</script>
   <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="mne-loader.css">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-vietnamese.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="mne-header.css">
@@ -170,7 +171,7 @@
                 <button type="button" data-landmark-id="crescent-mall" class="landmark-chip inline-flex h-8 items-center rounded-lg border border-border-strong bg-surface px-2.5 text-xs text-foreground hover:bg-item-hover transition-colors">Crescent Mall Q.7</button>
               </div>
 
-              <div id="checkout-map" data-lenis-prevent role="region" aria-label="Bản đồ chọn điểm giao hàng" class="w-full h-[240px] bg-background"></div>
+              <div id="checkout-map" data-lenis-prevent role="region" aria-label="Bản đồ chọn điểm giao hàng" class="mne-map-skel w-full h-[240px] bg-background"></div>
 
               <div class="px-4 py-2.5 bg-surface border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="text-muted">Bếp điều phối: <strong id="checkout-kitchen-name" class="text-success font-medium">Bếp Trung tâm Quận 1</strong></span>
@@ -313,7 +314,10 @@
         <div class="rounded-2xl border border-border bg-surface p-6 sticky top-20 space-y-5">
           <h2 class="text-base font-semibold text-foreground pb-4 border-b border-border">Tóm tắt đơn hàng</h2>
 
-          <div id="order-summary-items" class="space-y-3 text-sm"></div>
+          <div id="order-summary-items" class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-4 py-1" aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:62%"></span><span class="mne-skel mne-skel-line" style="width:64px"></span></div>
+            <div class="flex items-center justify-between gap-4 py-1" aria-hidden="true"><span class="mne-skel mne-skel-line" style="width:48%"></span><span class="mne-skel mne-skel-line" style="width:58px"></span></div>
+          </div>
 
           <div class="border-t border-border pt-4 space-y-2.5 text-sm">
             <div class="flex items-center justify-between">

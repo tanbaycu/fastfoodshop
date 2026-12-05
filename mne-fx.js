@@ -40,7 +40,7 @@
 
   function resolveSourceImage(sourceEl, explicitSrc) {
     if (explicitSrc) return explicitSrc;
-    if (!sourceEl || !sourceEl.closest) return "images/banners/hero-banner.jpg";
+    if (!sourceEl || !sourceEl.closest) return "images/ui/fallback-food.svg";
     const card = sourceEl.closest(
       "article, .product-card, #mne-quickview-modal, #mne-drawer-upsell > div > div, .mne-search-item, main"
     );
@@ -48,7 +48,7 @@
       const img = card.querySelector("#product-main-image") || card.querySelector("img");
       if (img && img.getAttribute("src")) return img.getAttribute("src");
     }
-    return "images/banners/hero-banner.jpg";
+    return "images/ui/fallback-food.svg";
   }
 
   function flyToCart(sourceEl, imgSrc) {
